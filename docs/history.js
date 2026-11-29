@@ -1091,6 +1091,7 @@ async function renderHistoryPage(id, unit, value, carry = null) {
     history.replaceState(null, "", `#/history/${id}/${unit}/${value}`);
   }
   recent.add(id);
+  setListLang(id);
   saveHistoryView(id, unit, value);
   rememberHistoryPeriod(unit, value);
   const prev = historyUI?.id === id ? historyUI : null;

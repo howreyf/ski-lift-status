@@ -93,7 +93,7 @@ function timeLocal(iso, tz = "Asia/Tokyo") {
 
 /** Short zone name: JST, CET, MST, PST... (browsers say "GMT+1" for some; keep what they say). */
 function zoneName(d, tz) {
-  const named = { "Asia/Tokyo": "JST" };
+  const named = { "Asia/Tokyo": "JST", "Asia/Shanghai": "CST" }; // CST: China Standard Time
   if (named[tz]) return named[tz];
   const part = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" })
     .formatToParts(d).find(p => p.type === "timeZoneName");
@@ -1035,7 +1035,13 @@ function typeIcon(type, compact = false) {
     seats ? `<span class="seats" title="${seats}-seat">${seats}</span>` : ""}${compact ? "" : `<span>${esc(TYPE_LABEL[type] || type)}</span>`}</span>`;
 }
 
-const JAPANESE_RE = /[\u3040-\u30ff\u4e00-\u9fff]/;
+const CJK_RE = /[\u3040-\u30ff\u4e00-\u9fff]/;
+// Language of the original (non-English) lift and run names in the lists being drawn: set by
+// the page from the resort's country, so browsers pick Chinese or Japanese character forms.
+let listLang = "ja";
+function setListLang(id) {
+  listLang = countryOf(id) === "China" ? "zh" : "ja";
+}
 
 function difficultyHtml(level) {
   const grades = LEVEL_GRADE[level];
@@ -1053,7 +1059,7 @@ function liftsTable(lifts, startOpen = false, ns = null) {
         <thead><tr><th>Lift</th><th>Status</th><th>Operating hours</th><th>Type</th></tr></thead>
         <tbody>${lifts.map(l => `
           <tr>
-            <td>${esc(l.name_en)}${isNightLift(ns, l) ? nightIcon(ns, "Night skiing lift") : ""}${l.name !== l.name_en ? `<span class="cell-note"${JAPANESE_RE.test(l.name) ? ' lang="ja"' : ""}>${esc(l.name)}</span>` : ""}</td>
+            <td>${esc(l.name_en)}${isNightLift(ns, l) ? nightIcon(ns, "Night skiing lift") : ""}${l.name !== l.name_en ? `<span class="cell-note"${CJK_RE.test(l.name) ? ` lang="${listLang}"` : ""}>${esc(l.name)}</span>` : ""}</td>
             <td><span class="badge s-${esc(l.status)}" title="Resort's wording: ${esc(l.raw)}">${esc(STATUS_LABEL[l.status])}</span>${afterHoursTag(l)}</td>
             <td class="num">${esc(l.hours)}</td>
             <td>${typeIcon(l.lift_type)}</td>
@@ -1074,7 +1080,7 @@ function runsTable(runs, startOpen = false, liftsOpen = null) {
         <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th></tr></thead>
         <tbody>${runs.map(x => `
           <tr>
-            <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${JAPANESE_RE.test(x.name) ? ' lang="ja"' : ""}>${esc(x.name)}</span>` : ""}</td>
+            <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
             <td><span class="badge s-${esc(x.status)}" title="Resort's wording: ${esc(x.raw)}">${esc(RUN_STATUS_LABEL[x.status])}</span>${afterHoursTag(x)}</td>
             <td>${difficultyHtml(x.level)}</td>
           </tr>`).join("")}</tbody>
@@ -1113,6 +1119,7 @@ async function renderResortPage(id, date) {
     return;
   }
   recent.add(id);
+  setListLang(id);
   date = date || latestDateOf(id);
   const isLatest = date === latestDateOf(id);
   let day = state.latestDay;

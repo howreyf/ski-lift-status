@@ -1,9 +1,9 @@
 # Ski Status
 
-Records which ski lifts are open each day at selected resorts in Japan, Europe and North America,
+Records which ski lifts are open each day at selected resorts in Japan, China, Europe and North America,
 and shows it on a static website.
 
-- `resorts.yaml`: the schedule, the resort groups (Japan, Europe, North America) and the list of resorts
+- `resorts.yaml`: the schedule, the resort groups (Japan, China, Europe, North America) and the list of resorts
 - `scraper/`: the Python scraper (`run.py` plus one small parser per resort in `scraper/parsers/`)
 - `docs/`: the website, served by GitHub Pages; the data lives in `docs/data/`
 - `tests/`: checks that each parser still reads a saved copy of its resort's page
@@ -152,7 +152,7 @@ read by `parse_runs` in `scraper/parsers/hakuba_valley.py`); if it fails, lifts 
 
 ## Resort groups and season months
 
-`groups:` in `resorts.yaml` has one entry per group (japan, europe, north-america): its data files
+`groups:` in `resorts.yaml` has one entry per group (japan, china, europe, north-america): its data files
 (so no file grows too big, and a change in Europe doesn't rewrite Japan's file), its season months
 (Japan and North America November–May, Europe October–May for the glaciers) and default country
 and time zone. Each resort says which `group` it's in (default japan), its `country` and `timezone`.
@@ -290,6 +290,8 @@ non-commercial use, credit shown in the website footer). Code: `scraper/weather.
 | Big Sky | when given | yes | N/A | yes |
 | Aspen Mountain | yes | yes | N/A | yes |
 | Jackson Hole | N/A | yes (mid-mountain) | N/A | yes |
+| Beidahu (China) | when open | N/A | N/A | yes (full lists from the Snow page; open ones from the homepage's hand-updated "open" block, which has no date) |
+| Changbaishan Wanda (China) | yes | N/A (new snow: yes) | N/A | yes |
 | Whistler Blackcomb | yes | yes (base, snow report page; also new snow) | N/A | yes (pages opened in a browser: Vail Resorts refuses plain downloads) |
 
 Abroad, the scraper reads the same JSON feeds the resorts' own pages load (Niseko's yukiyama API,

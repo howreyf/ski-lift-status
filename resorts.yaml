@@ -10,6 +10,8 @@
 #   url       the lift status page
 #   parser    file in scraper/parsers/ that reads the page (without .py)
 #   runs_url  (optional) a separate page with run status (the parser's parse_runs reads it)
+#   status_url (optional) a page saying which lifts/runs are open, when the full lists are on
+#             another page (the parser's apply_status reads it)
 #   snow_url  (optional) a separate page with the snow report (the parser's parse_snow reads it);
 #             snow_post: send this form body as a POST instead of a GET
 #   data_url  (optional) where the data is actually downloaded from, when the page loads it
@@ -58,6 +60,13 @@ groups:
     live_file: live-europe.json
     season_file: "seasons/europe/{season}.json"
     season: { start_month: 10, end_month: 5 }   # glaciers (Zugspitze, Kitzsteinhorn) open in October
+  china:
+    name: China
+    country: China
+    timezone: Asia/Shanghai
+    live_file: live-china.json
+    season_file: "seasons/china/{season}.json"
+    season: { start_month: 11, end_month: 4 }   # mid-November to early April
   north-america:
     name: North America
     timezone: America/Denver
@@ -302,6 +311,32 @@ resorts:
     map: { type: image, url: "https://zaomountainresort.com/wp-content/uploads/2023/11/gmap2024_l.png" }
     url: https://zaomountainresort.com/ski/
     parser: zao
+    enabled: true
+
+  # ======================================================================== China
+  # Heights from skiresort.info.
+  - id: beidahu
+    name: Beidahu
+    region: Jilin
+    group: china
+    location: { lat: 43.419, lon: 126.616 }
+    elevation: { base: 530, summit: 1405 }   # metres
+    website: https://en.beidahu.com/
+    url: https://www.beidahu.com/
+    data_url: https://www.beidahu.com/about/6.html      # every run (with level) and cableway
+    status_url: https://www.beidahu.com/                 # the homepage's "open" block (filled in by hand)
+    parser: beidahu
+    enabled: true
+
+  - id: changbaishan-wanda
+    name: Changbaishan Wanda
+    region: Jilin
+    group: china
+    location: { lat: 42.15, lon: 127.49 }      # approximate (near Songjianghe)
+    elevation: { base: 835, summit: 1205 }   # metres
+    website: https://www.wandaresorts.com/en/
+    url: https://www.wandaresorts.com/en/snow/
+    parser: wanda
     enabled: true
 
   # ======================================================================== Europe

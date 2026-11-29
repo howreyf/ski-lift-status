@@ -43,6 +43,9 @@ EXPECTED = {
     "niseko-annupuri":  (6, 2, 0, 12, 13, 30, None, None),
     "niseko-village":   (8, 0, 0, 0, 28, 183, None, None),
     "niseko-hanazono":  (4, 1, 0, 0, 12, 37, None, None),
+    # China
+    "beidahu":          (10, 4, 0, 4, 34, None, None, None),
+    "changbaishan-wanda": (6, 1, 0, 0, 23, None, 12, None),
     # Europe
     "breuil-cervinia":  (14, 0, 0, 0, 34, 130, None, None),
     "livigno":          (32, 14, 0, None, None, 36, None, None),
@@ -76,6 +79,8 @@ def parse_fixture(resort: dict) -> dict:
     parsed = parser.parse(fixture_for(resort).read_text(encoding="utf-8"), options)
     if resort.get("runs_url") and (path := fixture_for(resort, "_runs")):
         parsed["runs"] = parser.parse_runs(path.read_text(encoding="utf-8"), options)
+    if resort.get("status_url") and (path := fixture_for(resort, "_status")):
+        parser.apply_status(parsed, path.read_text(encoding="utf-8"), options)
     if resort.get("snow_url") and (path := fixture_for(resort, "_snow")):
         parsed.update({k: v for k, v in parser.parse_snow(path.read_text(encoding="utf-8"), options).items() if v is not None})
     return parsed
