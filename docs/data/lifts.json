@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-11-29T01:15:43+00:00",
- "last_checked": "2026-11-29T01:15:43+00:00",
+ "last_updated": "2026-11-29T06:32:17+00:00",
+ "last_checked": "2026-11-29T06:32:17+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -397,6 +397,40 @@
    "elevation_m": {
     "summit": 1661,
     "base": 780
+   }
+  },
+  "beidahu": {
+   "name": "Beidahu",
+   "region": "Jilin",
+   "country": "China",
+   "group": "china",
+   "timezone": "Asia/Shanghai",
+   "source_url": "https://www.beidahu.com/",
+   "website": "https://en.beidahu.com/",
+   "location": {
+    "lat": 43.419,
+    "lon": 126.616
+   },
+   "elevation_m": {
+    "summit": 1405,
+    "base": 530
+   }
+  },
+  "changbaishan-wanda": {
+   "name": "Changbaishan Wanda",
+   "region": "Jilin",
+   "country": "China",
+   "group": "china",
+   "timezone": "Asia/Shanghai",
+   "source_url": "https://www.wandaresorts.com/en/snow/",
+   "website": "https://www.wandaresorts.com/en/",
+   "location": {
+    "lat": 42.15,
+    "lon": 127.49
+   },
+   "elevation_m": {
+    "summit": 1205,
+    "base": 835
    }
   },
   "breuil-cervinia": {
@@ -1109,12 +1143,55 @@
      "new_snow_max_cm": 1,
      "new_snow_mean_cm": 1.0,
      "days_recorded": 1
+    },
+    "beidahu": {
+     "lifts_total": 10,
+     "runs_total": 34,
+     "snow_depth_max_cm": null,
+     "snow_depth_max_date": null,
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": null,
+     "new_snow_min_cm": null,
+     "new_snow_max_cm": null,
+     "new_snow_mean_cm": null,
+     "days_recorded": 1
+    },
+    "changbaishan-wanda": {
+     "lifts_total": 6,
+     "runs_total": 23,
+     "snow_depth_max_cm": null,
+     "snow_depth_max_date": null,
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": null,
+     "new_snow_min_cm": 12,
+     "new_snow_max_cm": 12,
+     "new_snow_mean_cm": 12.0,
+     "days_recorded": 1
     }
    },
    "files": {
     "japan": "seasons/2026-27.json",
     "europe": "seasons/europe/2026-27.json",
-    "north-america": "seasons/north-america/2026-27.json"
+    "north-america": "seasons/north-america/2026-27.json",
+    "china": "seasons/china/2026-27.json"
    },
    "dates_by_group": {
     "japan": [
@@ -1127,6 +1204,9 @@
     ],
     "north-america": [
      "2026-11-28"
+    ],
+    "china": [
+     "2026-11-29"
     ]
    }
   }
@@ -1147,6 +1227,14 @@
    "season_months": {
     "start": 10,
     "end": 5
+   }
+  },
+  "china": {
+   "name": "China",
+   "live": "live-china.json",
+   "season_months": {
+    "start": 11,
+    "end": 4
    }
   },
   "north-america": {
