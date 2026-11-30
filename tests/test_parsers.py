@@ -819,6 +819,8 @@ class TestSteepness(unittest.TestCase):
         out, unknown = convert({"runs": {"family course": {"avg": 12, "max": 20}, "D9": {"avg_deg": 15},
                                          "Nowhere Run": {"avg": 30}}}, runs)
         self.assertEqual(out, {"ファミリーコース": {"avg": 12.0, "max": 20.0}, "D9": {"avg": 26.8}})
+        out, _ = convert({"runs": {"D9": {"length": 1234.4}}}, runs)
+        self.assertEqual(out, {"D9": {"len": 1234}})
         self.assertEqual(unknown, ["Nowhere Run"])
 
     def test_every_entry_matches_a_run(self):

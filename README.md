@@ -52,14 +52,21 @@ their colours. Pages (the part after `#` in the address):
 
 | Compare | `#/compare` | One list of up to 10 resorts, each with a season (e.g. 26-27), shared by both modes, and one time range at the top for all of them: Season (each resort's whole season) or Month, from one month to another (e.g. December–January of each resort's own season). Graph mode: a line each, seasons lined up by date; choose the data point and "As a percentage". Side-by-side mode: a column each, sections open together |
 
+**Runs list filters:** above each runs list (resort pages and Historical): status (All / Open /
+Closed, or Opened / Didn't open on Historical), difficulty (one button per grade, several at
+once), and, for resorts with figures in `steepness.yaml`, average steepness and length ranges
+(steepness typed in the chosen % / ° unit). Shared by every list and kept while browsing; a
+count shows how many runs pass; Reset clears them.
+
 **Run steepness:** the runs lists (resort pages and Historical) can show each run's average
 and maximum steepness in % (100% = 45°). Only figures entered by hand in `steepness.yaml`
 are shown (nothing is estimated): per resort a `source` (shown under the list) and, per run,
-`avg` / `max` in percent or `avg_deg` / `max_deg` in degrees. After editing it, run
+`avg` / `max` in percent or `avg_deg` / `max_deg` in degrees, and `length` in metres (shown as a
+Length column). After editing it, run
 `python -m scraper.steepness`: it checks every run name against the resort's runs (English
 or original name) and writes `docs/data/runs/<id>.json`. Resorts without figures don't get
 the column. A "% | °" switch in the column header shows the figures in percent or degrees
-(kept in the browser). Now: Beidahu's published average slopes.
+(kept in the browser). Now: Beidahu's published average slopes and run lengths.
 
 **Low data mode:** the "Low data" button in the top bar shows only the visitor's pinned
 resorts (pinned beforehand in normal mode): Home and each one's present page. Resorts,

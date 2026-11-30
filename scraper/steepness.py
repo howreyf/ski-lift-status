@@ -1,10 +1,10 @@
-"""Run steepness for the website's run lists, from steepness.yaml (entered by hand).
+"""Run steepness and length for the website's run lists, from steepness.yaml (entered by hand).
 
     python -m scraper.steepness
 
 Reads steepness.yaml, matches each run name to the runs the scraper records for that resort
 (by its English or original name, ignoring case and spacing), and writes
-docs/data/runs/<resort id>.json: {"source": ..., "runs": {run name: {"avg": 18, "max": 35}}}.
+docs/data/runs/<resort id>.json: {"source": ..., "runs": {run name: {"avg": 18, "max": 35, "len": 1200}}}.
 Names that match no run are listed so they can be corrected; files of resorts no longer in
 steepness.yaml are removed. Degrees (avg_deg / max_deg) are converted to percent.
 """
@@ -52,8 +52,10 @@ def convert(entry: dict, runs: list[dict]) -> tuple[dict, list[str]]:
     out, unknown = {}, []
     for name, v in (entry.get("runs") or {}).items():
         v = v or {}
+        length = v.get("length", v.get("len"))
         figures = {k: x for k, x in (("avg", pct(v.get("avg"), v.get("avg_deg"))),
-                                      ("max", pct(v.get("max"), v.get("max_deg")))) if x is not None}
+                                      ("max", pct(v.get("max"), v.get("max_deg"))),
+                                      ("len", round(float(length)) if length is not None else None)) if x is not None}
         target = by_name.get(_key(str(name)))
         if target is None and runs:
             unknown.append(str(name))

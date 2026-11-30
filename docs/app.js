@@ -1098,13 +1098,14 @@ function runsTable(runs, startOpen = false, liftsOpen = null, steepId = null) {
       <summary><span class="summary-title">Runs <span class="muted">· ${open} of ${runs.length} open</span>
         ${runsAlertHtml({ ok: true, lifts_open: liftsOpen, runs_open: open })}</span>
         ${runGradeTotalsHtml(runs)}</summary>
-      <table${steepId ? ` class="steep-off"` : ""}>
-        <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span>${steepUnitToggleHtml()}</th>` : ""}</tr></thead>
+      ${steepId ? runFilterHtml(runs) : ""}
+      <table${steepId ? ` class="steep-off len-off"` : ""}>
+        <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span>${steepUnitToggleHtml()}</th><th class="len-col">Length</th>` : ""}</tr></thead>
         <tbody>${runs.map(x => `
-          <tr>
+          <tr data-status="${esc(x.status)}" data-grade="${esc(gradeOf(x.level).key)}">
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
             <td><span class="badge s-${esc(x.status)}" title="Resort's wording: ${esc(x.raw)}">${esc(RUN_STATUS_LABEL[x.status])}</span>${afterHoursTag(x)}</td>
-            <td>${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) : ""}
+            <td>${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
           </tr>`).join("")}</tbody>
       </table>
       ${steepId ? `<p class="muted small steep-note" data-steep-note hidden></p>` : ""}
@@ -1172,9 +1173,25 @@ async function fillSteepness(root) {
   const fmt = steepFormatter();
   for (const c of cells) {
     const s = files[c.dataset.steepResort]?.runs?.[c.dataset.steepRun];
-    c.innerHTML = s ? `<span title="Average ${fmt(s.avg)}, steepest ${fmt(s.max)}">${fmt(s.avg)} / ${fmt(s.max)}</span>`
+    const has = s && (s.avg != null || s.max != null);
+    c.innerHTML = has ? `<span title="Average ${fmt(s.avg)}, steepest ${fmt(s.max)}">${fmt(s.avg)} / ${fmt(s.max)}</span>`
       : `<span class="muted">${NA}</span>`;
+    const row = c.parentElement, lenCell = row.querySelector("td.len-col");
+    row.dataset.steep = s?.avg ?? "";
+    row.dataset.len = s?.len ?? "";
+    if (lenCell) lenCell.innerHTML = s?.len != null ? `${Number(s.len).toLocaleString("en-GB")} m` : `<span class="muted">${NA}</span>`;
   }
+  // a column (and its filter) only for lists that have some figures
+  root.querySelectorAll("table.len-off").forEach(table => {
+    if (![...table.querySelectorAll("tbody tr")].some(r => r.dataset.len)) return;
+    table.classList.remove("len-off");
+    table.closest("details")?.querySelector('[data-rf-needs="len"]')?.removeAttribute("hidden");
+  });
+  root.querySelectorAll("table").forEach(table => {
+    if ([...table.querySelectorAll("tbody tr")].some(r => r.dataset.steep)) {
+      table.closest("details")?.querySelector('[data-rf-needs="steep"]')?.removeAttribute("hidden");
+    }
+  });
   root.querySelectorAll("table.steep-off, table.steep-refresh").forEach(table => {
     table.classList.remove("steep-refresh");
     const used = [...new Set([...table.querySelectorAll("td[data-steep-run]")].map(c => c.dataset.steepResort))]
@@ -1184,11 +1201,130 @@ async function fillSteepness(root) {
     const note = table.closest("details")?.querySelector("[data-steep-note]");
     if (note) {
       const sources = [...new Set(used.map(id => files[id].source).filter(Boolean))];
-      note.textContent = `Steepness: average / steepest part, in ${steepUnit() === "deg" ? "degrees" : "% (100% = 45°)"}${sources.length ? `. From ${sources.join("; ")}` : ""}.`;
+      note.textContent = `Steepness: average / steepest part, in ${steepUnit() === "deg" ? "degrees" : "% (100% = 45°)"}${
+        table.classList.contains("len-off") ? "" : "; length in metres"}${sources.length ? `. From ${sources.join("; ")}` : ""}.`;
       note.hidden = false;
     }
   });
+  syncRunFilterInputs(root);
+  applyRunFilters(root);
 }
+
+// ------------------------------------------------------------------ runs list filters
+
+// Shared by every runs list and kept while browsing (not saved): status, difficulty grades,
+// steepness range (average, stored in %) and length range (m).
+const runFilter = { status: "all", grades: [], steep: [null, null], len: [null, null] };
+
+function runFilterHtml(runs, hist = false) {
+  if (runs.length < 2) return "";
+  const grades = runsByGrade(runs).map(c => c.grade);
+  const labels = hist ? { all: "All", open: "Opened", closed: "Didn't open" } : { all: "All", open: "Open", closed: "Closed" };
+  const range = (key, label, unit) => `
+      <div class="rf-group" data-rf-needs="${key}" hidden>
+        <span class="rf-label">${label}</span>
+        <input type="number" inputmode="decimal" min="0" step="any" data-rf-${key}="0" placeholder="from" aria-label="${label} from">
+        <span>–</span>
+        <input type="number" inputmode="decimal" min="0" step="any" data-rf-${key}="1" placeholder="to" aria-label="${label} to">
+        <span class="rf-unit"${key === "steep" ? " data-rf-unit" : ""}>${unit}</span>
+      </div>`;
+  return `
+    <div class="run-filter" data-run-filter>
+      <div class="rf-group">
+        <span class="rf-label">Status</span>
+        <div class="seg">${Object.entries(labels).map(([k, l]) =>
+          `<button type="button" class="seg-btn" data-rf-status="${k}">${esc(l)}</button>`).join("")}</div>
+      </div>
+      ${grades.length > 1 ? `<div class="rf-group">
+        <span class="rf-label">Difficulty</span>
+        ${grades.map(g => `<button type="button" class="chip rf-grade" data-rf-grade="${g.key}" aria-pressed="false">
+          <span class="dot grade-${g.key}"></span>${esc(g.word)}</button>`).join("")}
+      </div>` : ""}
+      ${range("steep", "Steepness (avg)", "%")}
+      ${range("len", "Length", "m")}
+      <div class="rf-group rf-end">
+        <span class="rf-count" data-rf-count></span>
+        <button type="button" class="rf-reset" data-rf-reset hidden>Reset</button>
+      </div>
+    </div>`;
+}
+
+function runFilterActive() {
+  return runFilter.status !== "all" || runFilter.grades.length > 0 || [...runFilter.steep, ...runFilter.len].some(v => v != null);
+}
+
+/** Show the inputs in the chosen unit (the filter keeps steepness in %). */
+function syncRunFilterInputs(root = view) {
+  const deg = steepUnit() === "deg";
+  const toUnit = v => (v == null ? "" : deg ? +(Math.atan(v / 100) * 180 / Math.PI).toFixed(1) : +v.toFixed(1));
+  root.querySelectorAll("[data-rf-steep]").forEach(i => { if (document.activeElement !== i) i.value = toUnit(runFilter.steep[+i.dataset.rfSteep]); });
+  root.querySelectorAll("[data-rf-len]").forEach(i => { if (document.activeElement !== i) i.value = runFilter.len[+i.dataset.rfLen] ?? ""; });
+  root.querySelectorAll("[data-rf-unit]").forEach(u => { u.textContent = deg ? "°" : "%"; });
+}
+
+/** Hide the runs that don't pass the filter, in every runs list on the page. */
+function applyRunFilters(root = view) {
+  root.querySelectorAll("[data-run-filter]").forEach(bar => {
+    const details = bar.closest("details");
+    const rows = [...details.querySelectorAll("tbody tr[data-status]")];
+    const present = new Set(rows.map(r => r.dataset.grade));
+    const grades = runFilter.grades.filter(g => present.has(g)); // grades this resort has
+    const steepOn = !bar.querySelector('[data-rf-needs="steep"]').hidden;
+    const lenOn = !bar.querySelector('[data-rf-needs="len"]').hidden;
+    const inRange = (v, [lo, hi]) => v !== "" && (lo == null || +v >= lo) && (hi == null || +v <= hi);
+    let shown = 0;
+    for (const row of rows) {
+      const open = row.dataset.status === "open" || row.dataset.status === "partial";
+      let ok = runFilter.status === "all" || (runFilter.status === "open" ? open : !open);
+      if (ok && grades.length) ok = grades.includes(row.dataset.grade);
+      if (ok && steepOn && runFilter.steep.some(v => v != null)) ok = inRange(row.dataset.steep ?? "", runFilter.steep);
+      if (ok && lenOn && runFilter.len.some(v => v != null)) ok = inRange(row.dataset.len ?? "", runFilter.len);
+      row.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    bar.querySelectorAll("[data-rf-status]").forEach(b => b.classList.toggle("is-active", b.dataset.rfStatus === runFilter.status));
+    bar.querySelectorAll("[data-rf-grade]").forEach(b => {
+      const on = runFilter.grades.includes(b.dataset.rfGrade);
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    bar.querySelector("[data-rf-count]").textContent = shown === rows.length ? `${rows.length} runs` : `Showing ${shown} of ${rows.length} runs`;
+    bar.querySelector("[data-rf-reset]").hidden = !runFilterActive();
+  });
+}
+
+document.addEventListener("click", e => {
+  const status = e.target.closest("[data-rf-status]");
+  const grade = e.target.closest("[data-rf-grade]");
+  const reset = e.target.closest("[data-rf-reset]");
+  if (!status && !grade && !reset) return;
+  if (status) runFilter.status = status.dataset.rfStatus;
+  if (grade) {
+    const g = grade.dataset.rfGrade;
+    runFilter.grades = runFilter.grades.includes(g) ? runFilter.grades.filter(x => x !== g) : [...runFilter.grades, g];
+  }
+  if (reset) Object.assign(runFilter, { status: "all", grades: [], steep: [null, null], len: [null, null] });
+  syncRunFilterInputs(view);
+  applyRunFilters(view);
+});
+
+document.addEventListener("input", e => {
+  const i = e.target.closest("[data-rf-steep], [data-rf-len]");
+  if (!i) return;
+  const v = i.value === "" ? null : Number(i.value);
+  const ok = v == null || Number.isFinite(v);
+  if (!ok) return;
+  if (i.dataset.rfSteep != null) {
+    // typed in the chosen unit; kept in %
+    runFilter.steep[+i.dataset.rfSteep] = v == null ? null : steepUnit() === "deg" ? Math.tan(v * Math.PI / 180) * 100 : v;
+  } else {
+    runFilter.len[+i.dataset.rfLen] = v;
+  }
+  view.querySelectorAll(i.dataset.rfSteep != null ? "[data-rf-steep]" : "[data-rf-len]").forEach(other => {
+    if (other !== i && other.dataset.rfSteep === i.dataset.rfSteep && other.dataset.rfLen === i.dataset.rfLen) other.value = i.value;
+  });
+  applyRunFilters(view);
+});
 
 function mapHtml(info) {
   const m = info.map;

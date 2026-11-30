@@ -1047,14 +1047,15 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
     <details class="detail-table">
       <summary><span class="summary-title">Runs <span class="muted">· ${runsOpened} of ${runs.length} opened this ${word}</span></span>
         ${runGradeTotalsHtml(runs.map(x => x.item))}</summary>
-      <table${steepId ? ` class="steep-off"` : ""}>
-        <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span>${steepUnitToggleHtml()}</th>` : ""}</tr></thead>
-        <tbody>${runs.map(({ item: x, days }) => `
-          <tr>
-            <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note" lang="ja">${esc(x.name)}</span>` : ""}</td>
-            <td>${badge(periodStatus(days, unit, ongoing, latest))}</td>
-            <td>${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) : ""}
-          </tr>`).join("")}</tbody>
+      ${steepId ? runFilterHtml(runs.map(x => x.item), true) : ""}
+      <table${steepId ? ` class="steep-off len-off"` : ""}>
+        <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span>${steepUnitToggleHtml()}</th><th class="len-col">Length</th>` : ""}</tr></thead>
+        <tbody>${runs.map(({ item: x, days }) => { const st = periodStatus(days, unit, ongoing, latest); return `
+          <tr data-status="${esc(st.cls)}" data-grade="${esc(gradeOf(x.level).key)}">
+            <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
+            <td>${badge(st)}</td>
+            <td>${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
+          </tr>`; }).join("")}</tbody>
       </table>
       ${steepId ? `<p class="muted small steep-note" data-steep-note hidden></p>` : ""}
     </details>`;

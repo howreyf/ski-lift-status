@@ -838,3 +838,26 @@ table.steep-off .steep-col { display: none; }   /* the resort has no steepness f
   color: var(--muted); background: transparent; border: 0;
 }
 .unit-toggle button.is-on { color: var(--bg); background: var(--text); }
+
+/* runs list filters (status, difficulty, steepness, length) */
+.run-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+.rf-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rf-group[hidden] { display: none; }
+.rf-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.run-filter .seg-btn { padding: 4px 10px; font-size: 13px; }
+.rf-grade { padding: 3px 10px; font-size: 13px; gap: 6px; }
+.rf-grade .dot { width: 10px; height: 10px; }
+.run-filter input[type="number"] {
+  width: 70px; padding: 4px 6px; font: inherit; font-size: 13px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 3px;
+}
+.rf-unit { font-size: 13px; color: var(--muted); }
+.rf-end { margin-left: auto; }
+.rf-count { font-size: 13px; color: var(--muted); }
+.rf-reset { font: inherit; font-size: 13px; font-weight: 700; color: var(--text); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 2px 4px; }
+table.len-off .len-col { display: none; }   /* the resort has no run lengths */
+td.len-col { white-space: nowrap; }
+@media (max-width: 680px) {
+  /* a list wider than the screen scrolls sideways inside its box (names stay whole) */
+  details.detail-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
