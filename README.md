@@ -34,7 +34,10 @@ a good result with a failure or a shorter lift list.
 
 ## The website (`docs/`)
 
-Plain HTML/CSS/JavaScript, no build step. Pages (the part after `#` in the address):
+Plain HTML/CSS/JavaScript, no build step. The look is black and off-white (near-black background and panels,
+off-white text and accents, squared-off corners, uppercase headings), the same in light and dark
+mode: the "theme" block at the end of `docs/style.css`. Run grades and open/closed badges keep
+their colours. Pages (the part after `#` in the address):
 
 | Page | Address | What's on it |
 |---|---|---|

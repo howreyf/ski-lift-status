@@ -235,7 +235,7 @@ function seasonShort(label) {
   return label.slice(2);
 }
 function seriesColor(i) {
-  const dark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+  const dark = true; // the site is always black (see the theme in style.css)
   return (dark ? SERIES_DARK : SERIES_LIGHT)[i % 8];
 }
 

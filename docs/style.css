@@ -756,3 +756,71 @@ button.pin-prompt { width: 100%; font: inherit; text-align: left; cursor: pointe
   .lowdata-toggle { padding: 6px 9px; margin-left: 2px; }
   body.low-data .lowdata-label { display: inline; }   /* room for the label once the tabs are folded */
 }
+
+/* ================================================================ theme: black and off-white
+   Near-black background and panels with hairline borders, off-white text and accents (like a
+   monochrome football broadcast overlay), squared-off corners and tight uppercase headings.
+   The same in light and dark mode. Run grades and open/closed colours keep their meaning. */
+:root, :root:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --card: #131313;
+  --text: #ece8df;
+  --muted: #8f8a80;
+  --line: #262626;
+  --accent: #ece8df;
+  --accent-soft: rgba(236, 232, 223, .09);
+  --open-bg: #14271a;   --open-fg: #93d6a6;
+  --hold-bg: #302712;   --hold-fg: #e8c46e;
+  --closed-bg: #1f1f1f; --closed-fg: #a9a49a;
+  --unknown-bg: #262230; --unknown-fg: #c2b6e2;
+  --warn: #e8c46e;
+  --grade-black: #000000;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .6);
+}
+.box, .box-fill { --fill-green: rgba(147, 214, 166, .12); --fill-blue: rgba(236, 232, 223, .08);
+  --scale-track: #2a2a2a; --scale-fill: #bdb8ad; --marker: #ece8df; }
+.fill-green .box-fill { border-right-color: rgba(147, 214, 166, .4); }
+.fill-blue .box-fill { border-right-color: rgba(236, 232, 223, .35); }
+body { background-image: url(contours-dark.svg); }
+
+/* top bar: solid black with a hairline */
+.topbar { background: #050505; border-bottom-color: #222; }
+.brand { text-transform: uppercase; letter-spacing: .12em; font-weight: 800; font-size: 15px; }
+.tabs a { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; font-weight: 700; border-radius: 3px; }
+.tabs a[aria-current="page"] { background: var(--text); color: var(--bg); }
+.lowdata-toggle { border-radius: 3px; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 700; }
+.lowdata-toggle[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* headings */
+.page-title, .hero-title, .home-section-title, .area-members h2, .map h2 { text-transform: uppercase; letter-spacing: .03em; }
+.hero-title { letter-spacing: .01em; text-shadow: 0 0 30px var(--bg), 0 0 10px var(--bg); }
+.box-label, .table-head, .group-title, .region-title, .sort-title, th { text-transform: uppercase; letter-spacing: .08em; }
+.group-title, .table-head { background: #0e0e0e; }
+
+/* squared-off corners */
+.resort-table, .box, .detail-table, .search-input, .search-list, .sort-button, .sort-pop, .seg, .seg-btn,
+.button, .pin-large, .member-card, .pin-prompt, .toast, .chip, .picker, .pk-field, .pk-arrow, .pk-pop,
+.cmp-range-bar, .hl-box, .stale-note, .box-alert, .demo-banner, .area-toggle { border-radius: 3px; }
+.badge { border-radius: 2px; }
+
+/* buttons and selected controls: off-white on black */
+.button { background: var(--text); color: var(--bg); text-transform: uppercase; letter-spacing: .06em; font-size: 13px; font-weight: 800; }
+.button-secondary { background: transparent; color: var(--text); border-color: #3a3a3a; }
+.button-secondary:hover { background: var(--accent-soft); }
+.seg-btn.is-active, .chip.is-on, .sort-button.is-on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.chip.is-on .chip-count { color: var(--bg); }
+.resort-row:hover { background: rgba(236, 232, 223, .05); }
+a { color: var(--text); }
+.night { color: #c9c2ff; }
+.wx-snow { background: linear-gradient(#1d2733, #29384a); }
+.badge-historical { background: transparent; color: var(--text); border: 1px solid #3a3a3a; border-radius: 2px;
+  text-transform: uppercase; letter-spacing: .08em; }
+.facts { border-radius: 3px; }
+@media (max-width: 680px) {
+  .tabs a { font-size: 12px; letter-spacing: .03em; padding: 6px 7px; }
+  .tabs { gap: 2px; }
+}
+@media (max-width: 360px) {
+  .tabs a { font-size: 11px; letter-spacing: 0; padding: 6px 5px; }
+}
