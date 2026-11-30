@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-11-30T01:22:42+00:00",
- "last_checked": "2026-11-30T01:22:42+00:00",
+ "last_updated": "2026-11-30T02:44:58+00:00",
+ "last_checked": "2026-11-30T02:44:58+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -1150,42 +1150,42 @@
      "runs_total": 34,
      "snow_depth_max_cm": null,
      "snow_depth_max_date": null,
-     "summit_min_c": null,
-     "summit_max_c": null,
-     "summit_lowest_mean_c": null,
-     "summit_highest_mean_c": null,
-     "base_min_c": null,
-     "base_max_c": null,
-     "base_lowest_mean_c": null,
-     "base_highest_mean_c": null,
-     "summit_mean_c": null,
-     "base_mean_c": null,
+     "summit_min_c": -17.6,
+     "summit_max_c": -6.7,
+     "summit_lowest_mean_c": -11.3,
+     "summit_highest_mean_c": -11.3,
+     "base_min_c": -12.4,
+     "base_max_c": -1.5,
+     "base_lowest_mean_c": -6.1,
+     "base_highest_mean_c": -6.1,
+     "summit_mean_c": -11.3,
+     "base_mean_c": -6.1,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 1
+     "days_recorded": 2
     },
     "changbaishan-wanda": {
      "lifts_total": 6,
      "runs_total": 23,
      "snow_depth_max_cm": null,
      "snow_depth_max_date": null,
-     "summit_min_c": null,
-     "summit_max_c": null,
-     "summit_lowest_mean_c": null,
-     "summit_highest_mean_c": null,
-     "base_min_c": null,
-     "base_max_c": null,
-     "base_lowest_mean_c": null,
-     "base_highest_mean_c": null,
-     "summit_mean_c": null,
-     "base_mean_c": null,
+     "summit_min_c": -17.3,
+     "summit_max_c": -5.4,
+     "summit_lowest_mean_c": -10.6,
+     "summit_highest_mean_c": -10.6,
+     "base_min_c": -14.9,
+     "base_max_c": -3.0,
+     "base_lowest_mean_c": -8.2,
+     "base_highest_mean_c": -8.2,
+     "summit_mean_c": -10.6,
+     "base_mean_c": -8.2,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 12,
      "new_snow_max_cm": 12,
      "new_snow_mean_cm": 12.0,
-     "days_recorded": 1
+     "days_recorded": 2
     }
    },
    "files": {
@@ -1210,7 +1210,8 @@
      "2026-11-29"
     ],
     "china": [
-     "2026-11-29"
+     "2026-11-29",
+     "2026-11-30"
     ]
    }
   }
