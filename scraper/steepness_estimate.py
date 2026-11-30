@@ -31,7 +31,8 @@ import requests
 from scraper.run import ROOT
 from scraper.common import clean_text
 
-OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter")
+OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+            "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter")
 TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 TILE_ZOOM = 13
 HEADERS = {"User-Agent": "ski-status-steepness/1.0"}

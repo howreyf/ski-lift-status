@@ -21,6 +21,7 @@ from "A & B" / "A + B" rows, or from `aliases` in run_details.yaml.
 
 from __future__ import annotations
 
+import contextlib
 import csv
 import io
 import math
@@ -351,7 +352,14 @@ def main(argv: list[str]) -> int:
         if not runs:
             continue
         estimates = {}
+        first = None
         if use_estimates:
+            with contextlib.redirect_stdout(io.StringIO()):   # a dry run: which runs still lack figures
+                first = build(resort, rows.get(rid, []), runs, cfg, manual, {}, False)
+        grouped = {n for g in (first or {}).get("groups", []) for n in g["members"]}
+        lacking = first and any(not {"avg", "max"} & set(first["runs"].get(r["name"], {}))
+                                for r in runs if r["name"] not in grouped)
+        if lacking:   # only download map data when some run has no figures
             from scraper import steepness_estimate
             try:
                 estimates = steepness_estimate.resort_steepness(resort, runs)
