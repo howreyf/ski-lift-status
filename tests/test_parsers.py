@@ -601,6 +601,20 @@ class TestGroupsAndLocalTime(unittest.TestCase):
         old_live = dict(live, date="2026-11-29")         # live older than the record: keep the lists
         self.assertIn("lifts", now_payload(resort, index, season, old_live, schedule)["record"])
 
+    def test_fallback_url_used_when_data_url_fails(self):
+        from unittest import mock
+        import scraper.run as R
+        resort = next(r for r in load_config() if r["id"] == "gala-yuzawa")
+        page = (FIXTURES / "gala_yuzawa_ja.html").read_text(encoding="utf-8")
+        def fake(url, method, referer, data=None):
+            if url == resort["data_url"]:
+                raise R.fetch.__globals__["requests"].ConnectTimeout("proxy down")
+            return page
+        with mock.patch.object(R, "fetch_once", side_effect=fake) as f:
+            result = R.scrape_resort(resort)
+        self.assertTrue(result["ok"], result.get("error"))
+        self.assertEqual([c.args[0] for c in f.call_args_list], [resort["data_url"], resort["fallback_url"]])
+
     def test_group_defaults_fill_in_missing_fields(self):
         from scraper.run import resolve
         groups = {"japan": {"country": "Japan", "timezone": "Asia/Tokyo"}, "europe": {"timezone": "Europe/Rome"}}

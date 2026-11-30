@@ -15,7 +15,9 @@
 #   snow_url  (optional) a separate page with the snow report (the parser's parse_snow reads it);
 #             snow_post: send this form body as a POST instead of a GET
 #   data_url  (optional) where the data is actually downloaded from, when the page loads it
-#             from a separate feed; `url` is still the page linked from the website
+#             from a separate feed (or has to be fetched another way); `url` is still the page
+#             linked from the website
+#   fallback_url (optional) tried when data_url fails
 #   fetch     "html" (plain download, default) or "browser" (Playwright, for JavaScript-built pages)
 #   options   extra settings passed to the parser (optional)
 #   enabled   set to false to skip a resort (e.g. parser not written yet, or site broken)
@@ -298,6 +300,11 @@ resorts:
     website: https://gala.co.jp/winter/?wovn=en
     map: { type: image, url: "https://gala.co.jp/winter/wp-content/themes/gala_winter/img/gelande/course_map.jpg" }
     url: https://gala.co.jp/winter/gelande/?wovn=en
+    # gala.co.jp doesn't answer GitHub's servers (every connection times out), so the page is
+    # fetched through Google Translate's proxy, which returns it unchanged (in Japanese; the
+    # parser reads that). The direct address is the fallback.
+    data_url: https://gala-co-jp.translate.goog/winter/gelande/?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en
+    fallback_url: https://gala.co.jp/winter/gelande/?wovn=en
     parser: gala_yuzawa
     enabled: true
 

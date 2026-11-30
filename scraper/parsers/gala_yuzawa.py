@@ -7,6 +7,9 @@ the server sends the plain Japanese page instead. Both versions are handled.
 Lifts: ○ scheduled to operate today, × not today, － season over.
 Courses: ○ open, △ partly open, × closed.
 No hours, snow depth or temperature on this page (N/A).
+
+gala.co.jp doesn't answer GitHub's servers, so resorts.yaml fetches the page through Google
+Translate's proxy (gala-co-jp.translate.goog), which passes the Japanese page through as is.
 """
 
 from __future__ import annotations

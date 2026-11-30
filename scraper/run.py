@@ -200,8 +200,14 @@ def scrape_resort(resort: dict, html_override: str | None = None, now: datetime 
         method = resort.get("fetch", "html")
         if html_override is not None:
             html = html_override
-        elif resort.get("data_url"):  # resort publishes its data separately (e.g. a JSON feed)
-            html = fetch_once(resort["data_url"], method, resort["url"])
+        elif resort.get("data_url"):  # data from another address (a JSON feed, or a proxy)
+            try:
+                html = fetch_once(resort["data_url"], method, resort["url"])
+            except Exception as e:
+                if not resort.get("fallback_url"):
+                    raise
+                print(f"  {type(e).__name__} for data_url; trying fallback_url")
+                html = fetch_once(resort["fallback_url"], method, None)
         else:
             html = fetch_once(resort["url"], method, None)
         parsed = parser.parse(html, resort.get("options") or {})
