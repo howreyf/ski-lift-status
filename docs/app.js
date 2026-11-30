@@ -1087,7 +1087,9 @@ function liftsTable(lifts, startOpen = false, ns = null) {
     </details>`;
 }
 
-function runsTable(runs, startOpen = false, liftsOpen = null) {
+/** `steepId`: the resort whose run steepness to show (resort and Historical pages; Compare's
+ *  narrow columns leave it out). Filled in by fillSteepness() once the page is drawn. */
+function runsTable(runs, startOpen = false, liftsOpen = null, steepId = null) {
   if (!runs.length) return `<p class="muted small">Runs: ${NA} (the resort doesn't publish run status).</p>`;
   const open = runs.filter(x => x.status === "open" || x.status === "partial").length;
   return `
@@ -1096,15 +1098,50 @@ function runsTable(runs, startOpen = false, liftsOpen = null) {
         ${runsAlertHtml({ ok: true, lifts_open: liftsOpen, runs_open: open })}</span>
         ${runGradeTotalsHtml(runs)}</summary>
       <table>
-        <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th></tr></thead>
+        <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th>${steepId ? `<th>Steepness <span class="th-sub">avg / max</span></th>` : ""}</tr></thead>
         <tbody>${runs.map(x => `
           <tr>
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
             <td><span class="badge s-${esc(x.status)}" title="Resort's wording: ${esc(x.raw)}">${esc(RUN_STATUS_LABEL[x.status])}</span>${afterHoursTag(x)}</td>
-            <td>${difficultyHtml(x.level)}</td>
+            <td>${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) : ""}
           </tr>`).join("")}</tbody>
       </table>
+      ${steepId ? `<p class="muted small steep-note">Steepness: the run's average / its steepest 100 m, in % (100% = 45°).
+          Estimated from OpenStreetMap run lines and terrain heights (Copernicus GLO-90) unless the resort publishes it;
+          the terrain model smooths short steep pitches, so the maximum can be higher on the slope. N/A: the run isn't on the map.</p>` : ""}
     </details>`;
+}
+
+// ------------------------------------------------------------------ run steepness (data/runs/<id>.json)
+
+const steepFiles = new Map(); // resort id -> Promise of its file (or null)
+
+function loadSteepness(id) {
+  if (!steepFiles.has(id)) {
+    steepFiles.set(id, fetch(`data/runs/${encodeURIComponent(id)}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null));
+  }
+  return steepFiles.get(id);
+}
+
+/** A run's steepness cell, filled in later. Runs of an area (Niseko United) look themselves up
+ *  in their own resort's file, under their own name. */
+function steepCell(pageId, x) {
+  return `<td class="num steep" data-steep-resort="${esc(x.resort || pageId)}" data-steep-run="${esc(x.orig || x.name)}">…</td>`;
+}
+
+async function fillSteepness(root) {
+  const cells = [...root.querySelectorAll("td[data-steep-run]")];
+  if (!cells.length) return;
+  const ids = [...new Set(cells.map(c => c.dataset.steepResort))];
+  const files = Object.fromEntries(await Promise.all(ids.map(async id => [id, await loadSteepness(id)])));
+  for (const c of cells) {
+    const s = files[c.dataset.steepResort]?.runs?.[c.dataset.steepRun];
+    if (!s) { c.innerHTML = `<span class="muted">${NA}</span>`; continue; }
+    const from = s.src === "estimate" ? "estimated from map and terrain data"
+      : s.src === "resort" ? "the resort's figure" : "average: the resort's figure; maximum: estimated from map and terrain data";
+    const pct = v => (v == null ? NA : `${v}%`);
+    c.innerHTML = `<span title="Average ${pct(s.avg)}, steepest 100 m ${pct(s.max)} (${from})">${pct(s.avg)} / ${pct(s.max)}</span>`;
+  }
 }
 
 function mapHtml(info) {
@@ -1186,8 +1223,9 @@ async function renderResortPage(id, date) {
       const mr = isLatest ? currentResult(m) : day?.results?.[m];
       return mr?.ok ? `Lifts ${liftsHtml(m, mr)} · Runs ${runsHtml(mr)}` : mr ? `<span class="warn">Couldn't read page</span>` : NA;
     }, m => isLatest ? `#/resort/${m}` : `#/resort/${m}/${date}`) : ""}
-    ${r?.ok ? liftsTable(r.lifts, false, nightSkiing(id, date)) + runsTable(r.runs || [], false, r.lifts_open) : ""}
+    ${r?.ok ? liftsTable(r.lifts, false, nightSkiing(id, date)) + runsTable(r.runs || [], false, r.lifts_open, id) : ""}
     ${mapHtml(info)}`;
+  fillSteepness(view);
 
   view.querySelector("button[data-pin]").addEventListener("click", () => {
     if (pins.toggle(id)) renderResortPage(id, isLatest ? null : date);

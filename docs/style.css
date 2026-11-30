@@ -824,3 +824,8 @@ a { color: var(--text); }
 @media (max-width: 360px) {
   .tabs a { font-size: 11px; letter-spacing: 0; padding: 6px 5px; }
 }
+
+/* run steepness column */
+.th-sub { font-weight: 600; text-transform: none; letter-spacing: 0; opacity: .75; }
+td.steep { white-space: nowrap; }
+.steep-note { margin: 4px 0 10px; }

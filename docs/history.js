@@ -918,7 +918,7 @@ async function mountDayView(id, key, host, ui, opts) {
   const [sStart, sEnd] = periodRange("season", seasonOf(date));
   const table = !r ? `<p class="muted">No record for this day.</p>`
     : !r.ok ? `<p class="muted">Couldn't read the resort's page this day.</p>`
-    : key === "lifts" ? liftsTable(r.lifts, true, nightSkiing(id, date)) : runsTable(r.runs || [], true, r.lifts_open);
+    : key === "lifts" ? liftsTable(r.lifts, true, nightSkiing(id, date)) : runsTable(r.runs || [], true, r.lifts_open, id);
   host.innerHTML = `
     <div class="dayview-head">
       <div class="dayview-nav">
@@ -1012,11 +1012,12 @@ function mountExpanded(id, recs, facts) {
     ui.bucket = { ...(ui.bucket || {}), [ui.unit]: b.dataset.bucket };
     mountExpanded(id, recs, facts);
   }));
+  fillSteepness(view);
 }
 
 // ------------------------------------------------------------------ lists below the boxes
 
-function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.latestDate) {
+function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.latestDate, steepId = null) {
   const ok = recs.filter(x => x.r.ok);
   if (!ok.length) return "";
   const word = unitWord(unit);
@@ -1047,14 +1048,17 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
       <summary><span class="summary-title">Runs <span class="muted">· ${runsOpened} of ${runs.length} opened this ${word}</span></span>
         ${runGradeTotalsHtml(runs.map(x => x.item))}</summary>
       <table>
-        <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th></tr></thead>
+        <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th>${steepId ? `<th>Steepness <span class="th-sub">avg / max</span></th>` : ""}</tr></thead>
         <tbody>${runs.map(({ item: x, days }) => `
           <tr>
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note" lang="ja">${esc(x.name)}</span>` : ""}</td>
             <td>${badge(periodStatus(days, unit, ongoing, latest))}</td>
-            <td>${difficultyHtml(x.level)}</td>
+            <td>${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) : ""}
           </tr>`).join("")}</tbody>
       </table>
+      ${steepId ? `<p class="muted small steep-note">Steepness: the run's average / its steepest 100 m, in % (100% = 45°).
+          Estimated from OpenStreetMap run lines and terrain heights (Copernicus GLO-90) unless the resort publishes it;
+          the terrain model smooths short steep pitches, so the maximum can be higher on the slope. N/A: the run isn't on the map.</p>` : ""}
     </details>`;
   return html;
 }
@@ -1122,11 +1126,11 @@ async function renderHistoryPage(id, unit, value, carry = null) {
     content = `
       ${!r ? `<p class="warn">No record for this day.</p>` : !r.ok ? `<p class="warn">Couldn't read the resort's page this day.</p>` : ""}
       <div class="boxes">${dayBoxes(id, r, value, historyUI)}</div>
-      ${r?.ok ? liftsTable(r.lifts, false, nightSkiing(id, value)) + runsTable(r.runs || [], false, r.lifts_open) : ""}`;
+      ${r?.ok ? liftsTable(r.lifts, false, nightSkiing(id, value)) + runsTable(r.runs || [], false, r.lifts_open, id) : ""}`;
   } else {
     content = `
       <div class="boxes">${periodBoxes(id, recs, historyUI)}</div>
-      ${recs.length ? periodListsHtml(recs, unit, todayIso() <= end, nightSkiing(id, start), latestDateOf(id)) : `<p class="muted">No data recorded in this period.</p>`}`;
+      ${recs.length ? periodListsHtml(recs, unit, todayIso() <= end, nightSkiing(id, start), latestDateOf(id), id) : `<p class="muted">No data recorded in this period.</p>`}`;
   }
 
   view.innerHTML = `
@@ -1188,6 +1192,7 @@ async function renderHistoryPage(id, unit, value, carry = null) {
     renderHistoryPage(id, unit, value, { expanded: null });
   });
   if (historyUI.expanded) mountExpanded(id, recs, facts);
+  fillSteepness(view);
 }
 
 // ------------------------------------------------------------------ demo season (only with ?demo)

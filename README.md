@@ -52,6 +52,18 @@ their colours. Pages (the part after `#` in the address):
 
 | Compare | `#/compare` | One list of up to 10 resorts, each with a season (e.g. 26-27), shared by both modes, and one time range at the top for all of them: Season (each resort's whole season) or Month, from one month to another (e.g. December–January of each resort's own season). Graph mode: a line each, seasons lined up by date; choose the data point and "As a percentage". Side-by-side mode: a column each, sections open together |
 
+**Run steepness:** the runs lists (resort pages and Historical) show each run's average
+steepness and its steepest 100 m, in % (100% = 45°). Few resorts publish this, so
+`python -m scraper.steepness` estimates it: each run's line from OpenStreetMap (matched to the
+run names the scraper records; pieces of a run joined together, same-named runs at
+neighbouring resorts left out) and heights every 20 m from the Copernicus GLO-90 terrain model
+(Open-Meteo's elevation API), smoothed over 100 m. Average = drop / length; maximum = the
+steepest 100 m. Checked against Beidahu, which publishes average slopes: the estimates were
+2 percentage points off on average. Where a resort publishes a figure (Beidahu's averages) it's
+used instead. The terrain model is coarse, so short steep pitches come out gentler than they
+are. Results: `docs/data/runs/<id>.json`; runs that aren't on the map show N/A. Run it again
+now and then (downloads are cached in `.cache/steepness/`).
+
 **Low data mode:** the "Low data" button in the top bar shows only the visitor's pinned
 resorts (pinned beforehand in normal mode): Home and each one's present page. Resorts,
 Historical and Compare fold into the button (animation) and can't be opened; links to them go

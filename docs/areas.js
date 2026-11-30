@@ -99,7 +99,7 @@ function combineRecords(aid, entries) {
   const members = Object.fromEntries(entries.map(([id, r]) => [id, r ? !!r.ok : null]));
   if (!ok.length) return { ok: false, error: "None of its resorts' pages could be read", members, lifts: [], runs: [] };
   const tag = (id, x) => ({ ...x, name: `${x.name} (${memberShortName(aid, id)})`,
-    name_en: `${x.name_en} (${memberShortName(aid, id)})`, resort: id });
+    name_en: `${x.name_en} (${memberShortName(aid, id)})`, resort: id, orig: x.name });
   const withRuns = ok.filter(([, r]) => r.runs?.length);
   const outlooks = ok.map(([, r]) => r.snow_outlook).filter(Boolean);
   const nearest = outlooks.filter(o => o.date).sort((a, b) => a.date.localeCompare(b.date))[0];
