@@ -830,3 +830,11 @@ a { color: var(--text); }
 td.steep { white-space: nowrap; }
 table.steep-off .steep-col { display: none; }   /* the resort has no steepness figures */
 .steep-note { margin: 4px 0 10px; }
+
+/* % | ° switch in the Steepness column header */
+.unit-toggle { display: inline-flex; margin-left: 8px; border: 1px solid var(--line); border-radius: 3px; vertical-align: 1px; }
+.unit-toggle button {
+  font: inherit; font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 7px; cursor: pointer;
+  color: var(--muted); background: transparent; border: 0;
+}
+.unit-toggle button.is-on { color: var(--bg); background: var(--text); }

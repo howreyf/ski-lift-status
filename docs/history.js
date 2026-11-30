@@ -1048,7 +1048,7 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
       <summary><span class="summary-title">Runs <span class="muted">· ${runsOpened} of ${runs.length} opened this ${word}</span></span>
         ${runGradeTotalsHtml(runs.map(x => x.item))}</summary>
       <table${steepId ? ` class="steep-off"` : ""}>
-        <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span></th>` : ""}</tr></thead>
+        <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span>${steepUnitToggleHtml()}</th>` : ""}</tr></thead>
         <tbody>${runs.map(({ item: x, days }) => `
           <tr>
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note" lang="ja">${esc(x.name)}</span>` : ""}</td>

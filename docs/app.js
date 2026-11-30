@@ -1099,7 +1099,7 @@ function runsTable(runs, startOpen = false, liftsOpen = null, steepId = null) {
         ${runsAlertHtml({ ok: true, lifts_open: liftsOpen, runs_open: open })}</span>
         ${runGradeTotalsHtml(runs)}</summary>
       <table${steepId ? ` class="steep-off"` : ""}>
-        <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span></th>` : ""}</tr></thead>
+        <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span>${steepUnitToggleHtml()}</th>` : ""}</tr></thead>
         <tbody>${runs.map(x => `
           <tr>
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
@@ -1128,6 +1128,40 @@ function steepCell(pageId, x) {
   return `<td class="num steep steep-col" data-steep-resort="${esc(x.resort || pageId)}" data-steep-run="${esc(x.orig || x.name)}">…</td>`;
 }
 
+/** Steepness in % (as stored) or degrees: the visitor's choice, kept in the browser. */
+function steepUnit() {
+  try { return localStorage.getItem("steepUnit") === "deg" ? "deg" : "pct"; } catch { return "pct"; }
+}
+
+/** 17.6 (%) -> "17.6%", or in degrees "10.0°". Missing -> "–". */
+function steepFormatter(unit = steepUnit()) {
+  return v => (v == null ? "–" : unit === "deg" ? `${(Math.atan(v / 100) * 180 / Math.PI).toFixed(1)}°` : `${v}%`);
+}
+
+/** The "% | °" switch in the Steepness column header. */
+function steepUnitToggleHtml() {
+  const unit = steepUnit();
+  return `<span class="unit-toggle" role="group" aria-label="Steepness unit">${[["pct", "%"], ["deg", "°"]].map(([u, label]) =>
+    `<button type="button" data-steep-unit="${u}" aria-pressed="${u === unit}"${u === unit ? ` class="is-on"` : ""}
+      title="${u === "pct" ? "Percent (100% = 45°)" : "Degrees"}">${label}</button>`).join("")}</span>`;
+}
+
+// One click handler for every switch on every page.
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-steep-unit]");
+  if (!b) return;
+  e.preventDefault();
+  e.stopPropagation();
+  try { localStorage.setItem("steepUnit", b.dataset.steepUnit); } catch { /* ignore */ }
+  document.querySelectorAll("[data-steep-unit]").forEach(x => {
+    const on = x.dataset.steepUnit === b.dataset.steepUnit;
+    x.classList.toggle("is-on", on);
+    x.setAttribute("aria-pressed", String(on));
+  });
+  document.querySelectorAll("table").forEach(t => t.classList.contains("steep-off") || t.classList.add("steep-refresh"));
+  fillSteepness(view);
+});
+
 /** Fill in the steepness cells. A list whose resort(s) have no figures keeps the column
  *  hidden; otherwise it's shown, with the source(s) under the list. */
 async function fillSteepness(root) {
@@ -1135,13 +1169,14 @@ async function fillSteepness(root) {
   if (!cells.length) return;
   const ids = [...new Set(cells.map(c => c.dataset.steepResort))];
   const files = Object.fromEntries(await Promise.all(ids.map(async id => [id, await loadSteepness(id)])));
-  const pct = v => (v == null ? "–" : `${v}%`);
+  const fmt = steepFormatter();
   for (const c of cells) {
     const s = files[c.dataset.steepResort]?.runs?.[c.dataset.steepRun];
-    c.innerHTML = s ? `<span title="Average ${pct(s.avg)}, steepest ${pct(s.max)}">${pct(s.avg)} / ${pct(s.max)}</span>`
+    c.innerHTML = s ? `<span title="Average ${fmt(s.avg)}, steepest ${fmt(s.max)}">${fmt(s.avg)} / ${fmt(s.max)}</span>`
       : `<span class="muted">${NA}</span>`;
   }
-  root.querySelectorAll("table.steep-off").forEach(table => {
+  root.querySelectorAll("table.steep-off, table.steep-refresh").forEach(table => {
+    table.classList.remove("steep-refresh");
     const used = [...new Set([...table.querySelectorAll("td[data-steep-run]")].map(c => c.dataset.steepResort))]
       .filter(id => Object.keys(files[id]?.runs || {}).length);
     if (!used.length) return;
@@ -1149,7 +1184,7 @@ async function fillSteepness(root) {
     const note = table.closest("details")?.querySelector("[data-steep-note]");
     if (note) {
       const sources = [...new Set(used.map(id => files[id].source).filter(Boolean))];
-      note.textContent = `Steepness: average / steepest part, in % (100% = 45°)${sources.length ? `. From ${sources.join("; ")}` : ""}.`;
+      note.textContent = `Steepness: average / steepest part, in ${steepUnit() === "deg" ? "degrees" : "% (100% = 45°)"}${sources.length ? `. From ${sources.join("; ")}` : ""}.`;
       note.hidden = false;
     }
   });

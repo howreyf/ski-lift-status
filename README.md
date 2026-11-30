@@ -58,7 +58,8 @@ are shown (nothing is estimated): per resort a `source` (shown under the list) a
 `avg` / `max` in percent or `avg_deg` / `max_deg` in degrees. After editing it, run
 `python -m scraper.steepness`: it checks every run name against the resort's runs (English
 or original name) and writes `docs/data/runs/<id>.json`. Resorts without figures don't get
-the column. Now: Beidahu's published average slopes.
+the column. A "% | °" switch in the column header shows the figures in percent or degrees
+(kept in the browser). Now: Beidahu's published average slopes.
 
 **Low data mode:** the "Low data" button in the top bar shows only the visitor's pinned
 resorts (pinned beforehand in normal mode): Home and each one's present page. Resorts,
