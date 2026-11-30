@@ -54,9 +54,11 @@ their colours. Pages (the part after `#` in the address):
 
 **Runs list filters:** above each runs list (resort pages and Historical): status (All / Open /
 Closed, or Opened / Didn't open on Historical), difficulty (one button per grade, several at
-once), and, for resorts with figures, average steepness and length ranges (steepness typed in
-the chosen % / ° unit). Shared by every list and kept while browsing; a count shows how many
-runs pass (a run made of several sections counts once); Reset clears them.
+once), and, for resorts with figures, a length range and the order by steepness (the
+resort's order, steepest first or least steep first, by average steepness; it orders the list
+and hides nothing; runs without figures go last). Shared by every list and kept while browsing;
+a count shows how many runs pass (a run made of several sections counts once and moves with
+its sections); Reset clears them.
 
 **Run details (number, difficulty, steepness, length):** the runs lists (resort pages and
 Historical) show each run's average / steepest steepness (% or °, switch in the column header,

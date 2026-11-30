@@ -1186,6 +1186,7 @@ async function fillSteepness(root) {
     c.innerHTML = steepHtml(s);
     const row = c.parentElement, lenCell = row.querySelector("td.len-col");
     row.dataset.steep = s?.avg ?? "";
+    row.dataset.steepMax = s?.max ?? "";
     row.dataset.len = s?.len ?? "";
     if (lenCell) lenCell.innerHTML = lenHtml(s);
     // difficulty the resort doesn't publish
@@ -1296,7 +1297,7 @@ function groupRuns(table, files, steepHtml, lenHtml) {
         : (members.map(r => r.dataset.grade).find(k => k !== "other") || "other");
       const tr = document.createElement("tr");
       tr.className = "run-group";
-      Object.assign(tr.dataset, { status, grade, steep: g.avg ?? "", len: g.len ?? "", group: key });
+      Object.assign(tr.dataset, { status, grade, steep: g.avg ?? "", steepMax: g.max ?? "", len: g.len ?? "", group: key });
       tr.innerHTML = `
         <td><button type="button" class="seg-toggle" data-seg-toggle="${esc(key)}" aria-expanded="false"
           title="Show its ${members.length} sections"><span class="seg-arrow" aria-hidden="true">▸</span>${
@@ -1305,6 +1306,7 @@ function groupRuns(table, files, steepHtml, lenHtml) {
         <td class="diff-cell">${own}</td>
         <td class="num steep steep-col" data-steep-group="${esc(key)}">${steepHtml(g)}</td>
         <td class="num len-col">${lenHtml(g)}</td>`;
+      if (members[0].dataset.order != null) tr.dataset.order = members[0].dataset.order;
       members[0].before(tr);
       let at = tr;
       for (const m of members) {
@@ -1379,8 +1381,10 @@ document.addEventListener("click", e => {
 // ------------------------------------------------------------------ runs list filters
 
 // Shared by every runs list and kept while browsing (not saved): status, difficulty grades,
-// steepness range (average, stored in %) and length range (m).
-const runFilter = { status: "all", grades: [], steep: [null, null], len: [null, null] };
+// length range (m), and the order by steepness ("" = the resort's own order, "desc" = steepest
+// first, "asc" = least steep first; it orders the list, it doesn't hide runs).
+const runFilter = { status: "all", grades: [], len: [null, null], steepSort: "" };
+const STEEP_SORTS = [["", "Resort's order"], ["desc", "Steepest first"], ["asc", "Least steep first"]];
 
 function runFilterHtml(runs, hist = false) {
   if (runs.length < 2) return "";
@@ -1392,7 +1396,7 @@ function runFilterHtml(runs, hist = false) {
         <input type="number" inputmode="decimal" min="0" step="any" data-rf-${key}="0" placeholder="from" aria-label="${label} from">
         <span>–</span>
         <input type="number" inputmode="decimal" min="0" step="any" data-rf-${key}="1" placeholder="to" aria-label="${label} to">
-        <span class="rf-unit"${key === "steep" ? " data-rf-unit" : ""}>${unit}</span>
+        <span class="rf-unit">${unit}</span>
       </div>`;
   return `
     <div class="run-filter" data-run-filter>
@@ -1402,7 +1406,11 @@ function runFilterHtml(runs, hist = false) {
           `<button type="button" class="seg-btn" data-rf-status="${k}">${esc(l)}</button>`).join("")}</div>
       </div>
       <div class="rf-group" data-rf-grades${grades.length > 1 ? "" : " hidden"}>${gradeChipsHtml(grades)}</div>
-      ${range("steep", "Steepness (avg)", "%")}
+      <div class="rf-group" data-rf-needs="steep" hidden>
+        <span class="rf-label">Steepness</span>
+        <div class="seg">${STEEP_SORTS.map(([k, l]) =>
+          `<button type="button" class="seg-btn" data-rf-sort="${k}" title="${k ? `Order the runs ${esc(l.toLowerCase())} (average steepness; runs without figures last)` : "The order of the resort's status page"}">${esc(l)}</button>`).join("")}</div>
+      </div>
       ${range("len", "Length", "m")}
       <div class="rf-group rf-end">
         <span class="rf-count" data-rf-count></span>
@@ -1419,16 +1427,38 @@ function gradeChipsHtml(grades) {
 }
 
 function runFilterActive() {
-  return runFilter.status !== "all" || runFilter.grades.length > 0 || [...runFilter.steep, ...runFilter.len].some(v => v != null);
+  return runFilter.status !== "all" || runFilter.grades.length > 0 || runFilter.len.some(v => v != null) || !!runFilter.steepSort;
 }
 
-/** Show the inputs in the chosen unit (the filter keeps steepness in %). */
+/** Show the kept length range in the inputs. */
 function syncRunFilterInputs(root = view) {
-  const deg = steepUnit() === "deg";
-  const toUnit = v => (v == null ? "" : deg ? +(Math.atan(v / 100) * 180 / Math.PI).toFixed(1) : +v.toFixed(1));
-  root.querySelectorAll("[data-rf-steep]").forEach(i => { if (document.activeElement !== i) i.value = toUnit(runFilter.steep[+i.dataset.rfSteep]); });
   root.querySelectorAll("[data-rf-len]").forEach(i => { if (document.activeElement !== i) i.value = runFilter.len[+i.dataset.rfLen] ?? ""; });
-  root.querySelectorAll("[data-rf-unit]").forEach(u => { u.textContent = deg ? "°" : "%"; });
+}
+
+/** Put the list's runs in the chosen order (a grouped run moves with its sections). */
+function sortRuns(details) {
+  const body = details.querySelector("tbody");
+  const tops = [...body.querySelectorAll("tr[data-status]:not(.seg-row)")];
+  tops.forEach((r, i) => { if (r.dataset.order == null) r.dataset.order = i; });   // the resort's own order
+  const dir = runFilter.steepSort === "asc" ? 1 : runFilter.steepSort === "desc" ? -1 : 0;
+  const num = v => (v === "" || v == null ? null : +v);
+  const sorted = [...tops].sort((a, b) => {
+    if (dir) {
+      const [x, y] = [num(a.dataset.steep) ?? num(a.dataset.steepMax), num(b.dataset.steep) ?? num(b.dataset.steepMax)];
+      if (x == null || y == null) { if (x != null || y != null) return x == null ? 1 : -1; }  // no figures: last
+      else if (x !== y) return dir * (x - y);
+      else {
+        const [mx, my] = [num(a.dataset.steepMax) ?? x, num(b.dataset.steepMax) ?? y];
+        if (mx !== my) return dir * (mx - my);
+      }
+    }
+    return a.dataset.order - b.dataset.order;
+  });
+  if (sorted.every((r, i) => r === tops[i])) return;
+  for (const r of sorted) {
+    body.append(r);
+    if (r.dataset.group) body.querySelectorAll(`tr[data-seg-of="${CSS.escape(r.dataset.group)}"]`).forEach(s => body.append(s));
+  }
 }
 
 /** Hide the runs that don't pass the filter, in every runs list on the page. */
@@ -1438,7 +1468,6 @@ function applyRunFilters(root = view) {
     const rows = [...details.querySelectorAll("tbody tr[data-status]:not(.seg-row)")]; // a grouped run counts once
     const present = new Set(rows.map(r => r.dataset.grade));
     const grades = runFilter.grades.filter(g => present.has(g)); // grades this resort has
-    const steepOn = !bar.querySelector('[data-rf-needs="steep"]').hidden;
     const lenOn = !bar.querySelector('[data-rf-needs="len"]').hidden;
     const inRange = (v, [lo, hi]) => v !== "" && (lo == null || +v >= lo) && (hi == null || +v <= hi);
     let shown = 0;
@@ -1446,11 +1475,12 @@ function applyRunFilters(root = view) {
       const open = row.dataset.status === "open" || row.dataset.status === "partial";
       let ok = runFilter.status === "all" || (runFilter.status === "open" ? open : !open);
       if (ok && grades.length) ok = grades.includes(row.dataset.grade);
-      if (ok && steepOn && runFilter.steep.some(v => v != null)) ok = inRange(row.dataset.steep ?? "", runFilter.steep);
       if (ok && lenOn && runFilter.len.some(v => v != null)) ok = inRange(row.dataset.len ?? "", runFilter.len);
       row.hidden = !ok;
       if (ok) shown += 1;
     }
+    if (!bar.querySelector('[data-rf-needs="steep"]').hidden || runFilter.steepSort === "") sortRuns(details);
+    bar.querySelectorAll("[data-rf-sort]").forEach(b => b.classList.toggle("is-active", b.dataset.rfSort === runFilter.steepSort));
     // a grouped run's sections: shown when the run is, and its dropdown is open
     details.querySelectorAll("tr.run-group").forEach(g => {
       const open = g.querySelector("[data-seg-toggle]")?.getAttribute("aria-expanded") === "true";
@@ -1471,31 +1501,27 @@ document.addEventListener("click", e => {
   const status = e.target.closest("[data-rf-status]");
   const grade = e.target.closest("[data-rf-grade]");
   const reset = e.target.closest("[data-rf-reset]");
-  if (!status && !grade && !reset) return;
+  const sort = e.target.closest("[data-rf-sort]");
+  if (!status && !grade && !reset && !sort) return;
   if (status) runFilter.status = status.dataset.rfStatus;
+  if (sort) runFilter.steepSort = sort.dataset.rfSort;
   if (grade) {
     const g = grade.dataset.rfGrade;
     runFilter.grades = runFilter.grades.includes(g) ? runFilter.grades.filter(x => x !== g) : [...runFilter.grades, g];
   }
-  if (reset) Object.assign(runFilter, { status: "all", grades: [], steep: [null, null], len: [null, null] });
+  if (reset) Object.assign(runFilter, { status: "all", grades: [], len: [null, null], steepSort: "" });
   syncRunFilterInputs(view);
   applyRunFilters(view);
 });
 
 document.addEventListener("input", e => {
-  const i = e.target.closest("[data-rf-steep], [data-rf-len]");
+  const i = e.target.closest("[data-rf-len]");
   if (!i) return;
   const v = i.value === "" ? null : Number(i.value);
-  const ok = v == null || Number.isFinite(v);
-  if (!ok) return;
-  if (i.dataset.rfSteep != null) {
-    // typed in the chosen unit; kept in %
-    runFilter.steep[+i.dataset.rfSteep] = v == null ? null : steepUnit() === "deg" ? Math.tan(v * Math.PI / 180) * 100 : v;
-  } else {
-    runFilter.len[+i.dataset.rfLen] = v;
-  }
-  view.querySelectorAll(i.dataset.rfSteep != null ? "[data-rf-steep]" : "[data-rf-len]").forEach(other => {
-    if (other !== i && other.dataset.rfSteep === i.dataset.rfSteep && other.dataset.rfLen === i.dataset.rfLen) other.value = i.value;
+  if (v != null && !Number.isFinite(v)) return;
+  runFilter.len[+i.dataset.rfLen] = v;
+  view.querySelectorAll("[data-rf-len]").forEach(other => {
+    if (other !== i && other.dataset.rfLen === i.dataset.rfLen) other.value = i.value;
   });
   applyRunFilters(view);
 });
