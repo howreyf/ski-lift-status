@@ -206,7 +206,7 @@ function areaMembersHtml(aid, numbersOf, href) {
           <div class="member-numbers">${numbersOf(id)}</div>
           <div class="member-buttons">
             <a class="button button-small" href="${esc(href(id))}">Open ›</a>
-            <button type="button" class="button button-small button-secondary" data-compare-member="${esc(id)}">+ Compare</button>
+            <button type="button" class="button button-small button-secondary" data-full-only data-compare-member="${esc(id)}">+ Compare</button>
           </div>
         </div>`).join("")}</div>
     </section>`;

@@ -582,6 +582,25 @@ class TestGroupsAndLocalTime(unittest.TestCase):
                          ["niseko-hirafu", "niseko-annupuri", "niseko-village", "niseko-hanazono"])
         self.assertEqual(index["areas"]["niseko-united"]["timezone"], "Asia/Tokyo")
 
+    def test_low_data_file_has_latest_record_and_live_status(self):
+        from scraper.run import now_payload
+        resort = next(r for r in load_config() if r["id"] == "zao-onsen")
+        lifts = [{"name": "A", "status": "open"}]
+        season = {"season": "2026-27", "days": [
+            {"date": "2026-11-29", "results": {"zao-onsen": {"ok": True, "lifts": lifts, "runs": [], "snow_depth_cm": 30}}},
+            {"date": "2026-11-30", "results": {"zao-onsen": {"ok": True, "lifts": lifts, "runs": [], "snow_depth_cm": 40}}}]}
+        index = {"seasons": {"2026-27": {"summary": {"zao-onsen": {"lifts_total": 26}}},
+                             "2025-26": {"summary": {"zao-onsen": {"snow_depth_max_cm": 310}}}}}
+        schedule = {"hours": ["09:00", "21:00"], "daily_time": "09:30"}
+        live = {"date": "2026-11-30", "ok": True, "lifts": lifts, "runs": []}
+        d = now_payload(resort, index, season, live, schedule)
+        self.assertEqual((d["record_date"], d["record"]["snow_depth_cm"], d["summary"], d["prev_snow_depth_max_cm"]),
+                         ("2026-11-30", 40, {"lifts_total": 26}, 310))
+        self.assertNotIn("lifts", d["record"])          # the live status has the lists
+        self.assertEqual(d["info"]["name"], "Zao Onsen")
+        old_live = dict(live, date="2026-11-29")         # live older than the record: keep the lists
+        self.assertIn("lifts", now_payload(resort, index, season, old_live, schedule)["record"])
+
     def test_group_defaults_fill_in_missing_fields(self):
         from scraper.run import resolve
         groups = {"japan": {"country": "Japan", "timezone": "Asia/Tokyo"}, "europe": {"timezone": "Europe/Rome"}}

@@ -24,6 +24,9 @@ Files written (one set per group in resorts.yaml: japan, europe, north-america):
     docs/data/seasons/2026-27.json                Japan: every day of one season, no indentation
     docs/data/seasons/europe/2026-27.json         Europe: the same
     docs/data/live.json, live-europe.json, ...    the latest lift/run status per group
+    docs/data/now/<id>.json                       one resort's latest status, latest daily record
+                                                  and season summary (for the website's low data
+                                                  mode, which loads only the pinned resorts)
 
 When every group is off-season, nothing is scraped. Instead, once a month the "last_checked"
 time in lifts.json is updated so the GitHub workflow has something to commit; GitHub switches
@@ -464,6 +467,78 @@ def daily_due(season: dict, today: str, now_hhmm: str, daily_time: str, resort_i
     return day is None or (resort_id is not None and resort_id not in day["results"])
 
 
+# ---------------------------------------------------------------- low data mode: one small file per resort
+
+NOW_DIR = "now"   # docs/data/now/<id>.json
+
+
+def previous_season(label: str) -> str:
+    """'2026-27' -> '2025-26'"""
+    start = int(label[:4]) - 1
+    return f"{start}-{(start + 1) % 100:02d}"
+
+
+def write_if_changed(path: Path, data: dict) -> bool:
+    """Write compact JSON only when the content differs (so quiet runs don't create commits)."""
+    if _read_json(path) == data:
+        return False
+    _write_json(path, data, compact=True)
+    return True
+
+
+def now_payload(resort: dict, index: dict, season: dict, live: dict | None, schedule: dict) -> dict:
+    """Everything the website's low data mode needs to show one resort's present page: its
+    details, latest lift/run status (live), latest daily record (snow, weather) and season
+    summary. When the live status is at least as new as the daily record, the record's
+    lift and run lists are left out (the live status has them)."""
+    rid, label = resort["id"], season["season"]
+    days = [d for d in season["days"] if rid in d["results"]]
+    record, record_date = (days[-1]["results"][rid], days[-1]["date"]) if days else (None, None)
+    if record and live and live.get("ok") and (live.get("date") or "") >= (record_date or ""):
+        record = {k: v for k, v in record.items() if k not in ("lifts", "runs")}
+    prev = previous_season(label)
+    prev_summary = (index.get("seasons", {}).get(prev, {}).get("summary") or {}).get(rid) or {}
+    return {
+        "id": rid,
+        "info": resort_info(resort),
+        "schedule": {"hours": schedule["hours"], "daily_time": schedule["daily_time"]},
+        "season": label,
+        "summary": (index.get("seasons", {}).get(label, {}).get("summary") or {}).get(rid),
+        "prev_season": prev,
+        "prev_snow_depth_max_cm": prev_summary.get("snow_depth_max_cm"),
+        "record_date": record_date,
+        "record": record,
+        "live": live,
+    }
+
+
+def write_now_files(resorts: list[dict], every: list[dict], areas: list[dict], index: dict,
+                    season_for, groups: dict, schedule: dict) -> int:
+    """Update docs/data/now/<id>.json for these resorts, and one per area (connected resorts:
+    which resorts it has). Returns how many files changed."""
+    lives: dict[str, dict] = {}
+
+    def live_of(r: dict) -> dict | None:
+        g = r["group"]
+        if g not in lives:
+            lives[g] = _read_json(DATA_DIR / groups[g]["live_file"])
+        f = lives[g]
+        e = (f.get("results") or {}).get(r["id"])
+        return {"date": f.get("date"), **e} if e else None
+
+    changed = 0
+    for r in resorts:
+        data = now_payload(r, index, season_for(r), live_of(r), schedule)
+        changed += write_if_changed(DATA_DIR / NOW_DIR / f"{r['id']}.json", data)
+    known = {r["id"] for r in every}
+    for a in areas or []:
+        if all(m in known for m in a["resorts"]):
+            data = {"id": a["id"], "area": area_info(a, every),
+                    "schedule": {"hours": schedule["hours"], "daily_time": schedule["daily_time"]}}
+            changed += write_if_changed(DATA_DIR / NOW_DIR / f"{a['id']}.json", data)
+    return changed
+
+
 def resort_info(resort: dict) -> dict:
     """What lifts.json lists about a resort (from resorts.yaml)."""
     return {
@@ -510,6 +585,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--alerts", metavar="FILE",
                     help="write problems (resorts failing for hours, missing lifts/runs) to FILE "
                          "for scraper/alerts.py, which opens GitHub issues")
+    ap.add_argument("--now-files", action="store_true",
+                    help="only (re)write docs/data/now/<id>.json for every resort from the saved data")
     ap.add_argument("--needs-browser", action="store_true",
                     help="only print yes/no: does a resort due now use fetch: browser (Playwright)?")
     args = ap.parse_args(argv)
@@ -555,6 +632,11 @@ def main(argv: list[str] | None = None) -> int:
         if key not in seasons:
             seasons[key] = load_season(key[1], pattern=groups[r["group"]]["season_file"])
         return seasons[key]
+
+    if args.now_files:
+        n = write_now_files(resorts, every, settings.get("areas") or [], index, season_for, groups, schedule)
+        print(f"Low data files: {n} changed.")
+        return 0
 
     if not due:
         return off_season_or_night(index, resorts, groups, group_in_season, season_for, seasons,
@@ -642,6 +724,11 @@ def main(argv: list[str] | None = None) -> int:
         index["last_updated"] = index["last_checked"] = now_utc.isoformat()
         save_index(index)
         print("Saved docs/data/lifts.json")
+
+    # 5. Low data mode: each scraped resort's small file (only rewritten when it changed).
+    n = write_now_files(due, every, settings.get("areas") or [], index, season_for, groups, schedule)
+    if n:
+        print(f"Low data files: {n} updated.")
 
     if args.alerts:
         alerts.write_report(Path(args.alerts), problems, checked, now_utc.isoformat())

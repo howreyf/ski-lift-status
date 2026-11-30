@@ -49,6 +49,16 @@ Plain HTML/CSS/JavaScript, no build step. Pages (the part after `#` in the addre
 
 | Compare | `#/compare` | One list of up to 10 resorts, each with a season (e.g. 26-27), shared by both modes, and one time range at the top for all of them: Season (each resort's whole season) or Month, from one month to another (e.g. December–January of each resort's own season). Graph mode: a line each, seasons lined up by date; choose the data point and "As a percentage". Side-by-side mode: a column each, sections open together |
 
+**Low data mode:** the "Low data" button in the top bar shows only the visitor's pinned
+resorts (pinned beforehand in normal mode): Home and each one's present page. Resorts,
+Historical and Compare fold into the button (animation) and can't be opened; links to them go
+to Home. Instead of `lifts.json`, the season files and every live file (about 830 KB at the end
+of November and growing all season), the site then loads one small file per pinned resort,
+`docs/data/now/<id>.json` (a few KB; 82 KB in total for three pinned resorts with weather), plus
+live temperatures for those resorts only. Turning it off loads everything again. The choice is
+kept in the browser (`docs/lowdata.js`). The scraper rewrites a resort's file whenever its
+status or daily record changes; `python -m scraper.run --now-files` rebuilds them all.
+
 **Connected resorts (areas):** `areas:` in `resorts.yaml` (Niseko United = Grand Hirafu,
 Annupuri, Village and Hanazono; Hakuba Valley = Hakuba Goryu, Hakuba 47 and Happo-one) shows the resorts as ONE row on Resorts and Historical (an arrow beside the name opens a row for each of its resorts;
 closed by default), with

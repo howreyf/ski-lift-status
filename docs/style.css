@@ -736,3 +736,23 @@ footer { margin: 28px auto 32px; line-height: 1.6; }
 
 /* phones: lift type as its symbol (and seat count) only */
 @media (max-width: 680px) { .type-label { display: none; } }
+
+/* low data mode: the toggle in the top bar; Resorts, Historical and Compare fold into it */
+.tabs { align-items: center; }
+.lowdata-toggle {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding: 6px 12px;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+.lowdata-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.lowdata-toggle[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.lowdata-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body.low-data .tabs a[data-tab]:not([data-tab="home"]) { display: none; }
+body.low-data [data-full-only] { display: none; }
+.lowdata-note { margin: 0; color: var(--muted); font-size: 15px; }
+button.pin-prompt { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+@media (max-width: 680px) {
+  .lowdata-label { display: none; }   /* icon only on phones (its title says what it is) */
+  .lowdata-toggle { padding: 6px 9px; margin-left: 2px; }
+  body.low-data .lowdata-label { display: inline; }   /* room for the label once the tabs are folded */
+}

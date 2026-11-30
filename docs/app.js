@@ -133,7 +133,8 @@ const pins = {
   list: () => readList("pinnedResorts").filter(id => state.index?.resorts[id]),
   has: id => pins.list().includes(id),
   toggle(id) {
-    const list = pins.list();
+    // low data mode only knows the pinned resorts it could load: don't drop the others
+    const list = state.lowData ? readList("pinnedResorts") : pins.list();
     if (list.includes(id)) {
       writeList("pinnedResorts", list.filter(x => x !== id));
       return true;
@@ -767,7 +768,8 @@ function renderHome() {
   view.innerHTML = `
     <section class="hero">
       <h1 class="hero-title">Ski Status</h1>
-      <a class="button hero-button" href="#/resorts">Find resorts</a>
+      ${lowDataOn() ? `<p class="lowdata-note">Low data mode: only your pinned resorts are shown and loaded.</p>`
+        : `<a class="button hero-button" href="#/resorts">Find resorts</a>`}
     </section>
     <section class="home-pinned" aria-labelledby="pinned-title">
       <h2 class="home-section-title" id="pinned-title">${pinIcon(true)} Pinned resorts
@@ -777,7 +779,13 @@ function renderHome() {
         <div class="resort-table">
           ${TABLE_HEAD}
           <div class="group group-pinned">${pinned.map(resortRow).join("")}</div>
-        </div>` : `
+        </div>` : lowDataOn() ? `
+        <button type="button" class="pin-prompt" data-lowdata-off>
+          <span class="pin-prompt-icon">${pinIcon(false)}</span>
+          <span><strong>No pinned resorts</strong>
+            <span class="pin-prompt-note">Low data mode only shows pinned resorts. Turn it off to find and pin some (up to ${MAX_PINS}).</span></span>
+          <span class="pin-prompt-go" aria-hidden="true">›</span>
+        </button>` : `
         <a class="pin-prompt" href="#/resorts">
           <span class="pin-prompt-icon">${pinIcon(false)}</span>
           <span><strong>Pin a resort to see it here</strong>
@@ -788,6 +796,7 @@ function renderHome() {
   view.querySelectorAll("button[data-pin]").forEach(btn => btn.addEventListener("click", () => {
     if (pins.toggle(btn.dataset.pin)) renderHome();
   }));
+  view.querySelector("[data-lowdata-off]")?.addEventListener("click", () => setLowData(false));
 }
 
 /** Resorts tab: every resort's status today, with search, pins and regions. */
@@ -1136,7 +1145,7 @@ async function renderResortPage(id, date) {
   currentPage = { id, date, result: r, isLatest };
 
   view.innerHTML = `
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/resorts">Resorts</a> › <span>${esc(info.name)}</span></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb">${lowDataOn() ? `<a href="#/">Home</a>` : `<a href="#/resorts">Resorts</a>`} › <span>${esc(info.name)}</span></nav>
     <div class="resort-head">
       <div>
         <h1 class="page-title">${esc(info.name)}${nightIcon(nightSkiing(id, date))}</h1>
@@ -1148,8 +1157,8 @@ async function renderResortPage(id, date) {
         ${info.area ? `<p class="muted small">${membersOf(id).length} connected resorts: lifts and runs are totals; snow and temperatures are averages.</p>` : ""}
       </div>
       <div class="head-buttons">
-        ${info.area ? `<button type="button" class="button" data-compare-area title="Open Compare's graph with every resort of ${esc(info.name)}">Compare all ${membersOf(id).length}</button>` : ""}
-        <a class="button button-secondary" href="#/history/${esc(id)}">Switch to historical</a>
+        ${info.area ? `<button type="button" class="button" data-full-only data-compare-area title="Open Compare's graph with every resort of ${esc(info.name)}">Compare all ${membersOf(id).length}</button>` : ""}
+        <a class="button button-secondary" data-full-only href="#/history/${esc(id)}">Switch to historical</a>
         <button class="pin pin-large${pins.has(id) ? " is-pinned" : ""}" type="button" data-pin="${esc(id)}"
           aria-pressed="${pins.has(id)}">${pinIcon(pins.has(id))}<span>${pins.has(id) ? "Pinned" : "Pin"}</span></button>
       </div>
@@ -1210,6 +1219,15 @@ function route(scrollTop = true) {
     else a.removeAttribute("aria-current");
   });
   currentPage = null;
+  if (lowDataOn() && page) {
+    const rid = page === "resort" && id ? decodeURIComponent(id) : null;
+    if (!rid || !state.index.resorts[rid] || !lowDataAllows(rid)) {
+      if (page !== "") toast(rid ? "Low data mode only shows your pinned resorts." : "Not available in low data mode.");
+      history.replaceState(null, "", "#/");
+      return route(scrollTop);
+    }
+    if (date) { history.replaceState(null, "", `#/resort/${encodeURIComponent(rid)}`); return route(scrollTop); }
+  }
   if (scrollTop) sortPanelOpen = false; // a real page change closes the Sort panel
   if (page !== "history" && historyUI) { historyUI.graph?.destroy(); historyUI = null; }
   if (page !== "compare" && compareGraph) { compareGraph.destroy(); compareGraph = null; }
@@ -1253,38 +1271,48 @@ async function loadLiveStatus(redraw = false) {
 
 // ------------------------------------------------------------------ start
 
-async function start() {
-  try {
-    const resp = await fetch("data/lifts.json", { cache: "no-cache" });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    state.index = await resp.json();
-    injectAreas(); // connected resorts (areas.js)
-    showCompareBadge(); // resorts added to Compare since it was last opened
-    const labels = Object.keys(state.index.seasons || {}).sort();
-    const label = labels[labels.length - 1];
-    if (label) {
-      // Each resort's latest record (resorts record on their own local day).
-      const season = await loadSeason(label);
-      const results = {};
-      for (const d of [...season.days].reverse()) {
-        for (const [id, r] of Object.entries(d.results)) {
-          if (!results[id]) { results[id] = r; state.latestDates[id] = d.date; }
-        }
+/** Normal mode: the index, the latest season's daily records and every live file. */
+async function loadFullData() {
+  const resp = await fetch("data/lifts.json", { cache: "no-cache" });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  state.index = await resp.json();
+  state.seasons = new Map();
+  state.latestDates = {};
+  state.lowData = false;
+  injectAreas(); // connected resorts (areas.js)
+  const labels = Object.keys(state.index.seasons || {}).sort();
+  const label = labels[labels.length - 1];
+  if (label) {
+    // Each resort's latest record (resorts record on their own local day).
+    const season = await loadSeason(label);
+    const results = {};
+    for (const d of [...season.days].reverse()) {
+      for (const [id, r] of Object.entries(d.results)) {
+        if (!results[id]) { results[id] = r; state.latestDates[id] = d.date; }
       }
-      state.latestDate = season.days[season.days.length - 1]?.date || null;
-      state.latestDay = { date: state.latestDate, results };
     }
-    if (IS_DEMO) injectDemoSeason();
+    state.latestDate = season.days[season.days.length - 1]?.date || null;
+    state.latestDay = { date: state.latestDate, results };
+  }
+  if (IS_DEMO) injectDemoSeason();
+  await loadLiveStatus();
+}
+
+async function start() {
+  setupLowDataToggle(); // lowdata.js
+  try {
+    if (lowDataOn()) await loadLowData(); // only the pinned resorts' small files
+    else await loadFullData();
+    showCompareBadge(); // resorts added to Compare since it was last opened
   } catch (err) {
     view.innerHTML = `<p class="error">Couldn't load the data (${esc(err.message)}).</p>
       <p class="muted small">If you opened this file directly, run <code>python -m http.server -d docs</code>
       in the project folder and visit <a href="http://localhost:8000">http://localhost:8000</a> instead.</p>`;
     return;
   }
-  await loadLiveStatus();
   window.addEventListener("hashchange", () => route());
   route();
-  setInterval(() => loadLiveStatus(true), STATUS_REFRESH_MS);
+  setInterval(() => (state.lowData ? refreshLowData(true) : loadLiveStatus(true)), STATUS_REFRESH_MS);
   fetchLive();
   setInterval(fetchLive, LIVE_REFRESH_MS);
   setInterval(tickAgo, 60 * 1000); // keep "(x min ago)" current
