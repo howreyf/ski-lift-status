@@ -947,7 +947,9 @@ function newSnowBox(id, r, date, isLatest) {
     snowing = !!t.snowed;
     wxNote = `Snowed ${t.snow_hours} hour${t.snow_hours === 1 ? "" : "s"} at the summit that day`;
   }
-  const outlook = isLatest && (value === 0 || value == null) ? outlookText(r?.snow_outlook || state.forecast[id]?.outlook) : "";
+  // Next snow: whenever it isn't snowing at the summit right now (the browser's own forecast,
+  // which is fresher than the one stored with the morning's record).
+  const outlook = isLatest && !snowing ? outlookText(state.forecast[id]?.outlook || r?.snow_outlook) : "";
   const s = state.index.seasons[seasonOf(date)]?.summary?.[id] || {};
   let graphic = "";
   if (value != null) {
@@ -960,7 +962,8 @@ function newSnowBox(id, r, date, isLatest) {
   return box("snow", "New snow",
     `${weatherIcon(snowing)}
      <div class="box-value">${model != null ? `~${model} <small>cm</small>` : num(value, " cm")}</div>
-     ${model != null ? `<div class="box-note">Weather model: snowfall at the summit in the last 24 hours (the resort doesn't report new snow)</div>` : ""}
+     ${model != null ? `<div class="box-note">Weather model: snowfall at the summit in the last 24 hours (the resort doesn't report new snow)</div>`
+       : value != null ? `<div class="box-note">${state.index.resorts[id]?.area ? "Average of its resorts' reports" : "Reported by the resort"}</div>` : ""}
      ${outlook ? `<div class="box-note box-outlook">${esc(outlook)}</div>` : ""}
      ${wxNote ? `<div class="box-note">${esc(wxNote)}</div>` : ""}
      ${graphic}`, null, "box-snow");
