@@ -1,6 +1,9 @@
 """Shiga Kogen — https://www.shigakogen.gr.jp/english/lift_information/ (English, plain HTML).
 
-Shiga Kogen is 18 linked ski areas on one page; all their lifts count as one resort.
+Shiga Kogen is 18 linked ski areas on one page. resorts.yaml splits them into five parts
+(Central, Yakebitaiyama, Okushiga Kogen, Kumanoyu, Yokoteyama & Shibutoge), each a resort
+reading only its areas (`options: {areas: [...]}`, the page's area headings, without
+"SKI AREA"); the website groups them as Shiga Kogen. Without `areas`, every area is read.
 Each area reports its own temperature and snowfall but no snow depth, so we record
 the coldest area temperature (≈ the highest point) and the biggest snowfall.
 
@@ -26,8 +29,13 @@ STATUS_MAP = {
 def parse(html: str, options: dict) -> dict:
     soup = BeautifulSoup(html, "html.parser")
 
+    wanted = {a.upper() for a in options.get("areas") or []}
     lifts, runs, temps, snowfalls = [], [], [], []
     for area in soup.select("section.p-sakudo-status__row"):
+        heading = area.find(["h2", "h3", "h4"])
+        title = clean_text(heading.get_text()).upper().replace(" SKI AREA", "") if heading else ""
+        if wanted and title not in wanted:
+            continue
         for tr in area.select(".--lift tbody tr"):
             name = tr.select_one(".name-link") or tr.select_one("strong")
             raw = clean_text(tr.select_one(".status").get_text()) if tr.select_one(".status") else ""

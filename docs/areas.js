@@ -33,9 +33,13 @@ function areaOfResort(id) {
 
 /** "Niseko Grand Hirafu" in Niseko United -> "Grand Hirafu". */
 function memberShortName(aid, id) {
-  const first = state.index.areas[aid].name.split(" ")[0];
+  const area = state.index.areas[aid].name;
   const name = state.index.resorts[id].name;
-  return name.startsWith(`${first} `) ? name.slice(first.length + 1) : name;
+  // "Shiga Kogen Central" -> "Central", "Niseko Hirafu" -> "Hirafu" (the area's full name, else its first word)
+  for (const prefix of [area, area.split(" ")[0]]) {
+    if (name.startsWith(`${prefix} `)) return name.slice(prefix.length + 1);
+  }
+  return name;
 }
 
 /** Rows of the resort tables: every resort, with connected resorts replaced by their area
@@ -99,7 +103,7 @@ function combineRecords(aid, entries) {
   const members = Object.fromEntries(entries.map(([id, r]) => [id, r ? !!r.ok : null]));
   if (!ok.length) return { ok: false, error: "None of its resorts' pages could be read", members, lifts: [], runs: [] };
   const tag = (id, x) => ({ ...x, name: `${x.name} (${memberShortName(aid, id)})`,
-    name_en: `${x.name_en} (${memberShortName(aid, id)})`, resort: id, orig: x.name });
+    name_en: `${x.name_en} (${memberShortName(aid, id)})`, resort: id, orig: x.name, tag: memberShortName(aid, id) });
   const withRuns = ok.filter(([, r]) => r.runs?.length);
   const outlooks = ok.map(([, r]) => r.snow_outlook).filter(Boolean);
   const nearest = outlooks.filter(o => o.date).sort((a, b) => a.date.localeCompare(b.date))[0];
@@ -221,6 +225,9 @@ function setupAreaButtons(aid, period) {
     const p = period || { unit: "season", value: seasonOf(latestDateOf(id) || todayIso()) };
     addToCompareWithAnimation(id, p.unit, p.value, titleEl, b);
   }));
+  view.querySelector("[data-compare-whole]")?.addEventListener("click", e => {   // present page: the area itself
+    addToCompareWithAnimation(aid, "season", seasonOf(latestDateOf(aid) || todayIso()), titleEl, e.currentTarget);
+  });
   view.querySelector("[data-compare-area]")?.addEventListener("click", () => {
     const p = period || { unit: "season", value: seasonOf(latestDateOf(aid) || todayIso()) };
     compareArea(aid, p.unit, p.value);

@@ -32,7 +32,12 @@ EXPECTED = {
     "tomamu":           (6, 0, 0, 0, 29, 50, 0, -1),
     "sapporo-kokusai":  (5, 2, 0, 7, 8, None, None, None),
     "sapporo-teine":    (10, 0, 0, 0, 15, 50, 1, -1),
-    "shiga-kogen":      (49, 2, 1, 3, 110, None, 15, -5),
+    # Shiga Kogen, one page split into its five parts
+    "shiga-central":    (25, 0, 0, 0, 45, None, 0, 0),
+    "shiga-yakebitaiyama": (5, 0, 0, 0, 21, None, 0, None),
+    "shiga-okushiga":   (5, 0, 1, 0, 13, None, None, None),
+    "shiga-kumanoyu":   (5, 1, 0, 2, 16, None, 15, -5),
+    "shiga-yokoteyama": (9, 1, 0, 1, 15, None, 15, 2),
     "hakuba-goryu":     (11, 2, 0, None, None, 105, None, None),
     "hakuba-47":        (5, 4, 0, None, None, 105, None, None),
     "hakuba-happo-one": (19, 3, 0, None, None, 124, None, None),
@@ -804,7 +809,7 @@ if __name__ == "__main__":
 
 
 class TestSteepness(unittest.TestCase):
-    """scraper/steepness.py: steepness entered by hand in steepness.yaml."""
+    """scraper/steepness.py: steepness entered by hand in steepness.yaml (used by scraper/run_details.py)."""
 
     def test_degrees_become_percent(self):
         from scraper.steepness import pct

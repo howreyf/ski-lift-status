@@ -1105,14 +1105,14 @@ function runsTable(runs, startOpen = false, liftsOpen = null, steepId = null) {
           <tr data-status="${esc(x.status)}" data-grade="${esc(gradeOf(x.level).key)}">
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
             <td><span class="badge s-${esc(x.status)}" title="Resort's wording: ${esc(x.raw)}">${esc(RUN_STATUS_LABEL[x.status])}</span>${afterHoursTag(x)}</td>
-            <td>${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
+            <td class="diff-cell">${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
           </tr>`).join("")}</tbody>
       </table>
       ${steepId ? `<p class="muted small steep-note" data-steep-note hidden></p>` : ""}
     </details>`;
 }
 
-// ------------------------------------------------------------------ run steepness (data/runs/<id>.json, from steepness.yaml)
+// ------------------------------------------------------------------ run details (data/runs/<id>.json, from scraper/run_details.py)
 
 const steepFiles = new Map(); // resort id -> Promise of its file (or null)
 
@@ -1126,7 +1126,8 @@ function loadSteepness(id) {
 /** A run's steepness cell, filled in later. Runs of an area (Niseko United) look themselves up
  *  in their own resort's file, under their own name. */
 function steepCell(pageId, x) {
-  return `<td class="num steep steep-col" data-steep-resort="${esc(x.resort || pageId)}" data-steep-run="${esc(x.orig || x.name)}">…</td>`;
+  return `<td class="num steep steep-col" data-steep-resort="${esc(x.resort || pageId)}" data-steep-run="${esc(x.orig || x.name)}"${
+    x.tag ? ` data-run-tag="${esc(x.tag)}"` : ""}>…</td>`;
 }
 
 /** Steepness in % (as stored) or degrees: the visitor's choice, kept in the browser. */
@@ -1163,24 +1164,48 @@ document.addEventListener("click", e => {
   fillSteepness(view);
 });
 
-/** Fill in the steepness cells. A list whose resort(s) have no figures keeps the column
- *  hidden; otherwise it's shown, with the source(s) under the list. */
+/** Fill in the run details from data/runs/<id>.json (scraper/run_details.py): steepness and
+ *  length, run numbers (where the resort numbers its runs), difficulty where the resort gives
+ *  none (from the spreadsheet, or inferred from steepness: marked "unofficial"), and runs made
+ *  of several sections on the status page (one row per run, its sections in a dropdown).
+ *  Columns stay hidden for lists without figures; the sources go under the list. */
 async function fillSteepness(root) {
   const cells = [...root.querySelectorAll("td[data-steep-run]")];
   if (!cells.length) return;
   const ids = [...new Set(cells.map(c => c.dataset.steepResort))];
   const files = Object.fromEntries(await Promise.all(ids.map(async id => [id, await loadSteepness(id)])));
   const fmt = steepFormatter();
+  const steepHtml = s => (s && (s.avg != null || s.max != null)
+    ? `<span title="Average ${fmt(s.avg)}, steepest ${fmt(s.max)}">${fmt(s.avg)} / ${fmt(s.max)}</span>${
+      s.steep_src === "estimate" ? `<span class="tag-est" title="${esc(ESTIMATE_NOTE)}">est.</span>` : ""}`
+    : `<span class="muted">${NA}</span>`);
+  const lenHtml = s => (s?.len != null ? `${Number(s.len).toLocaleString("en-GB")} m` : `<span class="muted">${NA}</span>`);
+
   for (const c of cells) {
     const s = files[c.dataset.steepResort]?.runs?.[c.dataset.steepRun];
-    const has = s && (s.avg != null || s.max != null);
-    c.innerHTML = has ? `<span title="Average ${fmt(s.avg)}, steepest ${fmt(s.max)}">${fmt(s.avg)} / ${fmt(s.max)}</span>`
-      : `<span class="muted">${NA}</span>`;
+    c.innerHTML = steepHtml(s);
     const row = c.parentElement, lenCell = row.querySelector("td.len-col");
     row.dataset.steep = s?.avg ?? "";
     row.dataset.len = s?.len ?? "";
-    if (lenCell) lenCell.innerHTML = s?.len != null ? `${Number(s.len).toLocaleString("en-GB")} m` : `<span class="muted">${NA}</span>`;
+    if (lenCell) lenCell.innerHTML = lenHtml(s);
+    // difficulty the resort doesn't publish
+    const diff = row.querySelector("td.diff-cell");
+    if (s?.level && diff && !row.dataset.levelFilled && row.dataset.grade === "other") {
+      row.dataset.levelFilled = "1";
+      row.dataset.grade = gradeOf(s.level).key;
+      diff.innerHTML = levelHtml(s.level, s.level_src);
+    }
   }
+  for (const c of root.querySelectorAll("td[data-steep-group]")) {   // grouped runs' own figures (unit switch)
+    const [id, i] = c.dataset.steepGroup.split("|");
+    c.innerHTML = steepHtml(files[id]?.groups?.[+i]);
+  }
+  root.querySelectorAll("table").forEach(table => {
+    if (!table.querySelector("td[data-steep-run]")) return;
+    groupRuns(table, files, steepHtml, lenHtml);
+    numberRuns(table, files);
+    refreshGrades(table);
+  });
   // a column (and its filter) only for lists that have some figures
   root.querySelectorAll("table.len-off").forEach(table => {
     if (![...table.querySelectorAll("tbody tr")].some(r => r.dataset.len)) return;
@@ -1192,23 +1217,164 @@ async function fillSteepness(root) {
       table.closest("details")?.querySelector('[data-rf-needs="steep"]')?.removeAttribute("hidden");
     }
   });
-  root.querySelectorAll("table.steep-off, table.steep-refresh").forEach(table => {
-    table.classList.remove("steep-refresh");
+  root.querySelectorAll("table").forEach(table => {
+    if (!table.querySelector("td[data-steep-run]")) return;
     const used = [...new Set([...table.querySelectorAll("td[data-steep-run]")].map(c => c.dataset.steepResort))]
-      .filter(id => Object.keys(files[id]?.runs || {}).length);
-    if (!used.length) return;
-    table.classList.remove("steep-off");
+      .filter(id => files[id]);
+    const hasSteep = [...table.querySelectorAll("tbody tr")].some(r => r.dataset.steep);
+    if (hasSteep) table.classList.remove("steep-off");
     const note = table.closest("details")?.querySelector("[data-steep-note]");
-    if (note) {
-      const sources = [...new Set(used.map(id => files[id].source).filter(Boolean))];
-      note.textContent = `Steepness: average / steepest part, in ${steepUnit() === "deg" ? "degrees" : "% (100% = 45°)"}${
-        table.classList.contains("len-off") ? "" : "; length in metres"}${sources.length ? `. From ${sources.join("; ")}` : ""}.`;
-      note.hidden = false;
-    }
+    if (note) note.innerHTML = detailsNote(table, used.map(id => files[id]), hasSteep);
+    if (note) note.hidden = !note.innerHTML;
   });
   syncRunFilterInputs(root);
   applyRunFilters(root);
 }
+
+const ESTIMATE_NOTE = "Estimated from OpenStreetMap run lines and terrain heights. Unofficial: it can be several points off.";
+const INFERRED_NOTE = "Unofficial: the resort doesn't publish a difficulty for this run, so it's inferred from the run's steepness using the region's usual grading.";
+
+/** A difficulty, with "unofficial" when inferred from steepness. */
+function levelHtml(level, src) {
+  return difficultyHtml(level) + (src === "inferred"
+    ? `<span class="tag-unofficial" title="${esc(INFERRED_NOTE)}">unofficial</span>`
+    : src === "sheet" ? `<span class="tag-src" title="From the run details spreadsheet (the resort's status page gives none)">*</span>` : "");
+}
+
+/** Text under a runs list: what the columns mean and where the figures come from. */
+function detailsNote(table, files, hasSteep) {
+  const parts = [];
+  const srcs = new Set();
+  files.forEach(f => Object.entries(f.sources || (f.source ? { resort: f.source } : {}))
+    .forEach(([k, v]) => k !== "estimate" && srcs.add(v)));
+  if (hasSteep) {
+    parts.push(`Steepness: average / steepest part, in ${steepUnit() === "deg" ? "degrees" : "% (100% = 45°)"}${
+      table.classList.contains("len-off") ? "" : "; length in metres"}`);
+  }
+  if (srcs.size && (hasSteep || !table.classList.contains("len-off") || table.querySelector(".tag-src, td.no-col"))) {
+    parts.push(`From ${[...srcs].map(esc).join("; ")}`);
+  }
+  if (table.querySelector(".tag-est")) parts.push(`<span class="tag-est">est.</span> ${esc(ESTIMATE_NOTE.replace(/\.$/, ""))}`);
+  if (table.querySelector(".tag-src")) parts.push(`* Difficulty from the spreadsheet (the resort's status page gives none)`);
+  if (table.querySelector(".tag-unofficial")) {
+    parts.push(`<span class="tag-unofficial">unofficial</span> difficulty: the resort gives none, so it's inferred from the run's steepness by the region's usual grading`);
+  }
+  if (table.querySelector("tr.run-group")) parts.push("▸ opens a run made of several sections on the resort's status page");
+  return parts.length ? parts.join(". ") + "." : "";
+}
+
+/** Runs that are one run in the spreadsheet but several sections on the status page (Rusutsu's
+ *  Bambi = Upper + Lower Bambi): one row for the run, "Partly open" when only some sections
+ *  are, and the sections in a dropdown under it. */
+function groupRuns(table, files, steepHtml, lenHtml) {
+  if (table.dataset.grouped) return;
+  table.dataset.grouped = "1";
+  const hist = table.hasAttribute("data-hist");
+  const rows = [...table.querySelectorAll("tbody tr[data-status]")];
+  const rowOf = (id, name) => rows.find(r => {
+    const c = r.querySelector("td[data-steep-run]");
+    return c && c.dataset.steepResort === id && c.dataset.steepRun === name;
+  });
+  for (const [id, f] of Object.entries(files)) {
+    (f?.groups || []).forEach((g, gi) => {
+      const members = g.members.map(n => rowOf(id, n)).filter(Boolean);
+      if (members.length < 2) return;
+      const key = `${id}|${gi}`;
+      const tag = members[0].querySelector("td[data-steep-run]").dataset.runTag;
+      const st = members.map(r => r.dataset.status);
+      const some = st.filter(s => s === "open" || s === "partial").length;
+      const status = some === 0 ? (st.every(s => s === st[0]) ? st[0] : "closed")
+        : some === st.length && st.every(s => s === "open") ? "open" : "partial";
+      // the sections' own wording when they all say the same ("Closed up till now" on Historical)
+      const words = [...new Set(members.map(r => r.querySelector(".badge")?.textContent || ""))];
+      const label = words.length === 1 && words[0] ? words[0]
+        : hist ? { open: "Open", partial: "Partly opened", closed: "Closed" }[status] || NA
+        : RUN_STATUS_LABEL[status] || NA;
+      const levels = [...new Set(members.filter(r => r.dataset.grade !== "other").map(r => r.querySelector("td.diff-cell")?.innerHTML))];
+      const own = g.level ? levelHtml(g.level, g.level_src) : levels.join(" ") || difficultyHtml(null);
+      const grade = g.level ? gradeOf(g.level).key
+        : (members.map(r => r.dataset.grade).find(k => k !== "other") || "other");
+      const tr = document.createElement("tr");
+      tr.className = "run-group";
+      Object.assign(tr.dataset, { status, grade, steep: g.avg ?? "", len: g.len ?? "", group: key });
+      tr.innerHTML = `
+        <td><button type="button" class="seg-toggle" data-seg-toggle="${esc(key)}" aria-expanded="false"
+          title="Show its ${members.length} sections"><span class="seg-arrow" aria-hidden="true">▸</span>${
+          esc(g.name)}${tag ? ` (${esc(tag)})` : ""}</button><span class="cell-note">${members.length} sections</span></td>
+        <td><span class="badge s-${esc(status)}" title="${some} of ${members.length} sections open">${esc(label)}</span></td>
+        <td class="diff-cell">${own}</td>
+        <td class="num steep steep-col" data-steep-group="${esc(key)}">${steepHtml(g)}</td>
+        <td class="num len-col">${lenHtml(g)}</td>`;
+      members[0].before(tr);
+      let at = tr;
+      for (const m of members) {
+        m.classList.add("seg-row");
+        m.dataset.segOf = key;
+        m.hidden = true;
+        at.after(m);
+        at = m;
+      }
+    });
+  }
+}
+
+/** A "No." column for resorts that number their runs (run_details.yaml: show_numbers). */
+function numberRuns(table, files) {
+  if (table.dataset.numbered) return;
+  const no = r => {
+    if (r.dataset.group) {
+      const [id, i] = r.dataset.group.split("|");
+      return files[id]?.groups?.[+i]?.no;
+    }
+    const c = r.querySelector("td[data-steep-run]");
+    const f = c && files[c.dataset.steepResort];
+    return f?.numbers ? f.runs?.[c.dataset.steepRun]?.no : null;
+  };
+  const rows = [...table.querySelectorAll("tbody tr")];
+  if (!rows.some(r => r.dataset.group ? files[r.dataset.group.split("|")[0]]?.numbers : no(r) != null)) return;
+  table.dataset.numbered = "1";
+  table.querySelector("thead tr").insertAdjacentHTML("afterbegin", `<th class="no-col">No.</th>`);
+  for (const r of rows) {
+    const n = r.classList.contains("seg-row") ? null : no(r);
+    r.insertAdjacentHTML("afterbegin", `<td class="num no-col">${n != null ? esc(String(n)) : ""}</td>`);
+  }
+}
+
+/** After difficulties were filled in: the grade circles in the list's heading and the
+ *  Difficulty filter's buttons. */
+function refreshGrades(table) {
+  const details = table.closest("details");
+  if (!details) return;
+  const rows = [...table.querySelectorAll("tbody tr[data-status]")];
+  const segs = rows.filter(r => !r.classList.contains("run-group"));
+  const counts = new Map();
+  for (const r of segs) counts.set(r.dataset.grade, (counts.get(r.dataset.grade) || 0) + 1);
+  const totals = details.querySelector("summary .grades");
+  if (totals) {
+    totals.innerHTML = GRADES.filter(g => counts.has(g.key)).map(g =>
+      `<span class="grade grade-${g.key}" title="${esc(g.label)}: ${counts.get(g.key)} runs">${counts.get(g.key)}</span>`).join("");
+  }
+  const chips = details.querySelector("[data-rf-grades]");
+  if (chips) {
+    const top = new Set(rows.filter(r => !r.classList.contains("seg-row")).map(r => r.dataset.grade));
+    const grades = GRADES.filter(g => top.has(g.key));
+    const now = [...chips.querySelectorAll("[data-rf-grade]")].map(b => b.dataset.rfGrade).join();
+    if (now !== grades.map(g => g.key).join()) chips.innerHTML = gradeChipsHtml(grades);
+    chips.hidden = grades.length < 2;
+  }
+}
+
+// Open / close a grouped run's sections.
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-seg-toggle]");
+  if (!b) return;
+  e.preventDefault();
+  const open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", String(open));
+  b.closest("tr").classList.toggle("is-open", open);
+  const table = b.closest("table");
+  table.querySelectorAll(`tr[data-seg-of="${CSS.escape(b.dataset.segToggle)}"]`).forEach(r => { r.hidden = !open; });
+});
 
 // ------------------------------------------------------------------ runs list filters
 
@@ -1235,11 +1401,7 @@ function runFilterHtml(runs, hist = false) {
         <div class="seg">${Object.entries(labels).map(([k, l]) =>
           `<button type="button" class="seg-btn" data-rf-status="${k}">${esc(l)}</button>`).join("")}</div>
       </div>
-      ${grades.length > 1 ? `<div class="rf-group">
-        <span class="rf-label">Difficulty</span>
-        ${grades.map(g => `<button type="button" class="chip rf-grade" data-rf-grade="${g.key}" aria-pressed="false">
-          <span class="dot grade-${g.key}"></span>${esc(g.word)}</button>`).join("")}
-      </div>` : ""}
+      <div class="rf-group" data-rf-grades${grades.length > 1 ? "" : " hidden"}>${gradeChipsHtml(grades)}</div>
       ${range("steep", "Steepness (avg)", "%")}
       ${range("len", "Length", "m")}
       <div class="rf-group rf-end">
@@ -1247,6 +1409,13 @@ function runFilterHtml(runs, hist = false) {
         <button type="button" class="rf-reset" data-rf-reset hidden>Reset</button>
       </div>
     </div>`;
+}
+
+/** The Difficulty filter's buttons, one per grade the list has. */
+function gradeChipsHtml(grades) {
+  return `<span class="rf-label">Difficulty</span>
+        ${grades.map(g => `<button type="button" class="chip rf-grade" data-rf-grade="${g.key}" aria-pressed="false">
+          <span class="dot grade-${g.key}"></span>${esc(g.word)}</button>`).join("")}`;
 }
 
 function runFilterActive() {
@@ -1266,7 +1435,7 @@ function syncRunFilterInputs(root = view) {
 function applyRunFilters(root = view) {
   root.querySelectorAll("[data-run-filter]").forEach(bar => {
     const details = bar.closest("details");
-    const rows = [...details.querySelectorAll("tbody tr[data-status]")];
+    const rows = [...details.querySelectorAll("tbody tr[data-status]:not(.seg-row)")]; // a grouped run counts once
     const present = new Set(rows.map(r => r.dataset.grade));
     const grades = runFilter.grades.filter(g => present.has(g)); // grades this resort has
     const steepOn = !bar.querySelector('[data-rf-needs="steep"]').hidden;
@@ -1282,6 +1451,11 @@ function applyRunFilters(root = view) {
       row.hidden = !ok;
       if (ok) shown += 1;
     }
+    // a grouped run's sections: shown when the run is, and its dropdown is open
+    details.querySelectorAll("tr.run-group").forEach(g => {
+      const open = g.querySelector("[data-seg-toggle]")?.getAttribute("aria-expanded") === "true";
+      details.querySelectorAll(`tr[data-seg-of="${CSS.escape(g.dataset.group)}"]`).forEach(r => { r.hidden = g.hidden || !open; });
+    });
     bar.querySelectorAll("[data-rf-status]").forEach(b => b.classList.toggle("is-active", b.dataset.rfStatus === runFilter.status));
     bar.querySelectorAll("[data-rf-grade]").forEach(b => {
       const on = runFilter.grades.includes(b.dataset.rfGrade);
@@ -1387,6 +1561,7 @@ async function renderResortPage(id, date) {
       </div>
       <div class="head-buttons">
         ${info.area ? `<button type="button" class="button" data-full-only data-compare-area title="Open Compare's graph with every resort of ${esc(info.name)}">Compare all ${membersOf(id).length}</button>` : ""}
+        ${info.area ? `<button type="button" class="button button-secondary" data-full-only data-compare-whole title="Add ${esc(info.name)} (all its resorts together, this season) to Compare">+ Compare</button>` : ""}
         <a class="button button-secondary" data-full-only href="#/history/${esc(id)}">Switch to historical</a>
         <button class="pin pin-large${pins.has(id) ? " is-pinned" : ""}" type="button" data-pin="${esc(id)}"
           aria-pressed="${pins.has(id)}">${pinIcon(pins.has(id))}<span>${pins.has(id) ? "Pinned" : "Pin"}</span></button>

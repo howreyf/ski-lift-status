@@ -1,6 +1,7 @@
 # Run steepness and length shown in the website's run lists (and used by their filters).
-# Only figures entered here are shown; nothing is estimated. After editing, run
-#     python -m scraper.steepness
+# Figures entered here (a resort's own published ones) are used for runs the run details
+# spreadsheet (run_details.yaml) gives no steepness for. After editing, run
+#     python -m scraper.run_details
 # which checks every run name against the resort's runs and writes docs/data/runs/<id>.json.
 #
 #   <resort id>:

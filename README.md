@@ -54,19 +54,35 @@ their colours. Pages (the part after `#` in the address):
 
 **Runs list filters:** above each runs list (resort pages and Historical): status (All / Open /
 Closed, or Opened / Didn't open on Historical), difficulty (one button per grade, several at
-once), and, for resorts with figures in `steepness.yaml`, average steepness and length ranges
-(steepness typed in the chosen % / ° unit). Shared by every list and kept while browsing; a
-count shows how many runs pass; Reset clears them.
+once), and, for resorts with figures, average steepness and length ranges (steepness typed in
+the chosen % / ° unit). Shared by every list and kept while browsing; a count shows how many
+runs pass (a run made of several sections counts once); Reset clears them.
 
-**Run steepness:** the runs lists (resort pages and Historical) can show each run's average
-and maximum steepness in % (100% = 45°). Only figures entered by hand in `steepness.yaml`
-are shown (nothing is estimated): per resort a `source` (shown under the list) and, per run,
-`avg` / `max` in percent or `avg_deg` / `max_deg` in degrees, and `length` in metres (shown as a
-Length column). After editing it, run
-`python -m scraper.steepness`: it checks every run name against the resort's runs (English
-or original name) and writes `docs/data/runs/<id>.json`. Resorts without figures don't get
-the column. A "% | °" switch in the column header shows the figures in percent or degrees
-(kept in the browser). Now: Beidahu's published average slopes and run lengths.
+**Run details (number, difficulty, steepness, length):** the runs lists (resort pages and
+Historical) show each run's average / steepest steepness (% or °, switch in the column header,
+kept in the browser) and length. `python -m scraper.run_details` imports them and writes
+`docs/data/runs/<id>.json`, from (in this order):
+- the **run details spreadsheet** (`run_details.yaml`: the Google Sheet's CSV link; a heading row
+  per resort, mapped to resort ids in `sections`; names the matcher can't find go in `aliases`).
+  Its run numbers are shown as a "No." column for resorts in `show_numbers` (Kiroro);
+- **`steepness.yaml`**: figures entered by hand (Beidahu's published average slopes and lengths);
+- an **estimate** from OpenStreetMap run lines and terrain heights (`scraper/steepness_estimate.py`;
+  search radius `steepness: { radius_km }` in `resorts.yaml` for big resorts), only for runs
+  with no figures from the two above, marked "est." with a note that it's unofficial.
+
+Difficulty: the resort's status page first; the spreadsheet only where the resort gives none
+(marked `*`); then, for runs still without one, inferred from the steepest part (or 1.5 x the
+average) by the region's usual grading, marked "unofficial": Japan beginner ≤ 15°,
+intermediate ≤ 25°, advanced ≤ 32°, expert beyond; China green ≤ 15°, blue ≤ 25°, black;
+Europe blue ≤ 25%, red ≤ 40%, black; North America green ≤ 25%, blue ≤ 40%, black ≤ 60%,
+double black beyond.
+
+A spreadsheet run made of several runs on the status page (Rusutsu's Bambi = "Bambi - Upper
+Zone" + "Bambi - Lower Zone") is shown as one row with the spreadsheet's figures and a ▸ dropdown
+of its sections, each with its own status; the run is "Partly open" when only some sections
+are. Groups are found from names that start the same way plus a part word (upper / lower / A /
+B ...), "A & B" rows, or aliases listing several runs. Run the import again when a resort's run
+names change (the command lists sheet rows it can't match).
 
 **Low data mode:** the "Low data" button in the top bar shows only the visitor's pinned
 resorts (pinned beforehand in normal mode): Home and each one's present page. Resorts,
@@ -79,14 +95,18 @@ kept in the browser (`docs/lowdata.js`). The scraper rewrites a resort's file wh
 status or daily record changes; `python -m scraper.run --now-files` rebuilds them all.
 
 **Connected resorts (areas):** `areas:` in `resorts.yaml` (Niseko United = Grand Hirafu,
-Annupuri, Village and Hanazono; Hakuba Valley = Hakuba Goryu, Hakuba 47 and Happo-one) shows the resorts as ONE row on Resorts and Historical (an arrow beside the name opens a row for each of its resorts;
+Annupuri, Village and Hanazono; Shiga Kogen = Central, Yakebitaiyama, Okushiga Kogen, Kumanoyu
+and Yokoteyama & Shibutoge, the parts of its one status page, each read by the same parser with
+`options: { areas: [...] }`; Hakuba Valley = Hakuba Goryu, Hakuba 47 and Happo-one) shows the resorts as ONE row on Resorts and Historical (an arrow beside the name opens a row for each of its resorts;
 closed by default), with
 one present page (`#/resort/niseko-united`) and one history page (`#/history/niseko-united/...`).
 Lifts and runs are totals (each named with its resort), snow depth, new snow, temperatures and
 season summary values are averages of the resorts (`docs/areas.js`, combined in the browser from
 the resorts' records). The area pages list its resorts with "Open ›" and "+ Compare" buttons, and
 "Compare all" empties Compare and loads just the area's resorts into its graph (for that season). Each resort keeps its own
-pages ("part of Niseko United" links back), search results and Compare entries.
+pages ("part of Niseko United" links back), search results and Compare entries. The area as a
+whole can be compared too: "+ Compare" on its pages, or "Niseko United (all 4)" in Compare's
+resort list (its combined totals and averages as one line or column).
 
 **After hours:** resorts mark lifts closed once they shut for the day. The live files remember
 which lifts and runs were open at any check that (local) day (`open_today`); a lift that ran

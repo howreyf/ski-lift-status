@@ -228,8 +228,8 @@
     "base": 340
    }
   },
-  "shiga-kogen": {
-   "name": "Shiga Kogen",
+  "shiga-central": {
+   "name": "Shiga Kogen Central",
    "region": "Nagano",
    "country": "Japan",
    "group": "japan",
@@ -242,12 +242,100 @@
     "note": "Shiga Kogen area map from the Shiga Kogen Ski Association"
    },
    "location": {
-    "lat": 36.705,
-    "lon": 138.508
+    "lat": 36.71,
+    "lon": 138.505
+   },
+   "elevation_m": {
+    "summit": 2000,
+    "base": 1340
+   }
+  },
+  "shiga-yakebitaiyama": {
+   "name": "Yakebitaiyama",
+   "region": "Nagano",
+   "country": "Japan",
+   "group": "japan",
+   "timezone": "Asia/Tokyo",
+   "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
+   "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "map": {
+    "type": "pdf",
+    "url": "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf",
+    "note": "Shiga Kogen area map from the Shiga Kogen Ski Association"
+   },
+   "location": {
+    "lat": 36.758,
+    "lon": 138.502
+   },
+   "elevation_m": {
+    "summit": 2009,
+    "base": 1500
+   }
+  },
+  "shiga-okushiga": {
+   "name": "Okushiga Kogen",
+   "region": "Nagano",
+   "country": "Japan",
+   "group": "japan",
+   "timezone": "Asia/Tokyo",
+   "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
+   "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "map": {
+    "type": "pdf",
+    "url": "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf",
+    "note": "Shiga Kogen area map from the Shiga Kogen Ski Association"
+   },
+   "location": {
+    "lat": 36.773,
+    "lon": 138.522
+   },
+   "elevation_m": {
+    "summit": 2000,
+    "base": 1550
+   }
+  },
+  "shiga-kumanoyu": {
+   "name": "Kumanoyu",
+   "region": "Nagano",
+   "country": "Japan",
+   "group": "japan",
+   "timezone": "Asia/Tokyo",
+   "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
+   "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "map": {
+    "type": "pdf",
+    "url": "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf",
+    "note": "Shiga Kogen area map from the Shiga Kogen Ski Association"
+   },
+   "location": {
+    "lat": 36.703,
+    "lon": 138.527
+   },
+   "elevation_m": {
+    "summit": 1950,
+    "base": 1690
+   }
+  },
+  "shiga-yokoteyama": {
+   "name": "Yokoteyama & Shibutoge",
+   "region": "Nagano",
+   "country": "Japan",
+   "group": "japan",
+   "timezone": "Asia/Tokyo",
+   "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
+   "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "map": {
+    "type": "pdf",
+    "url": "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf",
+    "note": "Shiga Kogen area map from the Shiga Kogen Ski Association"
+   },
+   "location": {
+    "lat": 36.678,
+    "lon": 138.522
    },
    "elevation_m": {
     "summit": 2307,
-    "base": 1340
+    "base": 1705
    }
   },
   "hakuba-goryu": {
@@ -788,27 +876,6 @@
      "base_mean_c": 2.0,
      "snow_depth_mean_cm": 46.7
     },
-    "shiga-kogen": {
-     "lifts_total": 49,
-     "runs_total": 110,
-     "snow_depth_max_cm": null,
-     "snow_depth_max_date": null,
-     "days_recorded": 4,
-     "summit_min_c": -11.8,
-     "summit_max_c": 4.6,
-     "base_min_c": -5.6,
-     "base_max_c": 10.9,
-     "summit_lowest_mean_c": -10.2,
-     "summit_highest_mean_c": 0.6,
-     "base_lowest_mean_c": -3.9,
-     "base_highest_mean_c": 6.9,
-     "new_snow_min_cm": 15,
-     "new_snow_max_cm": 25,
-     "new_snow_mean_cm": 20.0,
-     "summit_mean_c": -3.2,
-     "base_mean_c": 3.1,
-     "snow_depth_mean_cm": null
-    },
     "hakuba-goryu": {
      "lifts_total": 11,
      "runs_total": 24,
@@ -1186,6 +1253,111 @@
      "new_snow_max_cm": 12,
      "new_snow_mean_cm": 12.0,
      "days_recorded": 2
+    },
+    "shiga-central": {
+     "lifts_total": 25,
+     "runs_total": 45,
+     "snow_depth_max_cm": null,
+     "snow_depth_max_date": null,
+     "summit_min_c": -11.8,
+     "summit_max_c": 4.6,
+     "summit_lowest_mean_c": -10.2,
+     "summit_highest_mean_c": 0.6,
+     "base_min_c": -5.6,
+     "base_max_c": 10.9,
+     "base_lowest_mean_c": -3.9,
+     "base_highest_mean_c": 6.9,
+     "summit_mean_c": -3.2,
+     "base_mean_c": 3.1,
+     "snow_depth_mean_cm": null,
+     "new_snow_min_cm": 15,
+     "new_snow_max_cm": 25,
+     "new_snow_mean_cm": 20.0,
+     "days_recorded": 4
+    },
+    "shiga-yakebitaiyama": {
+     "lifts_total": 5,
+     "runs_total": 21,
+     "snow_depth_max_cm": null,
+     "snow_depth_max_date": null,
+     "summit_min_c": -11.8,
+     "summit_max_c": 4.6,
+     "summit_lowest_mean_c": -10.2,
+     "summit_highest_mean_c": 0.6,
+     "base_min_c": -5.6,
+     "base_max_c": 10.9,
+     "base_lowest_mean_c": -3.9,
+     "base_highest_mean_c": 6.9,
+     "summit_mean_c": -3.2,
+     "base_mean_c": 3.1,
+     "snow_depth_mean_cm": null,
+     "new_snow_min_cm": 15,
+     "new_snow_max_cm": 25,
+     "new_snow_mean_cm": 20.0,
+     "days_recorded": 4
+    },
+    "shiga-okushiga": {
+     "lifts_total": 5,
+     "runs_total": 13,
+     "snow_depth_max_cm": null,
+     "snow_depth_max_date": null,
+     "summit_min_c": -11.8,
+     "summit_max_c": 4.6,
+     "summit_lowest_mean_c": -10.2,
+     "summit_highest_mean_c": 0.6,
+     "base_min_c": -5.6,
+     "base_max_c": 10.9,
+     "base_lowest_mean_c": -3.9,
+     "base_highest_mean_c": 6.9,
+     "summit_mean_c": -3.2,
+     "base_mean_c": 3.1,
+     "snow_depth_mean_cm": null,
+     "new_snow_min_cm": 15,
+     "new_snow_max_cm": 25,
+     "new_snow_mean_cm": 20.0,
+     "days_recorded": 4
+    },
+    "shiga-kumanoyu": {
+     "lifts_total": 5,
+     "runs_total": 16,
+     "snow_depth_max_cm": null,
+     "snow_depth_max_date": null,
+     "summit_min_c": -11.8,
+     "summit_max_c": 4.6,
+     "summit_lowest_mean_c": -10.2,
+     "summit_highest_mean_c": 0.6,
+     "base_min_c": -5.6,
+     "base_max_c": 10.9,
+     "base_lowest_mean_c": -3.9,
+     "base_highest_mean_c": 6.9,
+     "summit_mean_c": -3.2,
+     "base_mean_c": 3.1,
+     "snow_depth_mean_cm": null,
+     "new_snow_min_cm": 15,
+     "new_snow_max_cm": 25,
+     "new_snow_mean_cm": 20.0,
+     "days_recorded": 4
+    },
+    "shiga-yokoteyama": {
+     "lifts_total": 9,
+     "runs_total": 15,
+     "snow_depth_max_cm": null,
+     "snow_depth_max_date": null,
+     "summit_min_c": -11.8,
+     "summit_max_c": 4.6,
+     "summit_lowest_mean_c": -10.2,
+     "summit_highest_mean_c": 0.6,
+     "base_min_c": -5.6,
+     "base_max_c": 10.9,
+     "base_lowest_mean_c": -3.9,
+     "base_highest_mean_c": 6.9,
+     "summit_mean_c": -3.2,
+     "base_mean_c": 3.1,
+     "snow_depth_mean_cm": null,
+     "new_snow_min_cm": 15,
+     "new_snow_max_cm": 25,
+     "new_snow_mean_cm": 20.0,
+     "days_recorded": 4
     }
    },
    "files": {
@@ -1277,6 +1449,26 @@
     "type": "page",
     "url": "https://www.niseko.ne.jp/en/map/",
     "note": "Niseko United trail maps"
+   }
+  },
+  "shiga-kogen": {
+   "name": "Shiga Kogen",
+   "region": "Nagano",
+   "country": "Japan",
+   "timezone": "Asia/Tokyo",
+   "resorts": [
+    "shiga-central",
+    "shiga-yakebitaiyama",
+    "shiga-okushiga",
+    "shiga-kumanoyu",
+    "shiga-yokoteyama"
+   ],
+   "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
+   "map": {
+    "type": "pdf",
+    "url": "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf",
+    "note": "Shiga Kogen area map from the Shiga Kogen Ski Association"
    }
   },
   "hakuba-valley": {

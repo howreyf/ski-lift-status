@@ -1048,13 +1048,13 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
       <summary><span class="summary-title">Runs <span class="muted">· ${runsOpened} of ${runs.length} opened this ${word}</span></span>
         ${runGradeTotalsHtml(runs.map(x => x.item))}</summary>
       ${steepId ? runFilterHtml(runs.map(x => x.item), true) : ""}
-      <table${steepId ? ` class="steep-off len-off"` : ""}>
+      <table${steepId ? ` class="steep-off len-off" data-hist` : ""}>
         <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span>${steepUnitToggleHtml()}</th><th class="len-col">Length</th>` : ""}</tr></thead>
         <tbody>${runs.map(({ item: x, days }) => { const st = periodStatus(days, unit, ongoing, latest); return `
           <tr data-status="${esc(st.cls)}" data-grade="${esc(gradeOf(x.level).key)}">
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
             <td>${badge(st)}</td>
-            <td>${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
+            <td class="diff-cell">${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
           </tr>`; }).join("")}</tbody>
       </table>
       ${steepId ? `<p class="muted small steep-note" data-steep-note hidden></p>` : ""}
@@ -1147,9 +1147,9 @@ async function renderHistoryPage(id, unit, value, carry = null) {
       <div class="head-buttons">
         ${info.area
           ? `<button type="button" class="button" data-compare-area
-              title="Open Compare's graph with every resort of ${esc(info.name)} (${esc(compareItemLabel(unit, value))})">Compare all ${membersOf(id).length}</button>`
-          : `<button type="button" class="button button-secondary" data-compare
-              title="Add ${esc(info.name)} (${esc(compareItemLabel(unit, value))}) to Compare">+ Compare</button>`}
+              title="Open Compare's graph with every resort of ${esc(info.name)} (${esc(compareItemLabel(unit, value))})">Compare all ${membersOf(id).length}</button>` : ""}
+        <button type="button" class="button button-secondary" data-compare
+          title="Add ${esc(info.name)}${info.area ? " (all its resorts together)" : ""} (${esc(compareItemLabel(unit, value))}) to Compare">+ Compare</button>
         <a class="button button-secondary" href="#/resort/${esc(id)}">Switch to present</a>
       </div>
     </div>

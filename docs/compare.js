@@ -86,7 +86,7 @@ function compareState({ defaults = true } = {}) {
   let raw;
   try { raw = JSON.parse(localStorage.getItem("compare")); } catch { raw = null; }
   const s = raw && typeof raw === "object" ? raw : {};
-  const ids = resortIds();
+  const ids = [...resortIds(), ...areaIds()]; // a whole connected resort (Niseko United) can be compared too
   const latest = availableSeasons()[0];
   let items = Array.isArray(s.items) ? s.items : null;
   if (!items) {
@@ -228,6 +228,7 @@ function addToCompareWithAnimation(id, unit, value, titleEl, button) {
 }
 
 function shortName(id) {
+  if (isArea(id)) return state.index.resorts[id].name;
   const words = state.index.resorts[id].name.split(" ");
   return ["Hakuba", "Sapporo"].includes(words[0]) ? words.slice(0, 2).join(" ") : words[0];
 }
@@ -239,13 +240,23 @@ function seriesColor(i) {
   return (dark ? SERIES_DARK : SERIES_LIGHT)[i % 8];
 }
 
-/** Resorts grouped by country in the dropdown. */
+/** Resorts grouped by country in the dropdown; a connected resort (all its resorts together)
+ *  comes just before its first resort. */
 function resortOptions(selected) {
   let html = "";
+  const option = (id, label) => `<option value="${esc(id)}"${id === selected ? " selected" : ""}>${esc(label)}</option>`;
   for (const [country, regionsOf] of countries()) {
     const ids = [...regionsOf.values()].flat();
-    html += `<optgroup label="${esc(country)}">${ids.map(id =>
-      `<option value="${esc(id)}"${id === selected ? " selected" : ""}>${esc(state.index.resorts[id].name)}</option>`).join("")}</optgroup>`;
+    const listed = new Set();
+    html += `<optgroup label="${esc(country)}">${ids.map(id => {
+      const aid = areaOfResort(id);
+      let pre = "";
+      if (aid && !listed.has(aid)) {
+        listed.add(aid);
+        pre = option(aid, `${state.index.resorts[aid].name} (all ${membersOf(aid).length})`);
+      }
+      return pre + option(id, `${aid ? "  " : ""}${state.index.resorts[id].name}`);
+    }).join("")}</optgroup>`;
   }
   return html;
 }

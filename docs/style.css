@@ -861,3 +861,24 @@ td.len-col { white-space: nowrap; }
   /* a list wider than the screen scrolls sideways inside its box (names stay whole) */
   details.detail-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
+
+/* run details: grouped runs (one run, several sections on the status page), run numbers, labels */
+tr.run-group > td { border-top: 1px solid var(--line); }
+.seg-toggle {
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 0; font: inherit; font-weight: 700;
+  color: var(--text); background: none; border: 0; cursor: pointer; text-align: left;
+}
+.seg-arrow { display: inline-block; font-size: 11px; color: var(--muted); transition: transform .15s; }
+tr.run-group.is-open .seg-arrow { transform: rotate(90deg); }
+tr.seg-row > td:first-child { padding-left: 26px; }
+tr.seg-row > td.no-col + td { padding-left: 26px; }
+tr.seg-row > td.no-col { padding-left: 0; }
+tr.seg-row { background: rgba(255, 255, 255, .03); }
+th.no-col, td.no-col { width: 1%; white-space: nowrap; color: var(--muted); }
+.tag-est, .tag-unofficial {
+  display: inline-block; margin-left: 6px; padding: 0 5px; font-size: 10px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; line-height: 16px; color: var(--muted); border: 1px dashed var(--muted); border-radius: 3px;
+  vertical-align: 1px; cursor: help;
+}
+.tag-src { margin-left: 3px; color: var(--muted); cursor: help; }
+@media (prefers-reduced-motion: reduce) { .seg-arrow { transition: none; } }

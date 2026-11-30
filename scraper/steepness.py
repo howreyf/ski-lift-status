@@ -1,12 +1,10 @@
-"""Run steepness and length for the website's run lists, from steepness.yaml (entered by hand).
+"""Run steepness and length entered by hand in steepness.yaml (e.g. a resort's own published
+figures): reading and matching them to the resort's runs. Degrees (avg_deg / max_deg) are
+converted to percent.
 
-    python -m scraper.steepness
-
-Reads steepness.yaml, matches each run name to the runs the scraper records for that resort
-(by its English or original name, ignoring case and spacing), and writes
-docs/data/runs/<resort id>.json: {"source": ..., "runs": {run name: {"avg": 18, "max": 35, "len": 1200}}}.
-Names that match no run are listed so they can be corrected; files of resorts no longer in
-steepness.yaml are removed. Degrees (avg_deg / max_deg) are converted to percent.
+The website's run files (docs/data/runs/<id>.json) are written by scraper/run_details.py,
+which combines these with the run details spreadsheet and estimates; `python -m
+scraper.steepness` runs that.
 """
 
 from __future__ import annotations
@@ -17,10 +15,9 @@ import sys
 import yaml
 
 from scraper.common import clean_text
-from scraper.run import DATA_DIR, ROOT, _read_json, _write_json, load_config
+from scraper.run import DATA_DIR, ROOT, _read_json
 
 INPUT = ROOT / "steepness.yaml"
-OUT_DIR = DATA_DIR / "runs"
 
 
 def pct(value: float | None, degrees: float | None) -> float | None:
@@ -66,28 +63,8 @@ def convert(entry: dict, runs: list[dict]) -> tuple[dict, list[str]]:
 
 
 def main(argv: list[str]) -> int:
-    for stream in (sys.stdout, sys.stderr):
-        stream.reconfigure(errors="replace")
-    data = yaml.safe_load(INPUT.read_text(encoding="utf-8")) or {}
-    known = {r["id"] for r in load_config()}
-    problems = 0
-    for rid, entry in data.items():
-        if rid not in known:
-            print(f"{rid}: no resort with this id in resorts.yaml")
-            problems += 1
-            continue
-        runs = resort_runs(rid)
-        out, unknown = convert(entry or {}, runs)
-        _write_json(OUT_DIR / f"{rid}.json", {"source": (entry or {}).get("source", ""), "runs": out}, compact=True)
-        print(f"{rid}: {len(out)} runs" + (f" ({len(runs)} published)" if runs else " (no run list to check against yet)"))
-        for name in unknown:
-            print(f"   no run called {name!r}: check the name on the website")
-        problems += len(unknown)
-    for f in OUT_DIR.glob("*.json"):
-        if f.stem not in data:
-            f.unlink()
-            print(f"{f.stem}: removed (not in steepness.yaml)")
-    return 1 if problems else 0
+    from scraper import run_details
+    return run_details.main(argv)
 
 
 if __name__ == "__main__":

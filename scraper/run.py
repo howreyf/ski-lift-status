@@ -761,6 +761,8 @@ def area_info(area: dict, every: list[dict]) -> dict:
 def refresh_resorts(index: dict, every: list[dict], areas: list[dict] | None = None) -> None:
     """Resort (and area) details from resorts.yaml, in its order (the website lists them in this order)."""
     index["areas"] = {a["id"]: area_info(a, every) for a in areas or []}
+    for aid in index["areas"]:   # a resort later split into parts keeps its id for the group
+        index["resorts"].pop(aid, None)
     for r in every:
         if r.get("enabled", True) or r["id"] in index["resorts"]:
             index["resorts"][r["id"]] = resort_info(r)

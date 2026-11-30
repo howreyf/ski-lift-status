@@ -1,0 +1,80 @@
+"""scraper/run_details.py: the run details spreadsheet (numbers, difficulty, length, steepness)."""
+
+import unittest
+
+from scraper.run_details import build, infer_level, match_rows, sheet_level, sheet_rows
+
+SHEET = """Grand Hirafu,,,,,,,
+No.,Run,Difficulty,Length,Avg %,Max %,Avg °,Max °
+1,Family Course,Elementary,"1,200 m",12,20,,
+2,Bambi,Intermediate–Advanced,900m,,,15,28
+3,Typo Run,Advanced,500,40,30,,
+Rusutsu,,,,,,,
+1,Bambi,Intermediate,1.2 km,20,35,,
+"""
+
+RUNS = [
+    {"name": "Bambi - Upper Zone", "name_en": "Bambi - Upper Zone", "status": "open", "level": "N/A"},
+    {"name": "Bambi - Lower Zone", "name_en": "Bambi - Lower Zone", "status": "closed", "level": "N/A"},
+    {"name": "ファミリーコース", "name_en": "Family Course", "status": "open", "level": "N/A"},
+    {"name": "Steep One", "name_en": "Steep One", "status": "open", "level": "Advanced"},
+    {"name": "Unknown One", "name_en": "Unknown One", "status": "open", "level": "N/A"},
+]
+
+
+class TestRunDetails(unittest.TestCase):
+    def test_sheet_rows(self):
+        rows = sheet_rows(SHEET, {"grand hirafu": "niseko-hirafu", "rusutsu": "rusutsu"})
+        self.assertEqual([r["name"] for r in rows["niseko-hirafu"]], ["Family Course", "Bambi", "Typo Run"])
+        fam, bambi, typo = rows["niseko-hirafu"]
+        self.assertEqual((fam["no"], fam["len"], fam["avg"], fam["max"]), (1, 1200, 12, 20))
+        self.assertEqual((bambi["avg"], bambi["max"]), (26.8, 53.2))   # degrees -> %
+        self.assertIsNone(typo["avg"])                                  # max < avg: the average is a typo
+        self.assertEqual(rows["rusutsu"][0]["len"], 1200)               # 1.2 km
+
+    def test_matching_and_groups(self):
+        rows = [{"name": "Family Course"}, {"name": "Bambi"}, {"name": "Nowhere"}]
+        found, missing = match_rows(rows, RUNS, {})
+        self.assertEqual(found[0], ["ファミリーコース"])                 # by the English name
+        self.assertEqual(sorted(found[1]), ["Bambi - Lower Zone", "Bambi - Upper Zone"])  # one run, two sections
+        self.assertEqual(missing, ["Nowhere"])
+        found, _ = match_rows([{"name": "Fam & Steep"}], RUNS, {"Fam & Steep": ["Family Course", "Steep One"]})
+        self.assertEqual(found[0], ["ファミリーコース", "Steep One"])     # alias to several runs
+
+    def test_sheet_level(self):
+        self.assertEqual(sheet_level("Elementary", "Japan"), "Beginner")
+        self.assertEqual(sheet_level("Intermediate–Advanced", "Japan"), "Intermediate/Advanced")
+        self.assertEqual(sheet_level("Double Black", "Japan"), "Expert")
+        self.assertEqual(sheet_level("Double Black", "USA"), "Double black diamond")
+        self.assertIsNone(sheet_level("—", "Japan"))
+
+    def test_infer_level(self):
+        self.assertEqual(infer_level(10, 20, "Japan"), "Beginner")        # 20% = 11°
+        self.assertEqual(infer_level(20, 40, "Japan"), "Intermediate")    # 22°
+        self.assertEqual(infer_level(30, 60, "Japan"), "Advanced")        # 31°
+        self.assertEqual(infer_level(40, 80, "Japan"), "Expert")          # 39°
+        self.assertEqual(infer_level(20, None, "Japan"), "Intermediate")  # no max: 1.5 x average = 30% = 17°
+        self.assertEqual(infer_level(10, 30, "Italy"), "Red")
+        self.assertEqual(infer_level(10, 70, "USA"), "Double black diamond")
+        self.assertEqual(infer_level(10, 30, "China"), "Blue")
+        self.assertIsNone(infer_level(None, None, "Japan"))
+
+    def test_build_fills_only_what_is_missing(self):
+        rows = sheet_rows(SHEET, {"grand hirafu": "x", "rusutsu": "y"})["x"]
+        rows[2]["name"] = "Steep One"
+        out = build({"id": "x", "country": "Japan"}, rows, RUNS, {}, {},
+                    {"Unknown One": {"avg": 30, "max": 60}, "Family Course": {"avg": 1, "max": 2}}, False)
+        runs, groups = out["runs"], out["groups"]
+        fam = runs["ファミリーコース"]
+        self.assertEqual((fam["no"], fam["avg"], fam["steep_src"]), (1, 12, "sheet"))   # sheet beats an estimate
+        self.assertEqual((fam["level"], fam["level_src"]), ("Beginner", "sheet"))        # resort gives none
+        self.assertNotIn("level", runs["Steep One"])                                     # resort's own level kept
+        self.assertEqual(runs["Unknown One"]["steep_src"], "estimate")
+        self.assertEqual((runs["Unknown One"]["level"], runs["Unknown One"]["level_src"]), ("Advanced", "inferred"))
+        self.assertEqual(len(groups), 1)
+        self.assertEqual((groups[0]["name"], groups[0]["level"]), ("Bambi", "Intermediate/Advanced"))
+        self.assertEqual(sorted(groups[0]["members"]), ["Bambi - Lower Zone", "Bambi - Upper Zone"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -39,7 +39,7 @@ RUN_NAMES_EN = {
     "メルヘンコース": "Märchen Course",
     "ジュニアコース": "Junior Course",
     "チャレンジコース": "Challenge Course",
-    "深雪林間コース": "Powder Forest Course",
+    "深雪林間コース": "Deep Snow Forest Course",   # Annupuri's own English name
     "ダイナミックコース": "Dynamic Course",
     # Hanazono: a missing space in the feed
     "Colly’sFolly": "Colly’s Folly",

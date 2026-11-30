@@ -1,0 +1,61 @@
+# Run details (number, difficulty, length, steepness) from a spreadsheet, for the website's
+# run lists. Import with:
+#     python -m scraper.run_details
+# It downloads the sheet, matches every row to the runs the scraper records for that resort
+# and writes docs/data/runs/<id>.json. Rows it can't match are listed; add them to `aliases`.
+
+# The Google Sheet (shared "anyone with the link can view"), downloaded as CSV.
+sheet: https://docs.google.com/spreadsheets/d/14qike7o5jCKPcCXVVM94awP4eVjgbNMHK4PoU6vdooM/export?format=csv&gid=0
+source: run details spreadsheet (from the resorts' course guides and other published sources)
+
+# The sheet has a heading row per resort (or per part of one); the text it starts with ->
+# resort id. Rows under it until the next heading belong to that resort.
+sections:
+  grand hirafu: niseko-hirafu
+  hanazono: niseko-hanazono
+  annupuri: niseko-annupuri
+  niseko village: niseko-village
+  kiroro: kiroro
+  rusutsu: rusutsu
+  furano: furano
+  tomamu: tomamu
+  sapporo kokusai: sapporo-kokusai
+  sapporo teine: sapporo-teine
+  central area: shiga-central
+  yakebitaiyama: shiga-yakebitaiyama
+  okushiga kogen: shiga-okushiga
+  kumanoyu: shiga-kumanoyu
+  yokoteyama and shibutoge: shiga-yokoteyama
+  hakuba goryu: hakuba-goryu
+  hakuba47: hakuba-47
+  hakuba happo-one: hakuba-happo-one
+  nozawa onsen: nozawa-onsen
+  gala yuzawa: gala-yuzawa
+  zao onsen: zao-onsen
+
+# Resorts whose run numbers are shown on the website.
+show_numbers: [kiroro]
+
+# Sheet names that differ from the resort's own run names: sheet name -> run name(s).
+# Several names = one run in the sheet made of several runs on the status page.
+aliases:
+  niseko-hirafu:
+    "Kokutai & Ni-Kabe": [Kokutai Course, Dai 2 no Kabe Course]   # one row in the sheet, two on the status page
+    "King area access pass": King/Ace Access Pass
+  niseko-annupuri:
+    Championship: Champion Course
+    '"S" Ji': S-Curve Course
+    Merchen: Märchen Course
+    Fukayuki Rinkan: 深雪林間コース   # Deep Snow Forest Course
+  niseko-village:
+    Shakey Knees: Shaky Knees
+  furano:
+    Premium Zone: Course PZ
+  nozawa-onsen:
+    Ushigakubi Course: USHIKUBI
+    "Rinkan (Forest) Course": FOREST
+    Buna Forest Course: BUNA BAYASHI
+    Yunomine A Course: YUNOMINE   # the status page lists Yunomine as one run; the sheet's B row is left out
+  zao-onsen:
+    Paradise Detour Course: Paradise Bypass Course
+    "Renraku (Connection) Course": Connecting Course

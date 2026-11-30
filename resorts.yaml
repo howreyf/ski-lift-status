@@ -25,6 +25,8 @@
 #   elevation base and summit height in metres (lowest and highest lift-served points, from
 #             the resort's published figures); daily low/high temperatures are for these heights
 #   website   the resort's official website (linked under the name on its page)
+#   steepness (optional) { radius_km }: how far around `location` scraper/steepness_estimate.py
+#             looks on OpenStreetMap for the resort's runs (default 4 km; big resorts need more)
 #   night_skiing  (optional) per season: from / to (dates), to_note (if the end isn't a date),
 #             hours, note, lifts (names as shown on the site, English where available).
 #             Shown as a moon symbol beside the resort and those lifts.
@@ -87,6 +89,12 @@ areas:
     website: https://www.niseko.ne.jp/en/
     url: https://www.niseko.ne.jp/en/niseko-lift-status/
     map: { type: page, url: "https://www.niseko.ne.jp/en/map/", note: "Niseko United trail maps" }
+  - id: shiga-kogen
+    name: Shiga Kogen
+    resorts: [shiga-central, shiga-yakebitaiyama, shiga-okushiga, shiga-kumanoyu, shiga-yokoteyama]
+    website: https://www.shigakogen.gr.jp/english/index.html
+    url: https://www.shigakogen.gr.jp/english/lift_information/
+    map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
   - id: hakuba-valley
     name: Hakuba Valley
     resorts: [hakuba-goryu, hakuba-47, hakuba-happo-one]
@@ -223,11 +231,65 @@ resorts:
     enabled: true
 
   # --- Nagano ---
-  - id: shiga-kogen
-    name: Shiga Kogen
+  # Shiga Kogen: 18 linked ski areas on one status page, split into its five parts (each a
+  # resort reading only its areas; the page is downloaded once). The website groups them as
+  # Shiga Kogen (see `areas`). Locations and base heights are approximate; summits from
+  # published figures.
+  - id: shiga-central
+    name: Shiga Kogen Central
+    location: { lat: 36.71, lon: 138.505 }
+    elevation: { base: 1340, summit: 2000 }   # metres
+    steepness: { radius_km: 5 }   # search radius for its runs on OpenStreetMap (estimated steepness)
+    options: { areas: ["SUN VALLEY", "MARUIKE", "HASUIKE", "GIANT", "HOPPO BUNADAIRA", "NISHIDATEYAMA", "HIGASHIDATEYAMA", "TERAKOYA", "TAKAMAGAHARA MAMMOTH", "TANNE NO MORI OKOJO", "ICHINOSE FAMILY", "ICHINOSE DIAMOND", "ICHINOSE YAMANOKAMI"] }
     region: Nagano
-    location: { lat: 36.705, lon: 138.508 }
-    elevation: { base: 1340, summit: 2307 }   # metres
+    website: https://www.shigakogen.gr.jp/english/index.html
+    map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
+    url: https://www.shigakogen.gr.jp/english/lift_information/
+    parser: shiga_kogen
+    enabled: true
+
+  - id: shiga-yakebitaiyama
+    name: Yakebitaiyama
+    location: { lat: 36.758, lon: 138.502 }
+    elevation: { base: 1500, summit: 2009 }   # metres
+    options: { areas: ["YAKEBITAIYAMA"] }
+    region: Nagano
+    website: https://www.shigakogen.gr.jp/english/index.html
+    map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
+    url: https://www.shigakogen.gr.jp/english/lift_information/
+    parser: shiga_kogen
+    enabled: true
+
+  - id: shiga-okushiga
+    name: Okushiga Kogen
+    location: { lat: 36.773, lon: 138.522 }
+    elevation: { base: 1550, summit: 2000 }   # metres
+    options: { areas: ["OKUSHIGA KOGEN"] }
+    region: Nagano
+    website: https://www.shigakogen.gr.jp/english/index.html
+    map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
+    url: https://www.shigakogen.gr.jp/english/lift_information/
+    parser: shiga_kogen
+    enabled: true
+
+  - id: shiga-kumanoyu
+    name: Kumanoyu
+    location: { lat: 36.703, lon: 138.527 }
+    elevation: { base: 1690, summit: 1950 }   # metres
+    options: { areas: ["KUMANOYU"] }
+    region: Nagano
+    website: https://www.shigakogen.gr.jp/english/index.html
+    map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
+    url: https://www.shigakogen.gr.jp/english/lift_information/
+    parser: shiga_kogen
+    enabled: true
+
+  - id: shiga-yokoteyama
+    name: Yokoteyama & Shibutoge
+    location: { lat: 36.678, lon: 138.522 }
+    elevation: { base: 1705, summit: 2307 }   # metres
+    options: { areas: ["YOKOTEYAMA", "SHIBUTOGE"] }
+    region: Nagano
     website: https://www.shigakogen.gr.jp/english/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
@@ -358,6 +420,7 @@ resorts:
     timezone: Europe/Rome
     location: { lat: 45.936, lon: 7.63 }
     elevation: { base: 2050, summit: 3480 }   # metres (Plateau Rosa)
+    steepness: { radius_km: 6 }   # search radius for its runs on OpenStreetMap (estimated steepness)
     website: https://www.cervinia.it/en
     map: { type: page, url: "https://www.cervinia.it/en/skirama", note: "Skirama: the Cervino Ski Paradise map" }
     url: https://www.cervinia.it/en/impianti
@@ -407,6 +470,7 @@ resorts:
     timezone: Europe/Vienna
     location: { lat: 47.26, lon: 12.72 }
     elevation: { base: 760, summit: 3029 }   # metres (Zell am See to the Kitzsteinhorn)
+    steepness: { radius_km: 11 }   # search radius for its runs on OpenStreetMap (estimated steepness)
     website: https://www.zellamsee-kaprun.com/en
     map: { type: page, url: "https://www.zellamsee-kaprun.com/en/sport/winter/skimap", note: "Skimap" }
     url: https://www.zellamsee-kaprun.com/en/service/live/pistes
@@ -425,6 +489,7 @@ resorts:
     timezone: America/Denver
     location: { lat: 45.284, lon: -111.401 }
     elevation: { base: 2072, summit: 3403 }   # metres (6,800 ft to Lone Peak, 11,166 ft)
+    steepness: { radius_km: 7 }   # search radius for its runs on OpenStreetMap (estimated steepness)
     website: https://www.bigskyresort.com/
     map: { type: page, url: "https://www.bigskyresort.com/trail-maps", note: "Trail maps" }
     url: https://www.bigskyresort.com/current-conditions
@@ -457,6 +522,7 @@ resorts:
     timezone: America/Denver
     location: { lat: 43.588, lon: -110.828 }
     elevation: { base: 1924, summit: 3185 }   # metres (6,311 ft to 10,450 ft)
+    steepness: { radius_km: 5 }   # search radius for its runs on OpenStreetMap (estimated steepness)
     website: https://www.jacksonhole.com/
     map: { type: page, url: "https://www.jacksonhole.com/maps/mountain-winter", note: "Trail maps" }
     url: https://www.jacksonhole.com/mountain-report#lifts-deck
@@ -473,6 +539,7 @@ resorts:
     timezone: America/Vancouver
     location: { lat: 50.107, lon: -122.943 }
     elevation: { base: 653, summit: 2284 }   # metres (2,140 ft to 7,494 ft)
+    steepness: { radius_km: 7 }   # search radius for its runs on OpenStreetMap (estimated steepness)
     website: https://www.whistlerblackcomb.com/
     map: { type: page, url: "https://www.whistlerblackcomb.com/the-mountain/about-the-mountain/trail-maps.aspx", note: "Trail map" }
     url: https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
