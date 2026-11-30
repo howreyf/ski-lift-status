@@ -1056,12 +1056,12 @@ function liftsTable(lifts, startOpen = false, ns = null) {
       <summary><span class="summary-title">Lifts <span class="muted">· ${open} of ${lifts.length} open</span></span>
         ${liftTypeTotalsHtml(lifts)}</summary>
       <div class="table-wrap"><table>
-        <thead><tr><th>Lift</th><th>Status<span class="th-hours"> &amp; hours</span></th><th class="col-hours">Operating hours</th><th>Type</th></tr></thead>
+        <thead><tr><th>Lift</th><th>Status</th><th>Operating hours</th><th>Type</th></tr></thead>
         <tbody>${lifts.map(l => `
           <tr>
             <td>${esc(l.name_en)}${isNightLift(ns, l) ? nightIcon(ns, "Night skiing lift") : ""}${l.name !== l.name_en ? `<span class="cell-note"${CJK_RE.test(l.name) ? ` lang="${listLang}"` : ""}>${esc(l.name)}</span>` : ""}</td>
-            <td><span class="badge s-${esc(l.status)}" title="Resort's wording: ${esc(l.raw)}">${esc(STATUS_LABEL[l.status])}</span>${l.hours && l.hours !== NA ? `<span class="status-hours">${esc(l.hours)}</span>` : ""}${afterHoursTag(l)}</td>
-            <td class="num col-hours">${esc(l.hours)}</td>
+            <td><span class="badge s-${esc(l.status)}" title="Resort's wording: ${esc(l.raw)}">${esc(STATUS_LABEL[l.status])}</span>${afterHoursTag(l)}</td>
+            <td class="num hours">${esc(l.hours).replace("-", "-<wbr>")}</td>
             <td>${typeIcon(l.lift_type)}</td>
           </tr>`).join("")}</tbody>
       </table></div>

@@ -1031,12 +1031,12 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
       <summary><span class="summary-title">Lifts <span class="muted">· ${liftsOpened} of ${lifts.length} opened this ${word}</span></span>
         ${liftTypeTotalsHtml(lifts.map(x => x.item))}</summary>
       <div class="table-wrap"><table>
-        <thead><tr><th>Lift</th><th>Status this ${word}<span class="th-hours"> &amp; hours</span></th><th class="col-hours">Operating hours</th><th>Type</th></tr></thead>
+        <thead><tr><th>Lift</th><th>Status this ${word}</th><th>Operating hours</th><th>Type</th></tr></thead>
         <tbody>${lifts.map(({ item: l, days }) => `
           <tr>
-            <td>${esc(l.name_en)}${isNightLift(ns, l) ? nightIcon(ns, "Night skiing lift") : ""}${l.name !== l.name_en ? `<span class="cell-note"${CJK_RE.test(l.name) ? ` lang="${listLang}"` : ""}>${esc(l.name)}</span>` : ""}</td>
-            <td>${badge(periodStatus(days, unit, ongoing, latest))}${l.hours && l.hours !== NA ? `<span class="status-hours">${esc(l.hours)}</span>` : ""}</td>
-            <td class="num col-hours">${esc(l.hours)}</td>
+            <td>${esc(l.name_en)}${isNightLift(ns, l) ? nightIcon(ns, "Night skiing lift") : ""}${l.name !== l.name_en ? `<span class="cell-note" lang="ja">${esc(l.name)}</span>` : ""}</td>
+            <td>${badge(periodStatus(days, unit, ongoing, latest))}</td>
+            <td class="num">${esc(l.hours)}</td>
             <td>${typeIcon(l.lift_type)}</td>
           </tr>`).join("")}</tbody>
       </table></div>
