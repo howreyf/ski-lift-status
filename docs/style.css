@@ -733,3 +733,23 @@ footer { margin: 28px auto 32px; line-height: 1.6; }
 .area-sub .cell-name .cell-note { display: none; } /* same region as the area */
 @media (prefers-reduced-motion: reduce) { .area-toggle svg { transition: none; } }
 @media (max-width: 680px) { .area-toggle { top: 12px; transform: none; } }
+
+/* lifts / runs lists: never wider than their box. On phones the lift type shows as its icon
+   (and seat count) only, with the name as a tooltip; difficulty, hours and notes wrap. */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-wrap table { width: 100%; }
+.difficulty .dots { display: inline-flex; gap: 3px; }
+@media (max-width: 680px) {
+  .detail-table { padding: 4px 10px; }
+  .detail-table th, .detail-table td { padding-left: 4px; padding-right: 4px; }
+  .type-label { display: none; }
+  .difficulty { white-space: normal; align-items: flex-start; }
+  .difficulty .dots { padding-top: 4px; }
+  .after-hours { display: block; margin: 3px 0 0; white-space: normal; }
+  td.hours { white-space: normal; }
+  .detail-table td:first-child { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .tabs { gap: 2px; }
+  .tabs a { padding: 6px 8px; }
+}
