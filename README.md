@@ -80,9 +80,10 @@ closing time / once nothing runs after its first one; 15:00 if no hours at all) 
 stay closed. Runs follow the resort. Daily records (09:30) are not affected.
 
 **Weather everywhere:** live temperature, today's forecast low/high, the next-snow outlook and
-(where a resort doesn't report new snow) the last 24 hours of snowfall at the summit come from
+"New snow (24h)" (the last 24 hours of snowfall at the summit, for every resort) come from
 Open-Meteo in the visitor's browser, so every resort has them even before its daily record is
-written. Open-Meteo's modelled snow depth isn't used (it's far off in the mountains, e.g. 5 cm
+written. Past days and the Historical tab use the resort's own new snow figure where it publishes one
+(otherwise Open-Meteo's snowfall that day). Open-Meteo's modelled snow depth isn't used (it's far off in the mountains, e.g. 5 cm
 at Niseko Village when the resort reports 183 cm).
 
 **Night skiing:** `night_skiing` in `resorts.yaml` (per season: dates, hours, lifts) shows a moon

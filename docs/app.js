@@ -932,9 +932,12 @@ function outlookText(o) {
 }
 
 function newSnowBox(id, r, date, isLatest) {
-  let value = r?.ok ? r.new_snow_cm : null;
-  // The resort doesn't report new snow: today, Open-Meteo's snowfall over the last 24 hours.
-  const model = isLatest && value == null ? state.forecast[id]?.snow24 ?? null : null;
+  // Today: Open-Meteo's snowfall at the summit over the last 24 hours, the same for every
+  // resort (fetched by the browser). Past days: the resort's own figure from that day's record,
+  // or, where it has none, the weather model's snowfall at the summit that day.
+  const reported = !isLatest && r?.ok ? r.new_snow_cm ?? null : null;
+  const modelDay = !isLatest && reported == null && r?.temps?.kind === "final" ? r.temps.snowfall_cm ?? null : null;
+  const value = isLatest ? state.forecast[id]?.snow24 ?? null : reported ?? modelDay;
   const t = r?.temps;
   let snowing = false, wxNote = "";
   if (isLatest) {
@@ -952,18 +955,22 @@ function newSnowBox(id, r, date, isLatest) {
   const outlook = isLatest && !snowing ? outlookText(state.forecast[id]?.outlook || r?.snow_outlook) : "";
   const s = state.index.seasons[seasonOf(date)]?.summary?.[id] || {};
   let graphic = "";
-  if (value != null) {
+  if (reported != null) { // the season's min / mean / max are the resort's own figures
     graphic = s.new_snow_max_cm != null && s.new_snow_max_cm > s.new_snow_min_cm
       ? scale({ lo: s.new_snow_min_cm, hi: s.new_snow_max_cm, value, fillFrom: s.new_snow_min_cm, tick: s.new_snow_mean_cm,
           loLabel: `min ${s.new_snow_min_cm}`, hiLabel: `max ${s.new_snow_max_cm} cm`, valueLabel: `${value} cm`,
           tickLabel: `mean ${s.new_snow_mean_cm}` })
       : `<div class="stat-note">Compared with the season's min, mean and max new snow once there are a few days of records.</div>`;
   }
-  return box("snow", "New snow",
+  const source = isLatest
+    ? (value != null ? `<div class="box-note">Snowfall at the summit in the last 24 hours (Open-Meteo weather model)</div>`
+                     : `<div class="box-note">Loading…</div>`)
+    : reported != null ? `<div class="box-note">${state.index.resorts[id]?.area ? "Average of its resorts' reports" : "Reported by the resort"}</div>`
+    : modelDay != null ? `<div class="box-note">Snowfall at the summit that day (Open-Meteo weather model; the resort gave no figure)</div>` : "";
+  return box("snow", isLatest ? "New snow (24h)" : "New snow",
     `${weatherIcon(snowing)}
-     <div class="box-value">${model != null ? `~${model} <small>cm</small>` : num(value, " cm")}</div>
-     ${model != null ? `<div class="box-note">Weather model: snowfall at the summit in the last 24 hours (the resort doesn't report new snow)</div>`
-       : value != null ? `<div class="box-note">${state.index.resorts[id]?.area ? "Average of its resorts' reports" : "Reported by the resort"}</div>` : ""}
+     <div class="box-value">${num(value, " cm")}</div>
+     ${source}
      ${outlook ? `<div class="box-note box-outlook">${esc(outlook)}</div>` : ""}
      ${wxNote ? `<div class="box-note">${esc(wxNote)}</div>` : ""}
      ${graphic}`, null, "box-snow");
