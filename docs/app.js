@@ -1088,7 +1088,8 @@ function liftsTable(lifts, startOpen = false, ns = null) {
 }
 
 /** `steepId`: the resort whose run steepness to show (resort and Historical pages; Compare's
- *  narrow columns leave it out). Filled in by fillSteepness() once the page is drawn. */
+ *  narrow columns leave it out). The column stays hidden unless the resort has figures in
+ *  steepness.yaml; fillSteepness() fills it in once the page is drawn. */
 function runsTable(runs, startOpen = false, liftsOpen = null, steepId = null) {
   if (!runs.length) return `<p class="muted small">Runs: ${NA} (the resort doesn't publish run status).</p>`;
   const open = runs.filter(x => x.status === "open" || x.status === "partial").length;
@@ -1097,8 +1098,8 @@ function runsTable(runs, startOpen = false, liftsOpen = null, steepId = null) {
       <summary><span class="summary-title">Runs <span class="muted">· ${open} of ${runs.length} open</span>
         ${runsAlertHtml({ ok: true, lifts_open: liftsOpen, runs_open: open })}</span>
         ${runGradeTotalsHtml(runs)}</summary>
-      <table>
-        <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th>${steepId ? `<th>Steepness <span class="th-sub">avg / max</span></th>` : ""}</tr></thead>
+      <table${steepId ? ` class="steep-off"` : ""}>
+        <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span></th>` : ""}</tr></thead>
         <tbody>${runs.map(x => `
           <tr>
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
@@ -1106,13 +1107,11 @@ function runsTable(runs, startOpen = false, liftsOpen = null, steepId = null) {
             <td>${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) : ""}
           </tr>`).join("")}</tbody>
       </table>
-      ${steepId ? `<p class="muted small steep-note">Steepness: the run's average / its steepest 100 m, in % (100% = 45°).
-          Estimated from OpenStreetMap run lines and terrain heights (Copernicus GLO-90) unless the resort publishes it;
-          the terrain model smooths short steep pitches, so the maximum can be higher on the slope. N/A: the run isn't on the map.</p>` : ""}
+      ${steepId ? `<p class="muted small steep-note" data-steep-note hidden></p>` : ""}
     </details>`;
 }
 
-// ------------------------------------------------------------------ run steepness (data/runs/<id>.json)
+// ------------------------------------------------------------------ run steepness (data/runs/<id>.json, from steepness.yaml)
 
 const steepFiles = new Map(); // resort id -> Promise of its file (or null)
 
@@ -1126,22 +1125,34 @@ function loadSteepness(id) {
 /** A run's steepness cell, filled in later. Runs of an area (Niseko United) look themselves up
  *  in their own resort's file, under their own name. */
 function steepCell(pageId, x) {
-  return `<td class="num steep" data-steep-resort="${esc(x.resort || pageId)}" data-steep-run="${esc(x.orig || x.name)}">…</td>`;
+  return `<td class="num steep steep-col" data-steep-resort="${esc(x.resort || pageId)}" data-steep-run="${esc(x.orig || x.name)}">…</td>`;
 }
 
+/** Fill in the steepness cells. A list whose resort(s) have no figures keeps the column
+ *  hidden; otherwise it's shown, with the source(s) under the list. */
 async function fillSteepness(root) {
   const cells = [...root.querySelectorAll("td[data-steep-run]")];
   if (!cells.length) return;
   const ids = [...new Set(cells.map(c => c.dataset.steepResort))];
   const files = Object.fromEntries(await Promise.all(ids.map(async id => [id, await loadSteepness(id)])));
+  const pct = v => (v == null ? "–" : `${v}%`);
   for (const c of cells) {
     const s = files[c.dataset.steepResort]?.runs?.[c.dataset.steepRun];
-    if (!s) { c.innerHTML = `<span class="muted">${NA}</span>`; continue; }
-    const from = s.src === "estimate" ? "estimated from map and terrain data"
-      : s.src === "resort" ? "the resort's figure" : "average: the resort's figure; maximum: estimated from map and terrain data";
-    const pct = v => (v == null ? NA : `${v}%`);
-    c.innerHTML = `<span title="Average ${pct(s.avg)}, steepest 100 m ${pct(s.max)} (${from})">${pct(s.avg)} / ${pct(s.max)}</span>`;
+    c.innerHTML = s ? `<span title="Average ${pct(s.avg)}, steepest ${pct(s.max)}">${pct(s.avg)} / ${pct(s.max)}</span>`
+      : `<span class="muted">${NA}</span>`;
   }
+  root.querySelectorAll("table.steep-off").forEach(table => {
+    const used = [...new Set([...table.querySelectorAll("td[data-steep-run]")].map(c => c.dataset.steepResort))]
+      .filter(id => Object.keys(files[id]?.runs || {}).length);
+    if (!used.length) return;
+    table.classList.remove("steep-off");
+    const note = table.closest("details")?.querySelector("[data-steep-note]");
+    if (note) {
+      const sources = [...new Set(used.map(id => files[id].source).filter(Boolean))];
+      note.textContent = `Steepness: average / steepest part, in % (100% = 45°)${sources.length ? `. From ${sources.join("; ")}` : ""}.`;
+      note.hidden = false;
+    }
+  });
 }
 
 function mapHtml(info) {

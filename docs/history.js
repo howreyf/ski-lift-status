@@ -1047,8 +1047,8 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
     <details class="detail-table">
       <summary><span class="summary-title">Runs <span class="muted">· ${runsOpened} of ${runs.length} opened this ${word}</span></span>
         ${runGradeTotalsHtml(runs.map(x => x.item))}</summary>
-      <table>
-        <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th>${steepId ? `<th>Steepness <span class="th-sub">avg / max</span></th>` : ""}</tr></thead>
+      <table${steepId ? ` class="steep-off"` : ""}>
+        <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span></th>` : ""}</tr></thead>
         <tbody>${runs.map(({ item: x, days }) => `
           <tr>
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note" lang="ja">${esc(x.name)}</span>` : ""}</td>
@@ -1056,9 +1056,7 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
             <td>${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) : ""}
           </tr>`).join("")}</tbody>
       </table>
-      ${steepId ? `<p class="muted small steep-note">Steepness: the run's average / its steepest 100 m, in % (100% = 45°).
-          Estimated from OpenStreetMap run lines and terrain heights (Copernicus GLO-90) unless the resort publishes it;
-          the terrain model smooths short steep pitches, so the maximum can be higher on the slope. N/A: the run isn't on the map.</p>` : ""}
+      ${steepId ? `<p class="muted small steep-note" data-steep-note hidden></p>` : ""}
     </details>`;
   return html;
 }

@@ -828,4 +828,5 @@ a { color: var(--text); }
 /* run steepness column */
 .th-sub { font-weight: 600; text-transform: none; letter-spacing: 0; opacity: .75; }
 td.steep { white-space: nowrap; }
+table.steep-off .steep-col { display: none; }   /* the resort has no steepness figures */
 .steep-note { margin: 4px 0 10px; }

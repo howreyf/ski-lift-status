@@ -804,39 +804,26 @@ if __name__ == "__main__":
 
 
 class TestSteepness(unittest.TestCase):
-    """scraper/steepness.py: run steepness from map lines and terrain heights."""
+    """scraper/steepness.py: steepness entered by hand in steepness.yaml."""
 
-    def test_average_and_steepest_stretch(self):
-        from scraper.steepness import STEP_M, steepness
-        # 1 km: 200 m of 50% in the middle, gentle 10% elsewhere
-        grades = [0.10] * 20 + [0.50] * 10 + [0.10] * 20
-        heights = [1000.0]
-        for g in grades:
-            heights.append(heights[-1] - g * STEP_M)
-        drop, steepest = steepness(heights, STEP_M * len(grades))
-        self.assertAlmostEqual(drop, 180, places=6)            # 800 m at 10% + 200 m at 50%
-        self.assertTrue(40 <= steepest <= 50, steepest)          # smoothed a little, but clearly the steep bit
+    def test_degrees_become_percent(self):
+        from scraper.steepness import pct
+        self.assertEqual(pct(None, 45), 100.0)
+        self.assertEqual(pct(None, 20), 36.4)
+        self.assertEqual(pct(18, 30), 18.0)          # a percent figure wins
+        self.assertIsNone(pct(None, None))
 
-    def test_resample_every_20_m(self):
-        from scraper.steepness import _dist, resample
-        line = [(45.0, 7.0), (45.0, 7.0 + 1000 / (111_320 * 0.7071))]   # about 1 km east
-        pts = resample(line)
-        gaps = [_dist(a, b) for a, b in zip(pts, pts[1:])]
-        self.assertTrue(48 <= len(pts) <= 52, len(pts))
-        self.assertTrue(all(g <= 20.5 for g in gaps))
+    def test_run_names_match_english_or_original(self):
+        from scraper.steepness import convert
+        runs = [{"name": "ファミリーコース", "name_en": "Family Course"}, {"name": "D9", "name_en": "D9"}]
+        out, unknown = convert({"runs": {"family course": {"avg": 12, "max": 20}, "D9": {"avg_deg": 15},
+                                         "Nowhere Run": {"avg": 30}}}, runs)
+        self.assertEqual(out, {"ファミリーコース": {"avg": 12.0, "max": 20.0}, "D9": {"avg": 26.8}})
+        self.assertEqual(unknown, ["Nowhere Run"])
 
-    def test_names_match_without_course_words_or_piste_numbers(self):
-        from scraper.steepness import keys
-        self.assertTrue(keys("Family Course") & keys("Family"))
-        self.assertTrue(keys("10 Alpe Giomein 2") & keys("Alpe Giomein 2"))
-        self.assertTrue(keys("ファミリーコース") & keys("ファミリー"))
-        self.assertFalse(keys("Family Course") & keys("Fantasia"))
-
-    def test_same_name_run_at_a_neighbour_is_left_out(self):
-        from scraper.steepness import connected
-        way = lambda *pts: {"geometry": [{"lat": a, "lon": b} for a, b in pts]}
-        ways = [way((42.860, 140.686), (42.862, 140.690)),        # near the resort
-                way((42.862, 140.690), (42.865, 140.694)),        # joined to it: same run
-                way((42.860, 140.640), (42.862, 140.645))]        # 4 km away: another resort's
-        self.assertEqual(connected([0, 1, 2], ways, (42.861, 140.686)), [0, 1])
-
+    def test_every_entry_matches_a_run(self):
+        import yaml
+        from scraper.steepness import INPUT, convert, resort_runs
+        for rid, entry in (yaml.safe_load(INPUT.read_text(encoding="utf-8")) or {}).items():
+            with self.subTest(resort=rid):
+                self.assertEqual(convert(entry, resort_runs(rid))[1], [], "names in steepness.yaml that match no run")

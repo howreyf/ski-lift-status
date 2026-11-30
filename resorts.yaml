@@ -28,8 +28,6 @@
 #   night_skiing  (optional) per season: from / to (dates), to_note (if the end isn't a date),
 #             hours, note, lifts (names as shown on the site, English where available).
 #             Shown as a moon symbol beside the resort and those lifts.
-#   steepness (optional) { radius_km }: how far around `location` scraper/steepness.py looks for
-#             the resort's runs on OpenStreetMap (default 4 km)
 #   map       trail map shown at the bottom of its page: type image (shown on the page),
 #             pdf or page (linked); optional note shown under it
 
@@ -233,7 +231,6 @@ resorts:
     website: https://www.shigakogen.gr.jp/english/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
-    steepness: { radius_km: 9 }   # search radius for its runs on OpenStreetMap (scraper/steepness.py)
     parser: shiga_kogen
     enabled: true
 
@@ -365,7 +362,6 @@ resorts:
     map: { type: page, url: "https://www.cervinia.it/en/skirama", note: "Skirama: the Cervino Ski Paradise map" }
     url: https://www.cervinia.it/en/impianti
     snow_url: https://www.cervinia.it/en/meteo   # snow depth per place; Plateau Rosa = summit
-    steepness: { radius_km: 6 }   # search radius for its runs on OpenStreetMap (scraper/steepness.py)
     parser: cervinia
     enabled: true
 
@@ -415,7 +411,6 @@ resorts:
     map: { type: page, url: "https://www.zellamsee-kaprun.com/en/sport/winter/skimap", note: "Skimap" }
     url: https://www.zellamsee-kaprun.com/en/service/live/pistes
     snow_url: https://www.zellamsee-kaprun.com/en/service/live/snow-report   # Kitzsteinhorn (3000 m)
-    steepness: { radius_km: 11 }   # search radius for its runs on OpenStreetMap (scraper/steepness.py)
     parser: zell_am_see
     enabled: true
 
@@ -434,7 +429,6 @@ resorts:
     map: { type: page, url: "https://www.bigskyresort.com/trail-maps", note: "Trail maps" }
     url: https://www.bigskyresort.com/current-conditions
     data_url: https://www.bigskyresort.com/api/reportpal?resortName=bs&useReportPal=true
-    steepness: { radius_km: 7 }   # search radius for its runs on OpenStreetMap (scraper/steepness.py)
     parser: boyne
     enabled: true
 
@@ -467,7 +461,6 @@ resorts:
     map: { type: page, url: "https://www.jacksonhole.com/maps/mountain-winter", note: "Trail maps" }
     url: https://www.jacksonhole.com/mountain-report#lifts-deck
     data_url: https://jacksonhole-prod.zaneray.com/api/all.json
-    steepness: { radius_km: 5 }   # search radius for its runs on OpenStreetMap (scraper/steepness.py)
     parser: jackson_hole
     enabled: true
 
@@ -485,6 +478,5 @@ resorts:
     url: https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
     snow_url: https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx
     fetch: browser   # Vail Resorts' sites refuse plain downloads
-    steepness: { radius_km: 7 }   # search radius for its runs on OpenStreetMap (scraper/steepness.py)
     parser: vail
     enabled: true
