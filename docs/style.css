@@ -733,3 +733,6 @@ footer { margin: 28px auto 32px; line-height: 1.6; }
 .area-sub .cell-name .cell-note { display: none; } /* same region as the area */
 @media (prefers-reduced-motion: reduce) { .area-toggle svg { transition: none; } }
 @media (max-width: 680px) { .area-toggle { top: 12px; transform: none; } }
+
+/* phones: lift type as its symbol (and seat count) only */
+@media (max-width: 680px) { .type-label { display: none; } }

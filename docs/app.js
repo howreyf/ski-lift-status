@@ -1032,7 +1032,7 @@ function typeIcon(type, compact = false) {
     return `<span class="muted">${NA}</span>`;
   }
   return `<span class="type${compact ? " type-compact" : ""}"${compact ? ` title="${esc(TYPE_LABEL[type] || type)}"` : ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${svg}</svg>${
-    seats ? `<span class="seats" title="${seats}-seat">${seats}</span>` : ""}${compact ? "" : `<span>${esc(TYPE_LABEL[type] || type)}</span>`}</span>`;
+    seats ? `<span class="seats" title="${seats}-seat">${seats}</span>` : ""}${compact ? "" : `<span class="type-label">${esc(TYPE_LABEL[type] || type)}</span>`}</span>`;
 }
 
 const CJK_RE = /[\u3040-\u30ff\u4e00-\u9fff]/;
