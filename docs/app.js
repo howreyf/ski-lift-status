@@ -1031,8 +1031,8 @@ function typeIcon(type, compact = false) {
   } else {
     return `<span class="muted">${NA}</span>`;
   }
-  return `<span class="type${compact ? " type-compact" : ""}" title="${esc(TYPE_LABEL[type] || type)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${svg}</svg>${
-    seats ? `<span class="seats" title="${seats}-seat">${seats}</span>` : ""}${compact ? "" : `<span class="type-label">${esc(TYPE_LABEL[type] || type)}</span>`}</span>`;
+  return `<span class="type${compact ? " type-compact" : ""}"${compact ? ` title="${esc(TYPE_LABEL[type] || type)}"` : ""}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${svg}</svg>${
+    seats ? `<span class="seats" title="${seats}-seat">${seats}</span>` : ""}${compact ? "" : `<span>${esc(TYPE_LABEL[type] || type)}</span>`}</span>`;
 }
 
 const CJK_RE = /[\u3040-\u30ff\u4e00-\u9fff]/;
@@ -1046,7 +1046,7 @@ function setListLang(id) {
 function difficultyHtml(level) {
   const grades = LEVEL_GRADE[level];
   if (!grades) return `<span class="muted">${NA}</span>`;
-  return `<span class="difficulty"><span class="dots">${grades.map(g => `<span class="dot grade-${g}"></span>`).join("")}</span><span>${esc(level)}</span></span>`;
+  return `<span class="difficulty">${grades.map(g => `<span class="dot grade-${g}"></span>`).join("")}${esc(level)}</span>`;
 }
 
 function liftsTable(lifts, startOpen = false, ns = null) {
@@ -1055,16 +1055,16 @@ function liftsTable(lifts, startOpen = false, ns = null) {
     <details class="detail-table" data-list="lifts"${startOpen ? " open" : ""}>
       <summary><span class="summary-title">Lifts <span class="muted">· ${open} of ${lifts.length} open</span></span>
         ${liftTypeTotalsHtml(lifts)}</summary>
-      <div class="table-wrap"><table>
+      <table>
         <thead><tr><th>Lift</th><th>Status</th><th>Operating hours</th><th>Type</th></tr></thead>
         <tbody>${lifts.map(l => `
           <tr>
             <td>${esc(l.name_en)}${isNightLift(ns, l) ? nightIcon(ns, "Night skiing lift") : ""}${l.name !== l.name_en ? `<span class="cell-note"${CJK_RE.test(l.name) ? ` lang="${listLang}"` : ""}>${esc(l.name)}</span>` : ""}</td>
             <td><span class="badge s-${esc(l.status)}" title="Resort's wording: ${esc(l.raw)}">${esc(STATUS_LABEL[l.status])}</span>${afterHoursTag(l)}</td>
-            <td class="num hours">${esc(l.hours).replace("-", "-<wbr>")}</td>
+            <td class="num">${esc(l.hours)}</td>
             <td>${typeIcon(l.lift_type)}</td>
           </tr>`).join("")}</tbody>
-      </table></div>
+      </table>
     </details>`;
 }
 
@@ -1076,7 +1076,7 @@ function runsTable(runs, startOpen = false, liftsOpen = null) {
       <summary><span class="summary-title">Runs <span class="muted">· ${open} of ${runs.length} open</span>
         ${runsAlertHtml({ ok: true, lifts_open: liftsOpen, runs_open: open })}</span>
         ${runGradeTotalsHtml(runs)}</summary>
-      <div class="table-wrap"><table>
+      <table>
         <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th></tr></thead>
         <tbody>${runs.map(x => `
           <tr>
@@ -1084,7 +1084,7 @@ function runsTable(runs, startOpen = false, liftsOpen = null) {
             <td><span class="badge s-${esc(x.status)}" title="Resort's wording: ${esc(x.raw)}">${esc(RUN_STATUS_LABEL[x.status])}</span>${afterHoursTag(x)}</td>
             <td>${difficultyHtml(x.level)}</td>
           </tr>`).join("")}</tbody>
-      </table></div>
+      </table>
     </details>`;
 }
 

@@ -1030,7 +1030,7 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
     <details class="detail-table">
       <summary><span class="summary-title">Lifts <span class="muted">· ${liftsOpened} of ${lifts.length} opened this ${word}</span></span>
         ${liftTypeTotalsHtml(lifts.map(x => x.item))}</summary>
-      <div class="table-wrap"><table>
+      <table>
         <thead><tr><th>Lift</th><th>Status this ${word}</th><th>Operating hours</th><th>Type</th></tr></thead>
         <tbody>${lifts.map(({ item: l, days }) => `
           <tr>
@@ -1039,14 +1039,14 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
             <td class="num">${esc(l.hours)}</td>
             <td>${typeIcon(l.lift_type)}</td>
           </tr>`).join("")}</tbody>
-      </table></div>
+      </table>
     </details>`;
   if (!runs.length) return html + `<p class="muted small">Runs: ${NA} (the resort doesn't publish run status).</p>`;
   html += `
     <details class="detail-table">
       <summary><span class="summary-title">Runs <span class="muted">· ${runsOpened} of ${runs.length} opened this ${word}</span></span>
         ${runGradeTotalsHtml(runs.map(x => x.item))}</summary>
-      <div class="table-wrap"><table>
+      <table>
         <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th></tr></thead>
         <tbody>${runs.map(({ item: x, days }) => `
           <tr>
@@ -1054,7 +1054,7 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
             <td>${badge(periodStatus(days, unit, ongoing, latest))}</td>
             <td>${difficultyHtml(x.level)}</td>
           </tr>`).join("")}</tbody>
-      </table></div>
+      </table>
     </details>`;
   return html;
 }
