@@ -1102,7 +1102,7 @@ function runsTable(runs, startOpen = false, liftsOpen = null, steepId = null) {
       <table${steepId ? ` class="steep-off len-off"` : ""}>
         <thead><tr><th>Run</th><th>Status</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span>${steepUnitToggleHtml()}</th><th class="len-col">Length</th>` : ""}</tr></thead>
         <tbody>${runs.map(x => `
-          <tr data-status="${esc(x.status)}" data-grade="${esc(gradeOf(x.level).key)}">
+          <tr data-status="${esc(x.status)}" data-grade="${esc(gradeOf(x.level).key)}" data-level="${esc(x.level || "")}">
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
             <td><span class="badge s-${esc(x.status)}" title="Resort's wording: ${esc(x.raw)}">${esc(RUN_STATUS_LABEL[x.status])}</span>${afterHoursTag(x)}</td>
             <td class="diff-cell">${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
@@ -1194,6 +1194,7 @@ async function fillSteepness(root) {
     if (s?.level && diff && !row.dataset.levelFilled && row.dataset.grade === "other") {
       row.dataset.levelFilled = "1";
       row.dataset.grade = gradeOf(s.level).key;
+      row.dataset.level = s.level;
       diff.innerHTML = levelHtml(s.level, s.level_src);
     }
   }
@@ -1214,7 +1215,7 @@ async function fillSteepness(root) {
     table.closest("details")?.querySelector('[data-rf-needs="len"]')?.removeAttribute("hidden");
   });
   root.querySelectorAll("table").forEach(table => {
-    if ([...table.querySelectorAll("tbody tr")].some(r => r.dataset.steep)) {
+    if ([...table.querySelectorAll("tbody tr")].some(r => r.dataset.steep || r.dataset.steepMax)) {
       table.closest("details")?.querySelector('[data-rf-needs="steep"]')?.removeAttribute("hidden");
     }
   });
@@ -1222,7 +1223,7 @@ async function fillSteepness(root) {
     if (!table.querySelector("td[data-steep-run]")) return;
     const used = [...new Set([...table.querySelectorAll("td[data-steep-run]")].map(c => c.dataset.steepResort))]
       .filter(id => files[id]);
-    const hasSteep = [...table.querySelectorAll("tbody tr")].some(r => r.dataset.steep);
+    const hasSteep = [...table.querySelectorAll("tbody tr")].some(r => r.dataset.steep || r.dataset.steepMax);
     if (hasSteep) table.classList.remove("steep-off");
     const note = table.closest("details")?.querySelector("[data-steep-note]");
     if (note) note.innerHTML = detailsNote(table, used.map(id => files[id]), hasSteep);
@@ -1297,7 +1298,9 @@ function groupRuns(table, files, steepHtml, lenHtml) {
         : (members.map(r => r.dataset.grade).find(k => k !== "other") || "other");
       const tr = document.createElement("tr");
       tr.className = "run-group";
-      Object.assign(tr.dataset, { status, grade, steep: g.avg ?? "", steepMax: g.max ?? "", len: g.len ?? "", group: key });
+      const hardest = members.map(r => r.dataset.level).filter(l => LEVEL_RANK[l] != null)
+        .sort((a, b) => LEVEL_RANK[b] - LEVEL_RANK[a])[0] || "";
+      Object.assign(tr.dataset, { status, grade, level: g.level || hardest, steep: g.avg ?? "", steepMax: g.max ?? "", len: g.len ?? "", group: key });
       tr.innerHTML = `
         <td><button type="button" class="seg-toggle" data-seg-toggle="${esc(key)}" aria-expanded="false"
           title="Show its ${members.length} sections"><span class="seg-arrow" aria-hidden="true">▸</span>${
@@ -1356,13 +1359,10 @@ function refreshGrades(table) {
     totals.innerHTML = GRADES.filter(g => counts.has(g.key)).map(g =>
       `<span class="grade grade-${g.key}" title="${esc(g.label)}: ${counts.get(g.key)} runs">${counts.get(g.key)}</span>`).join("");
   }
-  const chips = details.querySelector("[data-rf-grades]");
-  if (chips) {
-    const top = new Set(rows.filter(r => !r.classList.contains("seg-row")).map(r => r.dataset.grade));
-    const grades = GRADES.filter(g => top.has(g.key));
-    const now = [...chips.querySelectorAll("[data-rf-grade]")].map(b => b.dataset.rfGrade).join();
-    if (now !== grades.map(g => g.key).join()) chips.innerHTML = gradeChipsHtml(grades);
-    chips.hidden = grades.length < 2;
+  const order = details.querySelector('[data-rf-needs="grades"]');
+  if (order) {
+    const ranks = new Set(rows.filter(r => !r.classList.contains("seg-row")).map(r => LEVEL_RANK[r.dataset.level]).filter(v => v != null));
+    order.hidden = ranks.size < 2;
   }
 }
 
@@ -1378,40 +1378,51 @@ document.addEventListener("click", e => {
   table.querySelectorAll(`tr[data-seg-of="${CSS.escape(b.dataset.segToggle)}"]`).forEach(r => { r.hidden = !open; });
 });
 
-// ------------------------------------------------------------------ runs list filters
+// ------------------------------------------------------------------ runs list: search, status, order
 
-// Shared by every runs list and kept while browsing (not saved): status, difficulty grades,
-// length range (m), and the order by steepness ("" = the resort's own order, "desc" = steepest
-// first, "asc" = least steep first; it orders the list, it doesn't hide runs).
-const runFilter = { status: "all", grades: [], len: [null, null], steepSort: "" };
-const STEEP_SORTS = [["", "Resort's order"], ["desc", "Steepest first"], ["asc", "Least steep first"]];
+// Shared by every runs list and kept while browsing (not saved): the status shown and the order
+// ("" = the resort's own; "level-desc" hardest first, "level-asc" easiest first, "steep-desc" /
+// "steep-asc" by average steepness, "len-desc" / "len-asc" by length). Ordering hides nothing:
+// runs without the figure go last. The search box belongs to its list (empty on a new page).
+const runFilter = { status: "all", sort: "" };
+const RUN_SORTS = [
+  { key: "level", label: "Difficulty", needs: "grades", desc: "Hardest first", asc: "Easiest first" },
+  { key: "steep", label: "Steepness", needs: "steep", desc: "Steepest first", asc: "Least steep first" },
+  { key: "len", label: "Length", needs: "len", desc: "Longest first", asc: "Shortest first" },
+];
+// Difficulty from easy to hard, for ordering (one list only has one region's grades).
+const LEVEL_RANK = {
+  "First timer": 0, Beginner: 1, Green: 1, "Green circle": 1, "Beginner/Intermediate": 1.5,
+  Blue: 2, "Blue square": 2, "Double blue square": 2.5, Intermediate: 3, Red: 3, "Intermediate/Advanced": 3.5,
+  Advanced: 4, Black: 4, "Black diamond": 4, Expert: 5, "Double black diamond": 5,
+};
 
 function runFilterHtml(runs, hist = false) {
   if (runs.length < 2) return "";
-  const grades = runsByGrade(runs).map(c => c.grade);
   const labels = hist ? { all: "All", open: "Opened", closed: "Didn't open" } : { all: "All", open: "Open", closed: "Closed" };
-  const range = (key, label, unit) => `
-      <div class="rf-group" data-rf-needs="${key}" hidden>
-        <span class="rf-label">${label}</span>
-        <input type="number" inputmode="decimal" min="0" step="any" data-rf-${key}="0" placeholder="from" aria-label="${label} from">
-        <span>–</span>
-        <input type="number" inputmode="decimal" min="0" step="any" data-rf-${key}="1" placeholder="to" aria-label="${label} to">
-        <span class="rf-unit">${unit}</span>
-      </div>`;
+  const ranked = new Set(runs.map(x => LEVEL_RANK[x.level]).filter(v => v != null));
+  const btn = (key, label, title) =>
+    `<button type="button" class="seg-btn" data-rf-sort="${key}" title="${esc(title)}">${esc(label)}</button>`;
   return `
     <div class="run-filter" data-run-filter>
+      <div class="rf-group rf-search">
+        <input type="search" data-rf-search placeholder="Search runs" aria-label="Search runs" autocomplete="off" spellcheck="false">
+      </div>
       <div class="rf-group">
         <span class="rf-label">Status</span>
         <div class="seg">${Object.entries(labels).map(([k, l]) =>
           `<button type="button" class="seg-btn" data-rf-status="${k}">${esc(l)}</button>`).join("")}</div>
       </div>
-      <div class="rf-group" data-rf-grades${grades.length > 1 ? "" : " hidden"}>${gradeChipsHtml(grades)}</div>
-      <div class="rf-group" data-rf-needs="steep" hidden>
-        <span class="rf-label">Steepness</span>
-        <div class="seg">${STEEP_SORTS.map(([k, l]) =>
-          `<button type="button" class="seg-btn" data-rf-sort="${k}" title="${k ? `Order the runs ${esc(l.toLowerCase())} (average steepness; runs without figures last)` : "The order of the resort's status page"}">${esc(l)}</button>`).join("")}</div>
+      <div class="rf-group">
+        <span class="rf-label">Order</span>
+        <div class="seg">${btn("", "Resort's order", "The order of the resort's status page")}</div>
       </div>
-      ${range("len", "Length", "m")}
+      ${RUN_SORTS.map(s => `
+      <div class="rf-group" data-rf-needs="${s.needs}"${s.needs !== "grades" || ranked.size < 2 ? " hidden" : ""}>
+        <span class="rf-label">${s.label}</span>
+        <div class="seg">${btn(`${s.key}-desc`, s.desc, `Order the runs: ${s.desc.toLowerCase()} (runs without it last)`)}${
+          btn(`${s.key}-asc`, s.asc, `Order the runs: ${s.asc.toLowerCase()} (runs without it last)`)}</div>
+      </div>`).join("")}
       <div class="rf-group rf-end">
         <span class="rf-count" data-rf-count></span>
         <button type="button" class="rf-reset" data-rf-reset hidden>Reset</button>
@@ -1419,38 +1430,42 @@ function runFilterHtml(runs, hist = false) {
     </div>`;
 }
 
-/** The Difficulty filter's buttons, one per grade the list has. */
-function gradeChipsHtml(grades) {
-  return `<span class="rf-label">Difficulty</span>
-        ${grades.map(g => `<button type="button" class="chip rf-grade" data-rf-grade="${g.key}" aria-pressed="false">
-          <span class="dot grade-${g.key}"></span>${esc(g.word)}</button>`).join("")}`;
+function runFilterActive(bar) {
+  return runFilter.status !== "all" || !!runFilter.sort || !!bar?.querySelector("[data-rf-search]")?.value.trim();
 }
 
-function runFilterActive() {
-  return runFilter.status !== "all" || runFilter.grades.length > 0 || runFilter.len.some(v => v != null) || !!runFilter.steepSort;
-}
+/** Kept for callers (the old range inputs needed it); nothing to sync now. */
+function syncRunFilterInputs() {}
 
-/** Show the kept length range in the inputs. */
-function syncRunFilterInputs(root = view) {
-  root.querySelectorAll("[data-rf-len]").forEach(i => { if (document.activeElement !== i) i.value = runFilter.len[+i.dataset.rfLen] ?? ""; });
-}
+const searchKey = s => (s || "").normalize("NFKC").toLowerCase().replace(/[\s\-–—_.,'’・()（）/]+/g, "");
 
 /** Put the list's runs in the chosen order (a grouped run moves with its sections). */
 function sortRuns(details) {
   const body = details.querySelector("tbody");
   const tops = [...body.querySelectorAll("tr[data-status]:not(.seg-row)")];
   tops.forEach((r, i) => { if (r.dataset.order == null) r.dataset.order = i; });   // the resort's own order
-  const dir = runFilter.steepSort === "asc" ? 1 : runFilter.steepSort === "desc" ? -1 : 0;
+  const [key, way] = runFilter.sort.split("-");
+  const dir = way === "asc" ? 1 : way === "desc" ? -1 : 0;
   const num = v => (v === "" || v == null ? null : +v);
+  const steepOf = r => num(r.dataset.steep) ?? num(r.dataset.steepMax);
+  const value = {
+    level: r => LEVEL_RANK[r.dataset.level] ?? null,
+    steep: steepOf,
+    len: r => num(r.dataset.len),
+  }[key];
+  // ties: difficulty by steepness then length; steepness by the steepest part; length by steepness
+  const tie = { level: [steepOf, r => num(r.dataset.len)], steep: [r => num(r.dataset.steepMax)], len: [steepOf] }[key] || [];
+  const cmp = (f, a, b) => {
+    const [x, y] = [f(a), f(b)];
+    if (x == null && y == null) return 0;
+    if (x == null || y == null) return x == null ? 1 : -1;   // without the figure: last
+    return dir * (x - y);
+  };
   const sorted = [...tops].sort((a, b) => {
-    if (dir) {
-      const [x, y] = [num(a.dataset.steep) ?? num(a.dataset.steepMax), num(b.dataset.steep) ?? num(b.dataset.steepMax)];
-      if (x == null || y == null) { if (x != null || y != null) return x == null ? 1 : -1; }  // no figures: last
-      else if (x !== y) return dir * (x - y);
-      else {
-        const [mx, my] = [num(a.dataset.steepMax) ?? x, num(b.dataset.steepMax) ?? y];
-        if (mx !== my) return dir * (mx - my);
-      }
+    if (dir && value) {
+      const c = cmp(value, a, b);
+      if (c) return c;
+      for (const f of tie) { const t = cmp(f, a, b); if (t) return t; }
     }
     return a.dataset.order - b.dataset.order;
   });
@@ -1461,69 +1476,54 @@ function sortRuns(details) {
   }
 }
 
-/** Hide the runs that don't pass the filter, in every runs list on the page. */
+/** Show the runs that pass the status and search, in the chosen order, in every runs list. */
 function applyRunFilters(root = view) {
   root.querySelectorAll("[data-run-filter]").forEach(bar => {
     const details = bar.closest("details");
     const rows = [...details.querySelectorAll("tbody tr[data-status]:not(.seg-row)")]; // a grouped run counts once
-    const present = new Set(rows.map(r => r.dataset.grade));
-    const grades = runFilter.grades.filter(g => present.has(g)); // grades this resort has
-    const lenOn = !bar.querySelector('[data-rf-needs="len"]').hidden;
-    const inRange = (v, [lo, hi]) => v !== "" && (lo == null || +v >= lo) && (hi == null || +v <= hi);
+    const q = searchKey(bar.querySelector("[data-rf-search]")?.value);
+    const nameOf = r => searchKey(r.cells[r.querySelector("td.no-col") ? 1 : 0]?.textContent);
+    const sectionsOf = g => [...details.querySelectorAll(`tr[data-seg-of="${CSS.escape(g.dataset.group)}"]`)];
     let shown = 0;
     for (const row of rows) {
       const open = row.dataset.status === "open" || row.dataset.status === "partial";
       let ok = runFilter.status === "all" || (runFilter.status === "open" ? open : !open);
-      if (ok && grades.length) ok = grades.includes(row.dataset.grade);
-      if (ok && lenOn && runFilter.len.some(v => v != null)) ok = inRange(row.dataset.len ?? "", runFilter.len);
+      if (ok && q) ok = nameOf(row).includes(q) || (!!row.dataset.group && sectionsOf(row).some(s => nameOf(s).includes(q)));
       row.hidden = !ok;
       if (ok) shown += 1;
     }
-    if (!bar.querySelector('[data-rf-needs="steep"]').hidden || runFilter.steepSort === "") sortRuns(details);
-    bar.querySelectorAll("[data-rf-sort]").forEach(b => b.classList.toggle("is-active", b.dataset.rfSort === runFilter.steepSort));
-    // a grouped run's sections: shown when the run is, and its dropdown is open
+    sortRuns(details);
+    // a grouped run's sections: shown when the run is and its dropdown is open (or they match the search)
     details.querySelectorAll("tr.run-group").forEach(g => {
       const open = g.querySelector("[data-seg-toggle]")?.getAttribute("aria-expanded") === "true";
-      details.querySelectorAll(`tr[data-seg-of="${CSS.escape(g.dataset.group)}"]`).forEach(r => { r.hidden = g.hidden || !open; });
+      const byName = q && nameOf(g).includes(q);
+      sectionsOf(g).forEach(r => { r.hidden = g.hidden || !(open || (q && !byName && nameOf(r).includes(q))); });
     });
+    // an order whose figures this list doesn't have counts as the resort's order here
+    const usable = runFilter.sort && !bar.querySelector(`[data-rf-sort="${runFilter.sort}"]`)?.closest("[hidden]");
+    bar.querySelectorAll("[data-rf-sort]").forEach(b => b.classList.toggle("is-active", b.dataset.rfSort === (usable ? runFilter.sort : "")));
     bar.querySelectorAll("[data-rf-status]").forEach(b => b.classList.toggle("is-active", b.dataset.rfStatus === runFilter.status));
-    bar.querySelectorAll("[data-rf-grade]").forEach(b => {
-      const on = runFilter.grades.includes(b.dataset.rfGrade);
-      b.classList.toggle("is-on", on);
-      b.setAttribute("aria-pressed", String(on));
-    });
     bar.querySelector("[data-rf-count]").textContent = shown === rows.length ? `${rows.length} runs` : `Showing ${shown} of ${rows.length} runs`;
-    bar.querySelector("[data-rf-reset]").hidden = !runFilterActive();
+    bar.querySelector("[data-rf-reset]").hidden = !runFilterActive(bar);
   });
 }
 
 document.addEventListener("click", e => {
   const status = e.target.closest("[data-rf-status]");
-  const grade = e.target.closest("[data-rf-grade]");
-  const reset = e.target.closest("[data-rf-reset]");
   const sort = e.target.closest("[data-rf-sort]");
-  if (!status && !grade && !reset && !sort) return;
+  const reset = e.target.closest("[data-rf-reset]");
+  if (!status && !sort && !reset) return;
   if (status) runFilter.status = status.dataset.rfStatus;
-  if (sort) runFilter.steepSort = sort.dataset.rfSort;
-  if (grade) {
-    const g = grade.dataset.rfGrade;
-    runFilter.grades = runFilter.grades.includes(g) ? runFilter.grades.filter(x => x !== g) : [...runFilter.grades, g];
+  if (sort) runFilter.sort = sort.dataset.rfSort;
+  if (reset) {
+    Object.assign(runFilter, { status: "all", sort: "" });
+    view.querySelectorAll("[data-rf-search]").forEach(i => { i.value = ""; });
   }
-  if (reset) Object.assign(runFilter, { status: "all", grades: [], len: [null, null], steepSort: "" });
-  syncRunFilterInputs(view);
   applyRunFilters(view);
 });
 
 document.addEventListener("input", e => {
-  const i = e.target.closest("[data-rf-len]");
-  if (!i) return;
-  const v = i.value === "" ? null : Number(i.value);
-  if (v != null && !Number.isFinite(v)) return;
-  runFilter.len[+i.dataset.rfLen] = v;
-  view.querySelectorAll("[data-rf-len]").forEach(other => {
-    if (other !== i && other.dataset.rfLen === i.dataset.rfLen) other.value = i.value;
-  });
-  applyRunFilters(view);
+  if (e.target.closest("[data-rf-search]")) applyRunFilters(view);
 });
 
 function mapHtml(info) {

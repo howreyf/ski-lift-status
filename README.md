@@ -52,20 +52,21 @@ their colours. Pages (the part after `#` in the address):
 
 | Compare | `#/compare` | One list of up to 10 resorts, each with a season (e.g. 26-27), shared by both modes, and one time range at the top for all of them: Season (each resort's whole season) or Month, from one month to another (e.g. December–January of each resort's own season). Graph mode: a line each, seasons lined up by date; choose the data point and "As a percentage". Side-by-side mode: a column each, sections open together |
 
-**Runs list filters:** above each runs list (resort pages and Historical): status (All / Open /
-Closed, or Opened / Didn't open on Historical), difficulty (one button per grade, several at
-once), and, for resorts with figures, a length range and the order by steepness (the
-resort's order, steepest first or least steep first, by average steepness; it orders the list
-and hides nothing; runs without figures go last). Shared by every list and kept while browsing;
-a count shows how many runs pass (a run made of several sections counts once and moves with
-its sections); Reset clears them.
+**Runs list search and order:** above each runs list (resort pages and Historical): a search box
+(English or original name; a grouped run is found by its sections' names too, which then
+show), status (All / Open / Closed, or Opened / Didn't open on Historical), and the order: the
+resort's own, hardest or easiest first, steepest or least steep first (average, else the
+steepest part), longest or shortest first. Ordering hides nothing: runs without the figure go
+last, and a grouped run moves with its sections. Status and order are shared by every list and
+kept while browsing; the search belongs to its list; Reset clears them.
 
 **Run details (number, difficulty, steepness, length):** the runs lists (resort pages and
 Historical) show each run's average / steepest steepness (% or °, switch in the column header,
 kept in the browser) and length. `python -m scraper.run_details` imports them and writes
 `docs/data/runs/<id>.json`, from (in this order):
 - the **run details spreadsheet** (`run_details.yaml`: the Google Sheet's CSV link; a heading row
-  per resort, mapped to resort ids in `sections`; names the matcher can't find go in `aliases`).
+  per resort, mapped to resort ids in `sections`; a block of rows under no heading goes to the
+  resort whose runs it matches; names the matcher can't find go in `aliases`).
   Its run numbers are shown as a "No." column for resorts in `show_numbers` (Kiroro);
 - **`steepness.yaml`**: figures entered by hand (Beidahu's published average slopes and lengths);
 - an **estimate** from OpenStreetMap run lines and terrain heights (`scraper/steepness_estimate.py`;

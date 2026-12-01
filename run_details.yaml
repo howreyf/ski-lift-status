@@ -32,6 +32,10 @@ sections:
   nozawa onsen: nozawa-onsen
   gala yuzawa: gala-yuzawa
   zao onsen: zao-onsen
+  beidahu: beidahu
+  changbaishan wanda: changbaishan-wanda
+# Rows under no heading (a new column header after blank rows) go to the resort whose runs
+# they match (Breuil-Cervinia's).
 
 # Resorts whose run numbers are shown on the website.
 show_numbers: [kiroro]
@@ -56,6 +60,26 @@ aliases:
     "Rinkan (Forest) Course": FOREST
     Buna Forest Course: BUNA BAYASHI
     Yunomine A Course: YUNOMINE   # the status page lists Yunomine as one run; the sheet's B row is left out
+  changbaishan-wanda:   # the status page has English names only; the white tiger runs are left out (unclear which is which)
+    "小帅 Xiaoshuai (S1)": Xiaoshuai Track
+    "大将军 Da Jiangjun (G3)": Big General
+    "统帅道 Commander": commander-in-chief Track
+    "二将军 Er Jiangjun (G2)": Second General
+    "淑女 Lady": Lady Track
+    "黑龙 Black Dragon (L4)": Black DragonTrack
+    "小绅士 Little Gentleman (F2)": Little Gentleman Track
+    "绅士 Gentleman (F1)": Gentleman Track
+    "青龙 Green Dragon (L2)": Young Dragon Track
+    "大帅 Da Shuai (S2)": Dashuai Track
+    "小将军 Xiao Jiangjun (G7)": Little General Track
+    "四将军 (G6)": Four Generals Track
+    "三帅 (S5)": Sanshuai Track
+    "四帅 (S6)": Sishuai Track
+    "白龙 White Dragon (L3)": White Dragon Track
+    "次帅 (S4)": Cishuai Track
+    "隧道 Tunnel (E1)": Tunnel
+    "三将军 San Jiangjun": Three Generals Track
+    "小龙 Little Dragon (L1)": Little Dragon Track
   zao-onsen:
     Paradise Detour Course: Paradise Bypass Course
     "Renraku (Connection) Course": Connecting Course

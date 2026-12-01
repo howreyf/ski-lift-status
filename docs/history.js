@@ -1051,7 +1051,7 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
       <table${steepId ? ` class="steep-off len-off" data-hist` : ""}>
         <thead><tr><th>Run</th><th>Status this ${word}</th><th>Difficulty</th>${steepId ? `<th class="steep-col">Steepness <span class="th-sub">avg / max</span>${steepUnitToggleHtml()}</th><th class="len-col">Length</th>` : ""}</tr></thead>
         <tbody>${runs.map(({ item: x, days }) => { const st = periodStatus(days, unit, ongoing, latest); return `
-          <tr data-status="${esc(st.cls)}" data-grade="${esc(gradeOf(x.level).key)}">
+          <tr data-status="${esc(st.cls)}" data-grade="${esc(gradeOf(x.level).key)}" data-level="${esc(x.level || "")}">
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
             <td>${badge(st)}</td>
             <td class="diff-cell">${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}

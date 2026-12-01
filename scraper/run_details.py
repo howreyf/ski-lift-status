@@ -32,7 +32,7 @@ import unicodedata
 import requests
 import yaml
 
-from scraper.common import clean_text, level_en
+from scraper.common import GRADE_NAMES, clean_text, level_en
 from scraper.run import DATA_DIR, ROOT, _read_json, _write_json, load_config
 
 CONFIG = ROOT / "run_details.yaml"
@@ -56,9 +56,16 @@ def _num(text: str) -> float | None:
 
 
 def sheet_rows(text: str, sections: dict[str, str]) -> dict[str, list[dict]]:
-    """{resort id: [{no, name, level, len, avg, max}]} from the sheet's CSV."""
+    """{resort id: [{no, name, level, len, avg, max}]} from the sheet's CSV.
+
+    A heading row (text in the first cell only) mapped in `sections` starts that resort's rows;
+    other headings (a resort's zones, notes) keep the current resort. A column header row
+    ("#", "Name", ...) with no heading at all since the last runs starts an unnamed block,
+    keyed "?1", "?2"...: assign_blocks() gives it to the resort whose runs it matches."""
     out: dict[str, list[dict]] = {}
     rid = None
+    heading_since = True   # a heading (or the start) since the last data row
+    blocks = 0
     for r in csv.reader(io.StringIO(text)):
         cells = [c.strip() for c in r] + [""] * 8
         first = cells[0]
@@ -67,9 +74,17 @@ def sheet_rows(text: str, sections: dict[str, str]) -> dict[str, list[dict]]:
             hit = next((v for k, v in sections.items() if low.startswith(k)), None)
             if hit:
                 rid = hit
+            heading_since = True
             continue
-        if not rid or not first.isdigit() or not cells[1]:
+        if first in ("#", "No.", "No") and cells[1].lower().startswith(("name", "run")):
+            if not heading_since:
+                blocks += 1
+                rid = f"?{blocks}"
             continue
+        no = first if re.fullmatch(r"\d+[A-Za-z]*", first) else None
+        if not rid or not cells[1] or not (no or first in ("–", "-", "—")):
+            continue
+        heading_since = False
         avg, mx, avg_deg, max_deg = (_num(c) for c in cells[4:8])
         if avg is None and avg_deg is not None:
             avg = round(math.tan(math.radians(avg_deg)) * 100, 1)
@@ -77,9 +92,25 @@ def sheet_rows(text: str, sections: dict[str, str]) -> dict[str, list[dict]]:
             mx = round(math.tan(math.radians(max_deg)) * 100, 1)
         if avg is not None and mx is not None and mx < avg:  # a marked typo in the sheet (e.g. Tomamu's Sunshine)
             avg = None
-        out.setdefault(rid, []).append({"no": int(first), "name": cells[1], "level": cells[2],
-                                        "len": _num(cells[3]), "avg": avg, "max": mx})
+        out.setdefault(rid, []).append({"no": int(no) if no and no.isdigit() else no, "name": cells[1],
+                                        "level": cells[2], "len": _num(cells[3]), "avg": avg, "max": mx})
     return out
+
+
+def assign_blocks(rows: dict[str, list[dict]], runs_of: dict[str, list[dict]], aliases: dict) -> None:
+    """Give each unnamed block ("?1"...) to the resort whose runs match most of its rows."""
+    for key in [k for k in rows if k.startswith("?")]:
+        block = rows.pop(key)
+        best, score = None, 0
+        for rid, runs in runs_of.items():
+            found, _ = match_rows(block, runs, aliases.get(rid) or {})
+            if len(found) > score:
+                best, score = rid, len(found)
+        if best and score >= len(block) / 2:
+            print(f"rows under no heading ({block[0]['name']!r}...): {best}, {score} of {len(block)} matched")
+            rows.setdefault(best, []).extend(block)
+        else:
+            print(f"rows under no heading ({block[0]['name']!r}...): no resort matches; add a heading in the sheet")
 
 
 # ---------------------------------------------------------------- matching names
@@ -198,7 +229,27 @@ def match_rows(rows: list[dict], runs: list[dict], aliases: dict) -> tuple[dict,
 
 # ---------------------------------------------------------------- difficulty
 
+# The sheet's (Japanese-style) wording -> the grades of resorts that use colours.
+_COLOURS = {
+    "China": {"First timer": "Green", "Beginner": "Green", "Beginner/Intermediate": "Blue", "Intermediate": "Blue",
+              "Intermediate/Advanced": "Black", "Advanced": "Black", "Expert": "Black"},
+    "Europe": {"First timer": "Blue", "Beginner": "Blue", "Beginner/Intermediate": "Blue", "Intermediate": "Red",
+               "Intermediate/Advanced": "Black", "Advanced": "Black", "Expert": "Black"},
+    "North America": {"First timer": "Green circle", "Beginner": "Green circle", "Beginner/Intermediate": "Blue square",
+                      "Intermediate": "Blue square", "Intermediate/Advanced": "Black diamond",
+                      "Advanced": "Black diamond", "Expert": "Double black diamond"},
+}
+
+
 def sheet_level(text: str, country: str) -> str | None:
+    lv = _sheet_level(text, country)
+    if lv is None or country == "Japan" or lv in ("Terrain park",) or lv in GRADE_NAMES:
+        return lv
+    region = "China" if country == "China" else "North America" if country in ("USA", "Canada") else "Europe"
+    return _COLOURS[region].get(lv, lv)
+
+
+def _sheet_level(text: str, country: str) -> str | None:
     """The sheet's wording -> the levels the website knows ('Intermediate–Advanced' ->
     'Intermediate/Advanced', 'Elementary' -> 'Beginner', 'Super Expert' -> 'Expert')."""
     t = clean_text(text).lower().replace("elementary", "beginner").replace("first timer", "first timer")
@@ -207,7 +258,7 @@ def sheet_level(text: str, country: str) -> str | None:
     if "terrain park" in t or "park" == t:
         return "Terrain park"
     if "double black" in t:
-        return "Expert" if country in ("Japan", "China") else "Double black diamond"
+        return "Expert" if country == "Japan" else "Double black diamond" if country in ("USA", "Canada") else "Black"
     found = [lv for lv in LEVEL_ORDER if lv.lower() in t]
     if not found:
         lv = level_en(text)
@@ -344,11 +395,13 @@ def main(argv: list[str]) -> int:
     rows = sheet_rows(text, cfg.get("sections") or {})
     manual = manual_steepness()
     resorts = [r for r in load_config() if r.get("enabled", True)]
+    runs_of = {r["id"]: resort_runs(r) for r in resorts}
+    assign_blocks(rows, runs_of, cfg.get("aliases") or {})
     use_estimates = "--no-estimates" not in argv
     problems = 0
     for resort in resorts:
         rid = resort["id"]
-        runs = resort_runs(resort)
+        runs = runs_of[rid]
         if not runs:
             continue
         estimates = {}

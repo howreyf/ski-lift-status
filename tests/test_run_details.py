@@ -32,6 +32,24 @@ class TestRunDetails(unittest.TestCase):
         self.assertIsNone(typo["avg"])                                  # max < avg: the average is a typo
         self.assertEqual(rows["rusutsu"][0]["len"], 1200)               # 1.2 km
 
+    def test_block_under_no_heading(self):
+        from scraper.run_details import assign_blocks
+        text = SHEET + """,,,,,,,
+#,Name,Difficulty,Length,Avg %,Max %,Avg °,Max °
+5A,Steep One,—,—,30,40,,
+–,Unknown One,—,—,,,,
+"""
+        rows = sheet_rows(text, {"grand hirafu": "x"})
+        self.assertEqual([r["no"] for r in rows["?1"]], ["5A", None])     # numbers like 5A, or none
+        assign_blocks(rows, {"x": [], "y": RUNS}, {})
+        self.assertNotIn("?1", rows)
+        self.assertEqual([r["name"] for r in rows["y"]], ["Steep One", "Unknown One"])
+
+    def test_colour_grades(self):
+        self.assertEqual(sheet_level("Advanced (double black)", "China"), "Black")
+        self.assertEqual(sheet_level("Intermediate", "Italy"), "Red")
+        self.assertEqual(sheet_level("Elementary", "USA"), "Green circle")
+
     def test_matching_and_groups(self):
         rows = [{"name": "Family Course"}, {"name": "Bambi"}, {"name": "Nowhere"}]
         found, missing = match_rows(rows, RUNS, {})

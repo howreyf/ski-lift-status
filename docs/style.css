@@ -882,3 +882,11 @@ th.no-col, td.no-col { width: 1%; white-space: nowrap; color: var(--muted); }
 }
 .tag-src { margin-left: 3px; color: var(--muted); cursor: help; }
 @media (prefers-reduced-motion: reduce) { .seg-arrow { transition: none; } }
+
+/* runs list search box */
+.rf-search input[type="search"] {
+  width: 180px; padding: 5px 8px; font: inherit; font-size: 13px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 3px;
+}
+.rf-search input[type="search"]:focus { outline: 2px solid var(--text); outline-offset: 1px; }
+@media (max-width: 680px) { .rf-search, .rf-search input[type="search"] { width: 100%; } }
