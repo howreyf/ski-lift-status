@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-01T01:49:46+00:00",
- "last_checked": "2026-12-01T01:49:46+00:00",
+ "last_updated": "2026-12-01T08:30:16+00:00",
+ "last_checked": "2026-12-01T08:30:16+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -1055,16 +1055,16 @@
      "summit_lowest_mean_c": -8.6,
      "summit_highest_mean_c": -5.3,
      "base_min_c": -10.1,
-     "base_max_c": 0.5,
+     "base_max_c": 0.7,
      "base_lowest_mean_c": -6.4,
-     "base_highest_mean_c": -2.4,
-     "summit_mean_c": -6.9,
-     "base_mean_c": -4.4,
-     "snow_depth_mean_cm": 126.7,
+     "base_highest_mean_c": -1.5,
+     "summit_mean_c": -7.3,
+     "base_mean_c": -3.4,
+     "snow_depth_mean_cm": 122.5,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 3
+     "days_recorded": 4
     },
     "livigno": {
      "lifts_total": 32,
@@ -1074,18 +1074,18 @@
      "summit_min_c": -15.9,
      "summit_max_c": -4.2,
      "summit_lowest_mean_c": -11.6,
-     "summit_highest_mean_c": -7.2,
+     "summit_highest_mean_c": -6.4,
      "base_min_c": -13.8,
-     "base_max_c": -3.4,
+     "base_max_c": 0.0,
      "base_lowest_mean_c": -10.4,
-     "base_highest_mean_c": -8.2,
-     "summit_mean_c": -9.4,
-     "base_mean_c": -9.3,
-     "snow_depth_mean_cm": 32.3,
+     "base_highest_mean_c": -2.9,
+     "summit_mean_c": -8.4,
+     "base_mean_c": -7.2,
+     "snow_depth_mean_cm": 31.8,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 3
+     "days_recorded": 4
     },
     "zugspitze": {
      "lifts_total": 8,
@@ -1100,13 +1100,13 @@
      "base_max_c": 1.7,
      "base_lowest_mean_c": -7.9,
      "base_highest_mean_c": -2.4,
-     "summit_mean_c": -6.6,
-     "base_mean_c": -5.2,
-     "snow_depth_mean_cm": 41.0,
+     "summit_mean_c": -6.5,
+     "base_mean_c": -4.3,
+     "snow_depth_mean_cm": 40.0,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 3
+     "days_recorded": 4
     },
     "zell-am-see-kaprun": {
      "lifts_total": 18,
@@ -1120,14 +1120,14 @@
      "base_min_c": -10.5,
      "base_max_c": 0.7,
      "base_lowest_mean_c": -6.3,
-     "base_highest_mean_c": -4.0,
-     "summit_mean_c": -10.5,
-     "base_mean_c": -5.2,
+     "base_highest_mean_c": -3.9,
+     "summit_mean_c": -10.1,
+     "base_mean_c": -4.7,
      "snow_depth_mean_cm": 60.0,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 3
+     "days_recorded": 4
     },
     "big-sky": {
      "lifts_total": 40,
@@ -1378,7 +1378,8 @@
     "europe": [
      "2026-11-28",
      "2026-11-29",
-     "2026-11-30"
+     "2026-11-30",
+     "2026-12-01"
     ],
     "north-america": [
      "2026-11-28",
