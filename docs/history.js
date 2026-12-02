@@ -1054,7 +1054,7 @@ function periodListsHtml(recs, unit, ongoing = false, ns = null, latest = state.
           <tr data-status="${esc(st.cls)}" data-grade="${esc(gradeOf(x.level).key)}" data-level="${esc(x.level || "")}">
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
             <td>${badge(st)}</td>
-            <td class="diff-cell">${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
+            <td class="diff-cell">${levelHtml(x.level, x.level_src)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
           </tr>`; }).join("")}</tbody>
       </table>
       ${steepId ? `<p class="muted small steep-note" data-steep-note hidden></p>` : ""}

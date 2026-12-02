@@ -2,7 +2,13 @@
 
 import unittest
 
-from scraper.run_details import build, infer_level, match_rows, sheet_level, sheet_rows
+import json
+import tempfile
+from pathlib import Path
+from unittest import mock
+
+from scraper import run_details
+from scraper.run_details import build, infer_level, match_rows, park_level, sheet_level, sheet_rows
 
 SHEET = """Grand Hirafu,,,,,,,
 No.,Run,Difficulty,Length,Avg %,Max %,Avg °,Max °
@@ -19,6 +25,7 @@ RUNS = [
     {"name": "ファミリーコース", "name_en": "Family Course", "status": "open", "level": "N/A"},
     {"name": "Steep One", "name_en": "Steep One", "status": "open", "level": "Advanced"},
     {"name": "Unknown One", "name_en": "Unknown One", "status": "open", "level": "N/A"},
+    {"name": "SNOW PARK", "name_en": "SNOW PARK", "status": "open", "level": "N/A"},
 ]
 
 
@@ -92,6 +99,32 @@ class TestRunDetails(unittest.TestCase):
         self.assertEqual(len(groups), 1)
         self.assertEqual((groups[0]["name"], groups[0]["level"]), ("Bambi", "Intermediate/Advanced"))
         self.assertEqual(sorted(groups[0]["members"]), ["Bambi - Lower Zone", "Bambi - Upper Zone"])
+
+        self.assertEqual(out["runs"]["SNOW PARK"]["level"], "Terrain park")              # named as a park
+        self.assertEqual(out["runs"]["SNOW PARK"]["level_src"], "name")
+
+    def test_park_level(self):
+        for name in ("SNOW PARK", "HALF PIPE", "70 Snowpark", "HAPPO PARKS", "Park", "スノーパーク"):
+            self.assertEqual(park_level(name), "Terrain park", name)
+        for name in ("Snow Enjoyment Park", "Parkway", "Panorama Course", "Kids Park"):
+            self.assertIsNone(park_level(name), name)
+
+    def test_write_levels(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "runs"
+            out_dir.mkdir()
+            (out_dir / "x.json").write_text(json.dumps({"runs": {
+                "A": {"level": "Beginner", "level_src": "sheet"}, "B": {"avg": 10},
+                "C": {"level": "Black", "level_src": "inferred"}},
+                "groups": [{"name": "G", "level": "Advanced", "level_src": "sheet", "members": ["G1", "G2", "A"]}]}),
+                encoding="utf-8")
+            (out_dir / "y.json").write_text(json.dumps({"runs": {"B": {"avg": 10}}, "groups": []}), encoding="utf-8")
+            with mock.patch.object(run_details, "OUT_DIR", out_dir), \
+                    mock.patch.object(run_details, "LEVELS_FILE", Path(tmp) / "run_levels.json"):
+                levels = run_details.write_levels()
+            self.assertEqual(levels, {"x": {"A": ["Beginner", "sheet"], "C": ["Black", "inferred"],
+                                            "G1": ["Advanced", "sheet"], "G2": ["Advanced", "sheet"]}})
+            self.assertEqual(json.loads((Path(tmp) / "run_levels.json").read_text(encoding="utf-8")), levels)
 
 
 if __name__ == "__main__":

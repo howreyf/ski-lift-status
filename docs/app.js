@@ -163,19 +163,40 @@ function seasonFiles(label) {
   return s?.files || (s?.file ? { japan: s.file } : {});
 }
 
+/** Difficulties the resorts' status pages don't give: data/run_levels.json (from
+ *  scraper/run_details.py: the spreadsheet, or inferred from steepness), {resort id: {run name:
+ *  [difficulty, "sheet" | "inferred"]}}. Fetched once; an empty list if it can't be had. */
+let runLevelsP = null;
+function loadRunLevels() {
+  runLevelsP ||= fetch("data/run_levels.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  return runLevelsP;
+}
+
+/** Give a resort's runs the difficulty their status page leaves out (and where it came from,
+ *  `level_src`), so every page counts and shows them: grade circles, sorting, the runs lists. */
+function addRunLevels(levels, id, runs) {
+  const own = levels?.[id];
+  if (!own || !runs) return;
+  for (const x of runs) {
+    const found = !LEVEL_GRADE[x.level] && own[x.name];
+    if (found) [x.level, x.level_src] = found;
+  }
+}
+
 /** One season: every group's file, merged into one list of days {date, results} (a group
  *  that has no file yet, or fails to load, is left out). */
 function loadSeason(label) {
   if (!state.seasons.has(label)) {
     const files = Object.values(seasonFiles(label));
-    const p = Promise.all(files.map(file => fetch(`data/${file}`, { cache: "no-cache" }).then(r => {
+    const p = Promise.all([loadRunLevels(), ...files.map(file => fetch(`data/${file}`, { cache: "no-cache" }).then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status} for ${file}`);
       return r.json();
-    }).catch(err => (files.length === 1 ? Promise.reject(err) : { days: [] }))))
-      .then(parts => {
+    }).catch(err => (files.length === 1 ? Promise.reject(err) : { days: [] })))])
+      .then(([levels, ...parts]) => {
         const byDate = new Map();
         for (const part of parts) {
           for (const d of part.days || []) {
+            for (const [id, r] of Object.entries(d.results || {})) addRunLevels(levels, id, r?.runs);
             const day = byDate.get(d.date) || { date: d.date, results: {} };
             Object.assign(day.results, d.results);
             byDate.set(d.date, day);
@@ -498,8 +519,9 @@ function runsByGrade(runs) {
   const counts = new Map();
   for (const run of runs) {
     const grade = GRADES.find(g => g.levels.includes(run.level)) || GRADES[GRADES.length - 1];
-    const c = counts.get(grade.key) || { grade, open: 0, total: 0 };
+    const c = counts.get(grade.key) || { grade, open: 0, total: 0, added: 0 };
     c.total += 1;
+    if (run.level_src) c.added += 1;   // graded by the spreadsheet or inferred, not by the resort
     if (run.status === "open" || run.status === "partial") c.open += 1;
     counts.set(grade.key, c);
   }
@@ -551,7 +573,8 @@ function runsHtml(result) {
   const runs = result?.runs || [];
   if (!result?.ok || !runs.length) return NA;
   return `<span class="grades">${runsByGrade(runs).map(c =>
-    `<span class="grade grade-${c.grade.key}" title="${esc(c.grade.label)}: ${c.open} of ${c.total} runs open">${c.open}</span>`
+    `<span class="grade grade-${c.grade.key}" title="${esc(c.grade.label)}: ${c.open} of ${c.total} runs open${
+      c.added ? ` (${c.added} graded by the run details spreadsheet or by steepness, not by the resort)` : ""}">${c.open}</span>`
   ).join("")}${runsAlertHtml(result)}</span>`;
 }
 
@@ -1105,7 +1128,7 @@ function runsTable(runs, startOpen = false, liftsOpen = null, steepId = null) {
           <tr data-status="${esc(x.status)}" data-grade="${esc(gradeOf(x.level).key)}" data-level="${esc(x.level || "")}">
             <td>${esc(x.name_en)}${x.name !== x.name_en ? `<span class="cell-note"${CJK_RE.test(x.name) ? ` lang="${listLang}"` : ""}>${esc(x.name)}</span>` : ""}</td>
             <td><span class="badge s-${esc(x.status)}" title="Resort's wording: ${esc(x.raw)}">${esc(RUN_STATUS_LABEL[x.status])}</span>${afterHoursTag(x)}</td>
-            <td class="diff-cell">${difficultyHtml(x.level)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
+            <td class="diff-cell">${levelHtml(x.level, x.level_src)}</td>${steepId ? steepCell(steepId, x) + `<td class="num len-col"></td>` : ""}
           </tr>`).join("")}</tbody>
       </table>
       ${steepId ? `<p class="muted small steep-note" data-steep-note hidden></p>` : ""}
@@ -1689,9 +1712,13 @@ async function loadLiveStatus(redraw = false) {
     }
   }));
   const merged = { updated: null, results: {} };
+  const levels = await loadRunLevels();
   for (const p of parts.filter(Boolean)) {
     if (!merged.updated || p.updated > merged.updated) merged.updated = p.updated;
-    for (const [id, e] of Object.entries(p.results || {})) merged.results[id] = { date: p.date, ...e };
+    for (const [id, e] of Object.entries(p.results || {})) {
+      addRunLevels(levels, id, e?.runs);
+      merged.results[id] = { date: p.date, ...e };
+    }
   }
   if (!parts.some(Boolean)) return;
   const changed = JSON.stringify(parts.map(p => p?.updated)) !== state.liveStamp;

@@ -2,16 +2,22 @@
 
     python -m scraper.run_details            # import the spreadsheet, write docs/data/runs/<id>.json
     python -m scraper.run_details --report   # also list every match, not just the problems
+    python -m scraper.run_details --levels   # only rewrite docs/data/run_levels.json from the files
 
 Where each value comes from, in order:
     difficulty   1. the resort's status page (what the scraper records)
                  2. the spreadsheet (run_details.yaml: `sheet`)
-                 3. inferred from the run's steepness and the country's usual grading
+                 3. "Terrain park" for runs named as one (snow park, half pipe)
+                 4. inferred from the run's steepness and the country's usual grading
                     (marked "unofficial" on the website)
     steepness    1. the spreadsheet, or steepness.yaml (figures entered by hand)
                  2. estimated from OpenStreetMap run lines and terrain heights
                     (scraper/steepness_estimate.py; marked "estimate" on the website)
     length, run number: the spreadsheet
+
+The difficulties found here (2 to 4) are also collected in docs/data/run_levels.json, which
+the website adds to every run it loads (the resort page's grade circles, the Resorts tab,
+sorting by difficulty, Historical and Compare), not only to the runs lists.
 
 A spreadsheet row can cover several runs on the status page (e.g. Rusutsu's "Bambi" =
 "Bambi - Upper Zone" + "Bambi - Lower Zone"): it becomes a group, shown on the website as
@@ -38,6 +44,7 @@ from scraper.run import DATA_DIR, ROOT, _read_json, _write_json, load_config
 CONFIG = ROOT / "run_details.yaml"
 MANUAL = ROOT / "steepness.yaml"
 OUT_DIR = DATA_DIR / "runs"
+LEVELS_FILE = DATA_DIR / "run_levels.json"
 LEVEL_ORDER = ["First timer", "Beginner", "Intermediate", "Advanced", "Expert"]
 SEGMENT_WORDS = re.compile(r"^(upper|lower|middle|top|bottom|[a-e]|[1-9]|\d+(st|nd|rd|th))+$")
 
@@ -270,6 +277,15 @@ def _sheet_level(text: str, country: str) -> str | None:
     return pair if pair in ("Beginner/Intermediate", "Intermediate/Advanced") else hi
 
 
+PARK_NAME = re.compile(r"snow ?park|terrain park|half ?pipe|^parks?\b|\bparks?$|スノーパーク|ハーフパイプ|地形公园|单板公园", re.I)
+
+
+def park_level(name: str) -> str | None:
+    """'Terrain park' for runs named as one ('SNOW PARK', 'HALF PIPE', '70 Snowpark')."""
+    n = clean_text(name)
+    return "Terrain park" if PARK_NAME.search(n) and not re.search(r"enjoy|kids|キッズ|sled|そり", n, re.I) else None
+
+
 def infer_level(avg: float | None, mx: float | None, country: str) -> str | None:
     """An unofficial difficulty from steepness (%), by the country's usual grading:
         Japan / China   beginner up to ~15°, intermediate up to ~25°, advanced up to ~32°, expert beyond
@@ -367,6 +383,11 @@ def build(resort: dict, rows: list[dict], runs: list[dict], cfg: dict, manual: d
         entry = out_runs.get(r["name"], {})
         if entry.get("level"):
             continue
+        lv = park_level(r["name"]) or park_level(r.get("name_en") or "")
+        if lv:
+            entry.update(level=lv, level_src="name")
+            out_runs[r["name"]] = entry
+            continue
         lv = infer_level(entry.get("avg"), entry.get("max"), country)
         if lv:
             entry.update(level=lv, level_src="inferred")
@@ -386,9 +407,31 @@ def build(resort: dict, rows: list[dict], runs: list[dict], cfg: dict, manual: d
     return {"runs": out_runs, "groups": groups, "missing": missing}
 
 
+def write_levels() -> dict:
+    """docs/data/run_levels.json: {resort id: {run name: [difficulty, "sheet" | "inferred"]}},
+    the difficulties the resorts' status pages don't give, from every runs file (a grouped run's
+    sections get the run's). The website only uses one where the status page gives none."""
+    out = {}
+    for path in sorted(OUT_DIR.glob("*.json")):
+        runs = (_read_json(path) or {}).get("runs") or {}
+        found = {name: [v["level"], v.get("level_src") or "sheet"] for name, v in runs.items() if v.get("level")}
+        for g in (_read_json(path) or {}).get("groups") or []:   # a grouped run's sections: the run's own
+            if g.get("level"):
+                for m in g["members"]:
+                    found.setdefault(m, [g["level"], g.get("level_src") or "sheet"])
+        if found:
+            out[path.stem] = found
+    _write_json(LEVELS_FILE, out, compact=True)
+    return out
+
+
 def main(argv: list[str]) -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(errors="replace")
+    if "--levels" in argv:
+        n = sum(map(len, write_levels().values()))
+        print(f"{LEVELS_FILE.relative_to(ROOT)}: {n} runs")
+        return 0
     report = "--report" in argv
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8")) or {}
     text = requests.get(cfg["sheet"], timeout=60).text
@@ -434,6 +477,7 @@ def main(argv: list[str]) -> int:
             "runs": result["runs"],
             "groups": result["groups"],
         }, compact=True)
+    write_levels()
     return 1 if problems else 0
 
 

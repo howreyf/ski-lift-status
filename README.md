@@ -74,11 +74,15 @@ kept in the browser) and length. `python -m scraper.run_details` imports them an
   with no figures from the two above, marked "est." with a note that it's unofficial.
 
 Difficulty: the resort's status page first; the spreadsheet only where the resort gives none
-(marked `*`); then, for runs still without one, inferred from the steepest part (or 1.5 x the
-average) by the region's usual grading, marked "unofficial": Japan beginner ≤ 15°,
-intermediate ≤ 25°, advanced ≤ 32°, expert beyond; China green ≤ 15°, blue ≤ 25°, black;
-Europe blue ≤ 25%, red ≤ 40%, black; North America green ≤ 25%, blue ≤ 40%, black ≤ 60%,
-double black beyond.
+(marked `*`); "Terrain park" for runs named as one (snow park, half pipe); then, for runs
+still without one, inferred from the steepest part (or 1.5 x the average) by the region's usual
+grading, marked "unofficial": Japan beginner ≤ 15°, intermediate ≤ 25°, advanced ≤ 32°, expert
+beyond; China green ≤ 15°, blue ≤ 25°, black; Europe blue ≤ 25%, red ≤ 40%, black; North
+America green ≤ 25%, blue ≤ 40%, black ≤ 60%, double black beyond. The import also writes these
+difficulties to `docs/data/run_levels.json` (a grouped run's sections get the run's), which the
+site adds to every run it loads, so they count everywhere: the grade circles on resort pages
+and the Resorts tab, sorting resorts by difficulty, Historical and Compare
+(`python -m scraper.run_details --levels` rewrites just that file).
 
 A spreadsheet run made of several runs on the status page (Rusutsu's Bambi = "Bambi - Upper
 Zone" + "Bambi - Lower Zone") is shown as one row with the spreadsheet's figures and a ▸ dropdown

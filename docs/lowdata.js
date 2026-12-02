@@ -5,7 +5,8 @@
 // group's live status. Low data mode loads instead one small file per pinned resort,
 // data/now/<id>.json (written by the scraper: the resort's details, latest lift/run status,
 // latest daily record and season summary), plus, for a pinned area such as Niseko United,
-// data/now/<area>.json and its resorts' files. Live temperatures are asked for these
+// data/now/<area>.json and its resorts' files, and data/run_levels.json (difficulties the
+// resorts don't publish, a few KB). Live temperatures are asked for these
 // resorts only. The Resorts, Historical and Compare tabs are hidden (they fold into the
 // toggle button with an animation); pins are made in normal mode beforehand.
 // The choice is kept in the browser. Loaded before app.js; uses its helpers at run time.
@@ -52,7 +53,7 @@ async function fetchPinnedFiles(ids = readList("pinnedResorts")) {
 
 /** Build the same state the pages use (index, each resort's latest record, live status) from
  *  the small files only. */
-function buildLowDataState(files) {
+function buildLowDataState(files, levels = {}) {
   const index = { resorts: {}, areas: {}, seasons: {}, groups: {}, schedule: null, lowData: true };
   const results = {}, live = {};
   state.latestDates = {};
@@ -67,6 +68,8 @@ function buildLowDataState(files) {
     if (f.prev_snow_depth_max_cm != null) {
       (index.seasons[f.prev_season] ||= { summary: {} }).summary[f.id] = { snow_depth_max_cm: f.prev_snow_depth_max_cm };
     }
+    addRunLevels(levels, f.id, f.live?.runs);
+    addRunLevels(levels, f.id, f.record?.runs);
     if (f.live) {
       live[f.id] = f.live;
       const when = f.live.changed;
@@ -102,9 +105,9 @@ function lowDataStamp(files) {
 }
 
 async function loadLowData() {
-  const files = await fetchPinnedFiles();
+  const [files, levels] = await Promise.all([fetchPinnedFiles(), loadRunLevels()]);
   state.lowStamp = lowDataStamp(files);
-  buildLowDataState(files);
+  buildLowDataState(files, levels);
 }
 
 /** Every 5 minutes: fetch the same small files again (unchanged files cost almost nothing:
@@ -114,7 +117,7 @@ async function refreshLowData(redraw = false) {
   const stamp = lowDataStamp(files);
   if (stamp === state.lowStamp) return;
   state.lowStamp = stamp;
-  buildLowDataState(files);
+  buildLowDataState(files, await loadRunLevels());
   if (redraw && !document.activeElement?.classList.contains("search-input")) route(false);
 }
 
