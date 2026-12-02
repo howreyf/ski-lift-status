@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-02T00:59:51+00:00",
- "last_checked": "2026-12-02T00:59:51+00:00",
+ "last_updated": "2026-12-02T02:11:45+00:00",
+ "last_checked": "2026-12-02T02:11:45+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -1221,19 +1221,19 @@
      "snow_depth_max_date": null,
      "summit_min_c": -17.6,
      "summit_max_c": 0.1,
-     "summit_lowest_mean_c": -11.3,
+     "summit_lowest_mean_c": -11.6,
      "summit_highest_mean_c": -5.2,
      "base_min_c": -12.4,
      "base_max_c": 5.3,
-     "base_lowest_mean_c": -6.1,
+     "base_lowest_mean_c": -6.3,
      "base_highest_mean_c": 0.0,
-     "summit_mean_c": -8.2,
-     "base_mean_c": -3.0,
+     "summit_mean_c": -9.4,
+     "base_mean_c": -4.1,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 3
+     "days_recorded": 4
     },
     "changbaishan-wanda": {
      "lifts_total": 6,
@@ -1248,13 +1248,13 @@
      "base_max_c": 4.3,
      "base_lowest_mean_c": -8.2,
      "base_highest_mean_c": 0.2,
-     "summit_mean_c": -6.4,
-     "base_mean_c": -4.0,
+     "summit_mean_c": -7.4,
+     "base_mean_c": -5.0,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 12,
      "new_snow_max_cm": 12,
      "new_snow_mean_cm": 12.0,
-     "days_recorded": 3
+     "days_recorded": 4
     },
     "shiga-central": {
      "lifts_total": 25,
@@ -1392,7 +1392,8 @@
     "china": [
      "2026-11-29",
      "2026-11-30",
-     "2026-12-01"
+     "2026-12-01",
+     "2026-12-02"
     ]
    }
   }
