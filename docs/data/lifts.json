@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-03T04:14:09+00:00",
- "last_checked": "2026-12-03T04:14:09+00:00",
+ "last_updated": "2026-12-03T08:36:02+00:00",
+ "last_checked": "2026-12-03T08:36:02+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -378,7 +378,7 @@
    "country": "Japan",
    "group": "japan",
    "timezone": "Asia/Tokyo",
-   "source_url": "http://hakubavalley.com/en/weather_en/",
+   "source_url": "https://www.hakubagoryu.jp/en/ski-en/gelande/lift-and-gondola-status/",
    "website": "https://hakuba47.co.jp/",
    "map": {
     "type": "pdf",
@@ -1062,11 +1062,11 @@
      "base_highest_mean_c": -1.5,
      "summit_mean_c": -7.3,
      "base_mean_c": -3.5,
-     "snow_depth_mean_cm": 120.0,
+     "snow_depth_mean_cm": 118.3,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 5
+     "days_recorded": 6
     },
     "livigno": {
      "lifts_total": 32,
@@ -1083,11 +1083,11 @@
      "base_highest_mean_c": -2.9,
      "summit_mean_c": -8.3,
      "base_mean_c": -6.6,
-     "snow_depth_mean_cm": 31.2,
+     "snow_depth_mean_cm": 30.8,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 5
+     "days_recorded": 6
     },
     "zugspitze": {
      "lifts_total": 8,
@@ -1104,11 +1104,11 @@
      "base_highest_mean_c": -2.3,
      "summit_mean_c": -6.0,
      "base_mean_c": -3.8,
-     "snow_depth_mean_cm": 39.8,
+     "snow_depth_mean_cm": 39.5,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 5
+     "days_recorded": 6
     },
     "zell-am-see-kaprun": {
      "lifts_total": 18,
@@ -1129,7 +1129,7 @@
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 5
+     "days_recorded": 6
     },
     "big-sky": {
      "lifts_total": 40,
@@ -1384,7 +1384,8 @@
      "2026-11-29",
      "2026-11-30",
      "2026-12-01",
-     "2026-12-02"
+     "2026-12-02",
+     "2026-12-03"
     ],
     "north-america": [
      "2026-11-28",
