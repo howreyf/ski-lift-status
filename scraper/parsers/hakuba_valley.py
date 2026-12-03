@@ -6,15 +6,22 @@ e.g. {area: goryu} matches "ABLE Hakuba GORYU".
 Rows like "Toomi Sky Four Lift（Night Ski）" are the same lift's night or sunrise
 session, not separate lifts, so they're skipped.
 This page has no hours, temperature or run list (N/A).
+
+Hakuba 47 (options.lifts_page = goryu) takes its lifts from Goryu's own lift page instead
+(https://www.hakubagoryu.jp/en/ski-en/gelande/lift-and-gondola-status/, section
+options.lifts_sections), which also gives hours: Hakuba Valley's copy of 47's lifts stopped
+updating on 2026-12-01 (every lift CLOSED, a PHP error on its detail page). The snow depth
+still comes from Hakuba Valley's snow report (snow_url, parse_snow).
 """
 
 from __future__ import annotations
 
 import re
+from datetime import datetime
 
 from bs4 import BeautifulSoup
 
-from scraper.common import clean_text, lift, run, to_jst_iso, to_number, unique_names
+from scraper.common import clean_hours, clean_text, lift, run, to_jst_iso, to_number, unique_names
 
 SESSION_ROW = re.compile(r"\((night|sunrise)[^)]*\)\s*$", re.IGNORECASE)
 
@@ -31,7 +38,59 @@ def _matches(heading, area: str) -> bool:
     return heading is not None and area.lower() in clean_text(heading.get_text()).lower()
 
 
+STAMP = re.compile(r"\d{4}/\d{2}/\d{2} \d{1,2}:\d{2}")
+
+
+def _report(soup, area: str):
+    """The resort's snow report on the Hakuba Valley page: (snow depth, updated) or Nones."""
+    report = next((r for r in soup.select(".report-item") if _matches(r.select_one(".gelande_name"), area)), None)
+    depth = report.select_one(".snow_status .status-item") if report else None
+    date = report.select_one(".update .date") if report else None
+    m = STAMP.search(clean_text(date.get_text())) if date else None
+    return (to_number(depth.get_text()) if depth else None,
+            to_jst_iso(m.group(), "%Y/%m/%d %H:%M") if m else None)
+
+
+def parse_snow(html: str, options: dict) -> dict:
+    """Snow depth from the Hakuba Valley page (for resorts whose lifts come from elsewhere)."""
+    depth, _ = _report(BeautifulSoup(html, "html.parser"), str(options["area"]))
+    return {"snow_depth_cm": depth}
+
+
+def _goryu_lifts(html: str, options: dict) -> dict:
+    """Goryu's lift page: a table per area (Chair Lift Name | Status | Hours | Details), each
+    with its own "Updated 2026/12/03 07:03". Status: Running / Standby / Closed."""
+    soup = BeautifulSoup(html, "html.parser")
+    lifts, stamps = [], []
+    for section_id in options.get("lifts_sections") or options.get("runs_sections") or []:
+        section = soup.find(id=section_id)
+        if section is None:
+            raise ValueError(f"No lift table {section_id!r} on Goryu's lift page")
+        up = section.select_one(".c-status-table__update")
+        m = STAMP.search(clean_text(up.get_text())) if up else None
+        if m:
+            stamps.append(datetime.strptime(m.group(), "%Y/%m/%d %H:%M"))
+        for tr in section.select("table tr"):
+            tds = tr.find_all("td")
+            if len(tds) < 3:
+                continue
+            name = clean_text(tds[0].get_text())
+            if SESSION_ROW.search(name):
+                continue
+            lifts.append(lift(name, tds[1].get_text(), name_en=NAMES_EN.get(name), hours=clean_hours(tds[2].get_text())))
+    return {
+        "source_updated": to_jst_iso(max(stamps).strftime("%Y/%m/%d %H:%M"), "%Y/%m/%d %H:%M") if stamps else None,
+        "snow_depth_cm": None,   # parse_snow (Hakuba Valley's snow report)
+        "new_snow_cm": None,
+        "temperature_c": None,
+        "lifts": lifts,
+        "runs": [],
+    }
+
+
 def parse(html: str, options: dict) -> dict:
+    if options.get("lifts_page") == "goryu":
+        return _goryu_lifts(html, options)
     area = str(options["area"])
     soup = BeautifulSoup(html, "html.parser")
 
@@ -49,14 +108,11 @@ def parse(html: str, options: dict) -> dict:
             continue
         lifts.append(lift(name, tds[1].get_text(), name_en=NAMES_EN.get(name)))
 
-    report = next((r for r in soup.select(".report-item") if _matches(r.select_one(".gelande_name"), area)), None)
-    depth = report.select_one(".snow_status .status-item") if report else None
-    date = report.select_one(".update .date") if report else None
-    m = re.search(r"\d{4}/\d{2}/\d{2} \d{1,2}:\d{2}", clean_text(date.get_text())) if date else None
+    depth, updated = _report(soup, area)
 
     return {
-        "source_updated": to_jst_iso(m.group(), "%Y/%m/%d %H:%M") if m else None,
-        "snow_depth_cm": to_number(depth.get_text()) if depth else None,
+        "source_updated": updated,
+        "snow_depth_cm": depth,
         "new_snow_cm": None,
         "temperature_c": None,
         "lifts": lifts,
@@ -66,24 +122,47 @@ def parse(html: str, options: dict) -> dict:
 
 HAPPO_ICONS = {"icon_circle": "open", "icon_triangle": "partial", "icon_cross": "closed"}
 
-# Goryu and Hakuba 47 publish no per-run difficulty. These few come from third-party ski
-# guides (SkiAsia, Powderhounds, Steep, SnowPak), not the resorts, and only where a run is
-# rated clearly; everything else stays N/A. Keys: names as the slope page writes them, lower case.
+# Difficulty from Goryu's course map (https://www.hakubagoryu.jp/en/ski-en/gelande/course-map/,
+# which covers Hakuba 47 too): Easiest = Beginner, More Difficult = Intermediate, Most
+# Difficult = Advanced, Extreme Terrain = Expert. Keys: names as the slope page writes them,
+# lower case. Hakuba 47's runs go by route number (HAKUBA47_ROUTES: "Upper Route 7_B" is
+# part of Route 7). Not on the map: Goryu's playground and tree areas, Debut / Activity Area;
+# 47's Freedom Course. 47's tree riding zones are rated by ski guides (Powderhounds, SnowPak).
 GORYU_47_RUN_LEVELS = {
     # Goryu
-    "toomi slope": "Beginner",
     "panorama course": "Beginner",
     "grand prix": "Intermediate",
-    "technical course": "Advanced",
-    "champion expert": "Advanced",
-    "adventure": "Advanced",
-    # Hakuba 47
-    "route 5": "Intermediate",
-    "upper route 7": "Beginner",
-    "lower route 7": "Beginner",
+    "technical course": "Intermediate",
+    "super course": "Intermediate",
+    "champion dynamic": "Intermediate",
+    "woody course": "Intermediate",
+    "champion expert": "Expert",
+    "toomi slope": "Beginner",            # Toomi Zone
+    "toomi slope(upper)": "Beginner",
+    "powder snow": "Beginner",
+    "soft cream": "Beginner",
+    "merry land": "Beginner",
+    "sunny way": "Intermediate",
+    "discovery": "Advanced",
+    "defender": "Advanced",
+    "discovery sport": "Intermediate",    # "DISCOVER SPORT" on the map
+    "adventure": "Expert",
+    "snow diving": "Advanced",
+    # Hakuba 47 (besides the routes)
     "tree riding zone (upper area)": "Advanced",
     "tree riding zone (lower area)": "Advanced",
 }
+HAKUBA47_ROUTES = {"1": "Intermediate", "2": "Advanced", "3": "Expert", "4": "Intermediate",
+                   "5": "Beginner", "6": "Beginner", "7": "Beginner", "8": "Beginner"}
+ROUTE_NO = re.compile(r"\broute\s*(\d)", re.IGNORECASE)
+
+
+def goryu_47_level(name: str) -> str | None:
+    """A Goryu / Hakuba 47 run's difficulty from the course map (None if it isn't on it)."""
+    if (level := GORYU_47_RUN_LEVELS.get(name.lower())):
+        return level
+    m = ROUTE_NO.search(name)
+    return HAKUBA47_ROUTES.get(m.group(1)) if m else None
 
 # Happo-one's trail status page has no difficulty; it's taken from its trail guide
 # (https://www.happo-one.jp/en/gelande/). Keys: trail names as the status page writes them,
@@ -128,7 +207,7 @@ def parse_runs(html: str, options: dict) -> list[dict]:
             name = clean_text(tds[0].get_text())
             if SESSION_ROW.search(name):
                 continue
-            runs.append(run(name, tds[1].get_text(), level=GORYU_47_RUN_LEVELS.get(name.lower())))
+            runs.append(run(name, tds[1].get_text(), level=goryu_47_level(name)))
     return unique_names(runs)  # Hakuba 47 lists "Upper Route 7_B" twice
 
 

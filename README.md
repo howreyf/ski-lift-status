@@ -206,6 +206,9 @@ shows old versions.
 run page is updated once in the morning, for example), the site shows a warning beside the runs.
 Hakuba Goryu, Hakuba 47 and Happo-one get their runs from a second page (`runs_url` in `resorts.yaml`,
 read by `parse_runs` in `scraper/parsers/hakuba_valley.py`); if it fails, lifts are still recorded.
+Hakuba 47's lifts come from Goryu's own lift page (`lifts_page: goryu`), not Hakuba Valley's,
+whose copy of 47's lifts stopped updating on 2026-12-01; its snow depth still comes from Hakuba
+Valley (`snow_url`).
 
 ## Resort groups and season months
 
@@ -335,7 +338,8 @@ non-commercial use, credit shown in the website footer). Code: `scraper/weather.
 | Sapporo Kokusai | when open | N/A | N/A | yes |
 | Sapporo Teine | yes | yes | yes | yes |
 | Shiga Kogen | yes | N/A | yes (coldest area) | yes |
-| Hakuba Goryu / 47 / Happo-one | N/A | yes | N/A | yes (separate pages, no difficulty) |
+| Hakuba Goryu / Happo-one | N/A | yes | N/A | yes (separate pages; difficulty from the course map / trail guide) |
+| Hakuba 47 | yes (Goryu's lift page) | yes | N/A | yes (Goryu's slope page; difficulty from Goryu's course map) |
 | Nozawa Onsen | in season | in season | in season | yes |
 | GALA Yuzawa | N/A | N/A | N/A | yes |
 | Zao Onsen | yes | yes | yes | yes |

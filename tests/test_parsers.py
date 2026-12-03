@@ -39,7 +39,7 @@ EXPECTED = {
     "shiga-kumanoyu":   (5, 1, 0, 2, 16, None, 15, -5),
     "shiga-yokoteyama": (9, 1, 0, 1, 15, None, 15, 2),
     "hakuba-goryu":     (11, 2, 0, None, None, 105, None, None),
-    "hakuba-47":        (5, 4, 0, None, None, 105, None, None),
+    "hakuba-47":        (5, 3, 1, None, None, 105, None, None),   # lifts: Goryu's page, saved 2026-12-03
     "hakuba-happo-one": (19, 3, 0, None, None, 124, None, None),
     "nozawa-onsen":     (16, 0, 0, 0, 45, None, None, None),
     "gala-yuzawa":      (10, 0, 0, 0, 21, None, None, None),
@@ -201,6 +201,13 @@ class TestSpecificLifts(unittest.TestCase):
     def test_hakuba_skips_night_sessions(self):
         self.assertFalse(any("Night" in n for n in self.lifts["hakuba-goryu"]))
 
+    def test_hakuba_47_lifts_from_goryu_page(self):
+        lifts = self.lifts["hakuba-47"]
+        self.assertEqual((lifts["Gondola Line-8"]["status"], lifts["Gondola Line-8"]["hours"]), ("hold", "10:00-15:20"))
+        self.assertEqual((lifts["Pair Lift LineD"]["status"], lifts["Pair Lift LineD"]["hours"]), ("closed", "N/A"))
+        r = next(r for r in load_config() if r["id"] == "hakuba-47")
+        self.assertEqual(parse_fixture(r)["source_updated"], "2026-12-03T07:03:00+09:00")
+
     def test_happo_one_runs_from_the_trail_conditions_page(self):
         from scraper.parsers.hakuba_valley import parse_runs
         html = (FIXTURES / "happo_trails.html").read_text(encoding="utf-8")  # saved 2026-11-27
@@ -237,10 +244,12 @@ class TestSpecificLifts(unittest.TestCase):
         names47 = [r["name"] for r in h47]
         self.assertEqual(len(names47), len(set(names47)), "duplicate run names get numbered")
         self.assertIn("Upper Route 7_B (2)", names47)
-        levels = {r["name"]: r["level"] for r in goryu + h47}
-        self.assertEqual((levels["Grand Prix"], levels["Champion Expert"], levels["Route 5"], levels["Upper Route 7"]),
-                         ("Intermediate", "Advanced", "Intermediate", "Beginner"))
-        self.assertEqual(levels["Champion Dynamic"], "N/A")  # no clear rating found
+        levels = {r["name"]: r["level"] for r in goryu + h47}   # from the course map
+        self.assertEqual((levels["Grand Prix"], levels["Champion Expert"], levels["Champion Dynamic"], levels["Snow Diving"]),
+                         ("Intermediate", "Expert", "Intermediate", "Advanced"))
+        self.assertEqual((levels["Route 5"], levels["Upper Route 7_B (2)"], levels["Lower Route 1_C"], levels["Route 3"]),
+                         ("Beginner", "Beginner", "Intermediate", "Expert"))       # 47 by route number
+        self.assertEqual((levels["Freedom Course"], levels["Debut Area"]), ("N/A", "N/A"))  # not on the map
         with self.assertRaises(ValueError):
             parse_runs(html, {"runs_sections": ["no-such-section"]})
 

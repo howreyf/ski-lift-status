@@ -320,10 +320,13 @@ resorts:
     elevation: { base: 820, summit: 1614 }   # metres
     website: https://hakuba47.co.jp/
     map: { type: pdf, url: "https://www.hakubavalley.com/cms/wp-content/uploads/2026/01/25-26_47.pdf" }
-    url: http://hakubavalley.com/en/weather_en/
+    # lifts (with hours) from Goryu's lift page: Hakuba Valley's copy of 47's lifts stopped
+    # updating on 2026-12-01; the snow depth still comes from Hakuba Valley's snow report
+    url: https://www.hakubagoryu.jp/en/ski-en/gelande/lift-and-gondola-status/
     parser: hakuba_valley
     runs_url: https://www.hakubagoryu.jp/en/ski-en/gelande/slope-conditions/
-    options: { area: "47", runs_sections: [hakuba47] }
+    snow_url: http://hakubavalley.com/en/weather_en/
+    options: { area: "47", lifts_page: goryu, lifts_sections: [hakuba47], runs_sections: [hakuba47] }
     enabled: true
 
   - id: hakuba-happo-one
