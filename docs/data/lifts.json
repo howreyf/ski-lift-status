@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-03T02:27:28+00:00",
- "last_checked": "2026-12-03T02:27:28+00:00",
+ "last_updated": "2026-12-03T04:14:09+00:00",
+ "last_checked": "2026-12-03T04:14:09+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -1228,8 +1228,8 @@
      "base_max_c": 5.3,
      "base_lowest_mean_c": -6.3,
      "base_highest_mean_c": 0.0,
-     "summit_mean_c": -9.4,
-     "base_mean_c": -4.1,
+     "summit_mean_c": -9.7,
+     "base_mean_c": -4.5,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
@@ -1249,7 +1249,7 @@
      "base_max_c": 4.3,
      "base_lowest_mean_c": -8.2,
      "base_highest_mean_c": 0.2,
-     "summit_mean_c": -7.4,
+     "summit_mean_c": -7.5,
      "base_mean_c": -5.0,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 12,
