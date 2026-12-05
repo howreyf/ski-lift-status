@@ -153,7 +153,7 @@ function injectAreas() {
     state.index.resorts[aid] = {
       name: a.name, region: a.region || first.region, country: a.country || first.country,
       group: first.group, timezone: a.timezone || first.timezone,
-      source_url: a.source_url || first.source_url, website: a.website, map: a.map,
+      source_url: a.source_url || first.source_url, website: a.website, webcams: a.webcams, map: a.map,
       area: true, members, ...(night ? { night_skiing: night } : {}),
       // average heights (shown on its temperature boxes; there's no location, so live
       // temperatures are its resorts' averages, see fetchLive)

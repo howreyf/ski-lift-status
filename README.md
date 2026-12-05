@@ -45,7 +45,7 @@ their colours. Pages (the part after `#` in the address):
 | Resorts | `#/resorts` | "Find resort" search with a Sort button, country buttons, pinned resorts, resort table in a dropdown per country (collapsible) with the regions as headings inside |
 | (Countries) | Resorts and Historical | Buttons under the search: "All countries" or any mix of Japan, Italy, Germany, Austria, USA, Canada (pinned resorts always show). Kept in the browser |
 | (Sort) | Resorts and Historical | Sort by number of runs or lifts, lifts or runs open, runs (or runs open) of one difficulty, snow depth, base temperature or night skiing; high to low or low to high; "Keep resorts in their countries" sorts inside each country dropdown, otherwise one list. N/A always last. Shared by both tabs, kept in the browser (`docs/sort.js`). On Historical the values are for the chosen period (peaks and means) |
-| One resort | `#/resort/<id>` | Boxes (lifts, runs, snow depth, new snow, base and summit temperature), lifts and runs lists, trail map |
+| One resort | `#/resort/<id>` | Boxes (lifts, runs, snow depth, new snow, base and summit temperature), lifts and runs lists, trail map; a "Live cams ↗" button beside Pin for resorts with a live camera page (`webcams:` in `resorts.yaml`; none found for Tomamu, Sapporo Kokusai, GALA Yuzawa, Beidahu, Changbaishan) |
 | One resort, past day | `#/resort/<id>/<YYYY-MM-DD>` | The same for a historical record (final temperatures, day's mean vs season) |
 | Historical | `#/history` | Season/Month picker at the top (remembers the last season or month chosen anywhere in Historical; first visit: latest season), search, and a table like Home with pins and region dropdowns: most lifts open, most runs open (by grade), mean base temperature, mean snow depth over that period. A resort opens its history at the same period |
 | A resort's history | `#/history/<id>/<unit>/<value>` | unit = `season` (2026-27), `month` (2026-12), `week` (the Sunday it starts) or `day`; period picker with search and ‹ › arrows; opening/closing day and first/last snow; lifts box that expands to the graph; "+ Compare" adds the resort and its season to Compare and moves Compare's time range to the larger period (a season makes it whole season; a month, or a week/day as its month, widens the month range): the name flies into the Compare tab, whose badge counts resorts added since Compare was last opened |
@@ -345,6 +345,7 @@ non-commercial use, credit shown in the website footer). Code: `scraper/weather.
 | Zao Onsen | yes | yes | yes | yes |
 | Niseko Annupuri / Village / Hanazono | yes | yes (summit) | N/A | yes (no difficulty) |
 | Breuil-Cervinia | yes | yes (Plateau Rosa, from /en/meteo) | N/A | yes |
+| Val Gardena / Alpe di Siusi | yes (Dolomiti Superski's lift page) | yes (mountain, from the area page) | N/A | yes (blue / red / black); behind a Cloudflare check, so all three pages are fetched with a browser |
 | Livigno | N/A | yes (the larger of the two figures in Skipass Livigno's header; a form POST) | N/A | N/A (all of Livigno's lifts on one page, no run list) |
 | Zugspitze | when open | yes (mountain, from the weather page) | N/A | yes (no difficulty) |
 | Zell am See-Kaprun | yes | yes (Kitzsteinhorn, from the snow report) | N/A | yes (Kitzsteinhorn and Schmittenhöhe; lifts list has the main cable cars and gondolas only) |

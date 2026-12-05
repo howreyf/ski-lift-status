@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-05T02:44:27+00:00",
- "last_checked": "2026-12-05T02:44:27+00:00",
+ "last_updated": "2026-12-05T06:59:19+00:00",
+ "last_checked": "2026-12-05T06:59:19+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -10,6 +10,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://www.grand-hirafu.jp/snow/status/",
    "website": "https://en.grand-hirafu.jp/",
+   "webcams": "https://en.grand-hirafu.jp/livecam/",
    "map": {
     "type": "image",
     "url": "https://www.grand-hirafu.jp/snow/status/images/map.webp"
@@ -42,6 +43,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://www.niseko.ne.jp/en/niseko-lift-status/#tag_annupuri",
    "website": "https://annupuri.info/en/",
+   "webcams": "https://www.niseko.ne.jp/en/livecamera/",
    "map": {
     "type": "page",
     "url": "https://www.niseko.ne.jp/en/map/annupuri/",
@@ -64,6 +66,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://www.niseko.ne.jp/en/niseko-lift-status/#tag_village",
    "website": "https://www.niseko-village.com/en/",
+   "webcams": "https://www.niseko-village.com/ja/nisekovillage/webcam/",
    "map": {
     "type": "page",
     "url": "https://www.niseko.ne.jp/en/map/village/",
@@ -86,6 +89,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://hanazononiseko.com/en/winter/resort/lift-status",
    "website": "https://hanazononiseko.com/en/winter",
+   "webcams": "https://hanazononiseko.com/en/winter/resort/live-camera",
    "map": {
     "type": "page",
     "url": "https://www.niseko.ne.jp/en/map/hanazono/",
@@ -108,6 +112,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://www.kiroro.co.jp/dashboard/",
    "website": "https://www.kiroro.co.jp/en/",
+   "webcams": "https://www.kiroro.co.jp/livecamera/",
    "map": {
     "type": "page",
     "url": "https://map.yukiyama-web.com/?id=392",
@@ -130,6 +135,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://rusutsu.com/en/lift-and-trail-status/",
    "website": "https://rusutsu.com/en/",
+   "webcams": "https://rusutsu.com/en/live-mountain-cams/",
    "map": {
     "type": "image",
     "url": "https://rusutsu.com/assets/img/lift-and-trail-status/slope-map_en.png"
@@ -151,6 +157,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://furapuri.com/ski/",
    "website": "https://www.princehotels.com/en/ski/furano/",
+   "webcams": "https://www.princehotels.com/shinfurano/experience/check-our-hotel-24-7-with-our-360-live-camera/",
    "map": {
     "type": "image",
     "url": "https://furapuri.com/ski/map.svg",
@@ -215,6 +222,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://sapporo-teine.com/snow/gelande-report-en",
    "website": "https://sapporo-teine.com/snow/lang/en/",
+   "webcams": "https://sapporo-teine.com/snow/lang/en/trailstatus/",
    "map": {
     "type": "image",
     "url": "https://sapporo-teine.com/snow/wp-content/themes/teine-snow/images/greport/map-course.jpg"
@@ -236,6 +244,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
    "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "webcams": "https://www.shigakogen.gr.jp/english/live/index.html",
    "map": {
     "type": "pdf",
     "url": "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf",
@@ -258,6 +267,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
    "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "webcams": "https://www.shigakogen.gr.jp/english/live/index.html",
    "map": {
     "type": "pdf",
     "url": "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf",
@@ -280,6 +290,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
    "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "webcams": "https://www.shigakogen.gr.jp/english/live/index.html",
    "map": {
     "type": "pdf",
     "url": "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf",
@@ -302,6 +313,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
    "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "webcams": "https://www.shigakogen.gr.jp/english/live/index.html",
    "map": {
     "type": "pdf",
     "url": "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf",
@@ -324,6 +336,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
    "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "webcams": "https://www.shigakogen.gr.jp/english/live/index.html",
    "map": {
     "type": "pdf",
     "url": "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf",
@@ -346,6 +359,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "http://hakubavalley.com/en/weather_en/",
    "website": "https://www.s-goryu.com/",
+   "webcams": "https://www.hakubagoryu.jp/en/live-camera/",
    "map": {
     "type": "pdf",
     "url": "https://www.hakubavalley.com/cms/wp-content/uploads/2025/11/25-26_日英並記.pdf"
@@ -380,6 +394,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://www.hakubagoryu.jp/en/ski-en/gelande/lift-and-gondola-status/",
    "website": "https://hakuba47.co.jp/",
+   "webcams": "https://www.youtube.com/watch?v=nzJj0EZxMqg",
    "map": {
     "type": "pdf",
     "url": "https://www.hakubavalley.com/cms/wp-content/uploads/2026/01/25-26_47.pdf"
@@ -401,6 +416,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "http://hakubavalley.com/en/weather_en/",
    "website": "https://www.happo-one.jp/",
+   "webcams": "https://www.happo-one.jp/en/gelande/livecamera/",
    "map": {
     "type": "pdf",
     "url": "https://www.hakubavalley.com/cms/wp-content/uploads/2025/11/2025-2026ゲレンデマップen-QR無し.pdf"
@@ -422,6 +438,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://en.nozawaski.com/the-mountain/moutain-info/slopes-lifts/",
    "website": "https://en.nozawaski.com/",
+   "webcams": "https://en.nozawaski.com/the-mountain/moutain-info/livecams/",
    "map": {
     "type": "image",
     "url": "https://nozawaski.com/cms/wp-content/themes/nozawa-ski/assets/img/gelande/gelandemap_base2025-26.jpg"
@@ -474,6 +491,7 @@
    "timezone": "Asia/Tokyo",
    "source_url": "https://zaomountainresort.com/ski/",
    "website": "https://zaomountainresort.com/",
+   "webcams": "https://zaomountainresort.com/live-camera/",
    "map": {
     "type": "image",
     "url": "https://zaomountainresort.com/wp-content/uploads/2023/11/gmap2024_l.png"
@@ -529,6 +547,7 @@
    "timezone": "Europe/Rome",
    "source_url": "https://www.cervinia.it/en/impianti",
    "website": "https://www.cervinia.it/en",
+   "webcams": "https://www.cervinia.it/en/webcam",
    "map": {
     "type": "page",
     "url": "https://www.cervinia.it/en/skirama",
@@ -543,6 +562,29 @@
     "base": 2050
    }
   },
+  "val-gardena": {
+   "name": "Val Gardena / Alpe di Siusi",
+   "region": "South Tyrol",
+   "country": "Italy",
+   "group": "europe",
+   "timezone": "Europe/Rome",
+   "source_url": "https://www.dolomitisuperski.com/en/live-info/lifts/groden-seiser-alm",
+   "website": "https://www.valgardena.it/en/",
+   "webcams": "https://www.valgardena.it/en/webcams/",
+   "map": {
+    "type": "page",
+    "url": "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski/map-val-gardena-seiser-alm",
+    "note": "Dolomiti Superski's map of Val Gardena / Seiser Alm"
+   },
+   "location": {
+    "lat": 46.56,
+    "lon": 11.72
+   },
+   "elevation_m": {
+    "summit": 2518,
+    "base": 1236
+   }
+  },
   "livigno": {
    "name": "Livigno",
    "region": "Lombardy",
@@ -551,6 +593,7 @@
    "timezone": "Europe/Rome",
    "source_url": "https://www.skipasslivigno.com/en/lifts-and-slopes/",
    "website": "https://www.livigno.eu/en",
+   "webcams": "https://www.livigno.eu/en/webcam",
    "map": {
     "type": "pdf",
     "url": "https://www.skipasslivigno.com/app/uploads/2020/07/livigno-mappa-impianti-sci-piste-neve-inverno-skipass.pdf",
@@ -573,6 +616,7 @@
    "timezone": "Europe/Berlin",
    "source_url": "https://zugspitze.de/en/Service-information/Facilities",
    "website": "https://zugspitze.de/en",
+   "webcams": "https://zugspitze.de/en/Service-information/Webcams",
    "map": {
     "type": "pdf",
     "url": "https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Zugspitze_Legende.pdf",
@@ -595,6 +639,7 @@
    "timezone": "Europe/Vienna",
    "source_url": "https://www.zellamsee-kaprun.com/en/service/live/pistes",
    "website": "https://www.zellamsee-kaprun.com/en",
+   "webcams": "https://www.zellamsee-kaprun.com/en/service/live/webcams",
    "map": {
     "type": "page",
     "url": "https://www.zellamsee-kaprun.com/en/sport/winter/skimap",
@@ -617,6 +662,7 @@
    "timezone": "America/Denver",
    "source_url": "https://www.bigskyresort.com/current-conditions",
    "website": "https://www.bigskyresort.com/",
+   "webcams": "https://www.bigskyresort.com/current-conditions/webcams",
    "map": {
     "type": "page",
     "url": "https://www.bigskyresort.com/trail-maps",
@@ -639,6 +685,7 @@
    "timezone": "America/Denver",
    "source_url": "https://www.aspensnowmass.com/four-mountains/aspen-mountain/snow-and-grooming-report",
    "website": "https://www.aspensnowmass.com/four-mountains/aspen-mountain",
+   "webcams": "https://www.aspensnowmass.com/four-mountains/aspen-mountain/mountain-cams",
    "map": {
     "type": "page",
     "url": "https://www.aspensnowmass.com/four-mountains/aspen-mountain/trail-maps",
@@ -661,6 +708,7 @@
    "timezone": "America/Denver",
    "source_url": "https://www.jacksonhole.com/mountain-report#lifts-deck",
    "website": "https://www.jacksonhole.com/",
+   "webcams": "https://www.jacksonhole.com/live-mountain-cams",
    "map": {
     "type": "page",
     "url": "https://www.jacksonhole.com/maps/mountain-winter",
@@ -683,6 +731,7 @@
    "timezone": "America/Vancouver",
    "source_url": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
    "website": "https://www.whistlerblackcomb.com/",
+   "webcams": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx",
    "map": {
     "type": "page",
     "url": "https://www.whistlerblackcomb.com/the-mountain/about-the-mountain/trail-maps.aspx",
@@ -1363,6 +1412,27 @@
      "new_snow_max_cm": 25,
      "new_snow_mean_cm": 20.0,
      "days_recorded": 9
+    },
+    "val-gardena": {
+     "lifts_total": 79,
+     "runs_total": 181,
+     "snow_depth_max_cm": 80,
+     "snow_depth_max_date": "2026-12-05",
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": 80.0,
+     "new_snow_min_cm": null,
+     "new_snow_max_cm": null,
+     "new_snow_mean_cm": null,
+     "days_recorded": 1
     }
    },
    "files": {
@@ -1390,7 +1460,8 @@
      "2026-12-01",
      "2026-12-02",
      "2026-12-03",
-     "2026-12-04"
+     "2026-12-04",
+     "2026-12-05"
     ],
     "north-america": [
      "2026-11-28",
@@ -1468,6 +1539,7 @@
     "niseko-hanazono"
    ],
    "website": "https://www.niseko.ne.jp/en/",
+   "webcams": "https://www.niseko.ne.jp/en/livecamera/",
    "source_url": "https://www.niseko.ne.jp/en/niseko-lift-status/",
    "map": {
     "type": "page",
@@ -1488,6 +1560,7 @@
     "shiga-yokoteyama"
    ],
    "website": "https://www.shigakogen.gr.jp/english/index.html",
+   "webcams": "https://www.shigakogen.gr.jp/english/live/index.html",
    "source_url": "https://www.shigakogen.gr.jp/english/lift_information/",
    "map": {
     "type": "pdf",

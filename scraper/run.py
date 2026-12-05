@@ -555,6 +555,7 @@ def resort_info(resort: dict) -> dict:
         "timezone": resort["timezone"],
         "source_url": resort["url"],
         **({"website": resort["website"]} if resort.get("website") else {}),
+        **({"webcams": resort["webcams"]} if resort.get("webcams") else {}),
         **({"map": resort["map"]} if resort.get("map") else {}),
         # Night skiing per season (dates, hours, lifts), from resorts.yaml.
         **({"night_skiing": {str(k): {kk: (vv if isinstance(vv, list) else str(vv)) for kk, vv in v.items()}
@@ -753,6 +754,7 @@ def area_info(area: dict, every: list[dict]) -> dict:
         "timezone": first["timezone"],
         "resorts": list(area["resorts"]),
         **({"website": area["website"]} if area.get("website") else {}),
+        **({"webcams": area["webcams"]} if area.get("webcams") else {}),
         **({"source_url": area["url"]} if area.get("url") else {}),
         **({"map": area["map"]} if area.get("map") else {}),
     }

@@ -453,6 +453,8 @@ td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .head-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .button-secondary { background: var(--card); color: var(--accent); border: 1px solid var(--line); padding: 8px 14px; }
 .button-secondary:hover { background: var(--accent-soft); filter: none; }
+.cam-button { display: inline-flex; align-items: center; gap: 6px; }
+.cam-icon { flex: none; }
 .link-button { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; padding: 4px 6px; }
 .demo-banner { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: var(--hold-bg); color: var(--hold-fg); font-size: 14px; }
 

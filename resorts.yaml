@@ -25,6 +25,7 @@
 #   elevation base and summit height in metres (lowest and highest lift-served points, from
 #             the resort's published figures); daily low/high temperatures are for these heights
 #   website   the resort's official website (linked under the name on its page)
+#   webcams   (optional) the resort's own live camera page: a "Live cams" button on its page
 #   steepness (optional) { radius_km }: how far around `location` scraper/steepness_estimate.py
 #             looks on OpenStreetMap for the resort's runs (default 4 km; big resorts need more)
 #   night_skiing  (optional) per season: from / to (dates), to_note (if the end isn't a date),
@@ -87,12 +88,14 @@ areas:
     name: Niseko United
     resorts: [niseko-hirafu, niseko-annupuri, niseko-village, niseko-hanazono]
     website: https://www.niseko.ne.jp/en/
+    webcams: https://www.niseko.ne.jp/en/livecamera/
     url: https://www.niseko.ne.jp/en/niseko-lift-status/
     map: { type: page, url: "https://www.niseko.ne.jp/en/map/", note: "Niseko United trail maps" }
   - id: shiga-kogen
     name: Shiga Kogen
     resorts: [shiga-central, shiga-yakebitaiyama, shiga-okushiga, shiga-kumanoyu, shiga-yokoteyama]
     website: https://www.shigakogen.gr.jp/english/index.html
+    webcams: https://www.shigakogen.gr.jp/english/live/index.html
     url: https://www.shigakogen.gr.jp/english/lift_information/
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
   - id: hakuba-valley
@@ -109,6 +112,7 @@ resorts:
     location: { lat: 42.862, lon: 140.686 }
     elevation: { base: 260, summit: 1200 }   # metres
     website: https://en.grand-hirafu.jp/
+    webcams: https://en.grand-hirafu.jp/livecam/
     map: { type: image, url: "https://www.grand-hirafu.jp/snow/status/images/map.webp" }
     night_skiing:   # from the resort's status page
       "2026-27": { from: "2026-12-12", to: "2027-03-22",
@@ -126,6 +130,7 @@ resorts:
     location: { lat: 42.86, lon: 140.66 }
     elevation: { base: 300, summit: 1160 }   # metres
     website: https://annupuri.info/en/
+    webcams: https://www.niseko.ne.jp/en/livecamera/   # Niseko United's cams (Annupuri has no page of its own)
     map: { type: page, url: "https://www.niseko.ne.jp/en/map/annupuri/", note: "Trail map on the Niseko United site" }
     url: https://www.niseko.ne.jp/en/niseko-lift-status/#tag_annupuri
     data_url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=en&skiareaId=393
@@ -140,6 +145,7 @@ resorts:
     location: { lat: 42.83, lon: 140.69 }
     elevation: { base: 255, summit: 1170 }   # metres
     website: https://www.niseko-village.com/en/
+    webcams: https://www.niseko-village.com/ja/nisekovillage/webcam/   # Japanese page only
     map: { type: page, url: "https://www.niseko.ne.jp/en/map/village/", note: "Trail map on the Niseko United site" }
     url: https://www.niseko.ne.jp/en/niseko-lift-status/#tag_village
     data_url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=en&skiareaId=394
@@ -154,6 +160,7 @@ resorts:
     location: { lat: 42.9, lon: 140.71 }
     elevation: { base: 308, summit: 1180 }   # metres
     website: https://hanazononiseko.com/en/winter
+    webcams: https://hanazononiseko.com/en/winter/resort/live-camera
     map: { type: page, url: "https://www.niseko.ne.jp/en/map/hanazono/", note: "Trail map on the Niseko United site" }
     url: https://hanazononiseko.com/en/winter/resort/lift-status
     data_url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=en&skiareaId=379
@@ -168,6 +175,7 @@ resorts:
     location: { lat: 43.076, lon: 140.986 }
     elevation: { base: 570, summit: 1180 }   # metres
     website: https://www.kiroro.co.jp/en/
+    webcams: https://www.kiroro.co.jp/livecamera/
     map: { type: page, url: "https://map.yukiyama-web.com/?id=392", note: "Interactive digital map" }
     url: https://www.kiroro.co.jp/dashboard/
     parser: kiroro
@@ -179,6 +187,7 @@ resorts:
     location: { lat: 42.75, lon: 140.896 }
     elevation: { base: 400, summit: 994 }   # metres
     website: https://rusutsu.com/en/
+    webcams: https://rusutsu.com/en/live-mountain-cams/
     map: { type: image, url: "https://rusutsu.com/assets/img/lift-and-trail-status/slope-map_en.png" }
     url: https://rusutsu.com/en/lift-and-trail-status/
     data_url: https://rusutsu.com/assets/partial/ajax/trail-and-lift/get-front.php
@@ -191,6 +200,7 @@ resorts:
     location: { lat: 43.327, lon: 142.35 }
     elevation: { base: 235, summit: 1074 }   # metres
     website: https://www.princehotels.com/en/ski/furano/
+    webcams: https://www.princehotels.com/shinfurano/experience/check-our-hotel-24-7-with-our-360-live-camera/   # Shin Furano Prince Hotel's 360° cam
     map: { type: image, url: "https://furapuri.com/ski/map.svg", note: "Simplified map of the runs and lifts" }
     url: https://furapuri.com/ski/
     data_url: https://furapuri.com/ski/data.json
@@ -225,6 +235,7 @@ resorts:
     location: { lat: 43.077, lon: 141.195 }
     elevation: { base: 340, summit: 1023 }   # metres
     website: https://sapporo-teine.com/snow/lang/en/
+    webcams: https://sapporo-teine.com/snow/lang/en/trailstatus/   # trail report with its live cameras
     map: { type: image, url: "https://sapporo-teine.com/snow/wp-content/themes/teine-snow/images/greport/map-course.jpg" }
     url: https://sapporo-teine.com/snow/gelande-report-en
     parser: sapporo_teine
@@ -243,6 +254,7 @@ resorts:
     options: { areas: ["SUN VALLEY", "MARUIKE", "HASUIKE", "GIANT", "HOPPO BUNADAIRA", "NISHIDATEYAMA", "HIGASHIDATEYAMA", "TERAKOYA", "TAKAMAGAHARA MAMMOTH", "TANNE NO MORI OKOJO", "ICHINOSE FAMILY", "ICHINOSE DIAMOND", "ICHINOSE YAMANOKAMI"] }
     region: Nagano
     website: https://www.shigakogen.gr.jp/english/index.html
+    webcams: https://www.shigakogen.gr.jp/english/live/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
     parser: shiga_kogen
@@ -255,6 +267,7 @@ resorts:
     options: { areas: ["YAKEBITAIYAMA"] }
     region: Nagano
     website: https://www.shigakogen.gr.jp/english/index.html
+    webcams: https://www.shigakogen.gr.jp/english/live/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
     parser: shiga_kogen
@@ -267,6 +280,7 @@ resorts:
     options: { areas: ["OKUSHIGA KOGEN"] }
     region: Nagano
     website: https://www.shigakogen.gr.jp/english/index.html
+    webcams: https://www.shigakogen.gr.jp/english/live/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
     parser: shiga_kogen
@@ -279,6 +293,7 @@ resorts:
     options: { areas: ["KUMANOYU"] }
     region: Nagano
     website: https://www.shigakogen.gr.jp/english/index.html
+    webcams: https://www.shigakogen.gr.jp/english/live/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
     parser: shiga_kogen
@@ -291,6 +306,7 @@ resorts:
     options: { areas: ["YOKOTEYAMA", "SHIBUTOGE"] }
     region: Nagano
     website: https://www.shigakogen.gr.jp/english/index.html
+    webcams: https://www.shigakogen.gr.jp/english/live/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
     parser: shiga_kogen
@@ -302,6 +318,7 @@ resorts:
     location: { lat: 36.659, lon: 137.822 }
     elevation: { base: 750, summit: 1676 }   # metres
     website: https://www.s-goryu.com/
+    webcams: https://www.hakubagoryu.jp/en/live-camera/
     map: { type: pdf, url: "https://www.hakubavalley.com/cms/wp-content/uploads/2025/11/25-26_日英並記.pdf" }
     night_skiing:   # from hakubagoryu.jp night skiing page
       "2026-27": { from: "2026-12-19", to_note: "mid to late March 2027", hours: "18:00-21:30",
@@ -319,6 +336,7 @@ resorts:
     location: { lat: 36.666, lon: 137.814 }
     elevation: { base: 820, summit: 1614 }   # metres
     website: https://hakuba47.co.jp/
+    webcams: https://www.youtube.com/watch?v=nzJj0EZxMqg   # the live stream its site links (ウェブカメラ)
     map: { type: pdf, url: "https://www.hakubavalley.com/cms/wp-content/uploads/2026/01/25-26_47.pdf" }
     # lifts (with hours) from Goryu's lift page: Hakuba Valley's copy of 47's lifts stopped
     # updating on 2026-12-01; the snow depth still comes from Hakuba Valley's snow report
@@ -335,6 +353,7 @@ resorts:
     location: { lat: 36.698, lon: 137.828 }
     elevation: { base: 760, summit: 1831 }   # metres
     website: https://www.happo-one.jp/
+    webcams: https://www.happo-one.jp/en/gelande/livecamera/
     map: { type: pdf, url: "https://www.hakubavalley.com/cms/wp-content/uploads/2025/11/2025-2026ゲレンデマップen-QR無し.pdf" }
     url: http://hakubavalley.com/en/weather_en/
     parser: hakuba_valley
@@ -348,6 +367,7 @@ resorts:
     location: { lat: 36.921, lon: 138.465 }
     elevation: { base: 565, summit: 1650 }   # metres
     website: https://en.nozawaski.com/
+    webcams: https://en.nozawaski.com/the-mountain/moutain-info/livecams/
     map: { type: image, url: "https://nozawaski.com/cms/wp-content/themes/nozawa-ski/assets/img/gelande/gelandemap_base2025-26.jpg" }
     night_skiing:   # from en.nozawaski.com night ski page
       "2026-27": { from: "2026-12-26", to_note: "end not announced", hours: "16:30-20:00",
@@ -380,6 +400,7 @@ resorts:
     location: { lat: 38.16, lon: 140.42 }
     elevation: { base: 780, summit: 1661 }   # metres
     website: https://zaomountainresort.com/
+    webcams: https://zaomountainresort.com/live-camera/
     map: { type: image, url: "https://zaomountainresort.com/wp-content/uploads/2023/11/gmap2024_l.png" }
     url: https://zaomountainresort.com/ski/
     parser: zao
@@ -425,10 +446,31 @@ resorts:
     elevation: { base: 2050, summit: 3480 }   # metres (Plateau Rosa)
     steepness: { radius_km: 6 }   # search radius for its runs on OpenStreetMap (estimated steepness)
     website: https://www.cervinia.it/en
+    webcams: https://www.cervinia.it/en/webcam
     map: { type: page, url: "https://www.cervinia.it/en/skirama", note: "Skirama: the Cervino Ski Paradise map" }
     url: https://www.cervinia.it/en/impianti
     snow_url: https://www.cervinia.it/en/meteo   # snow depth per place; Plateau Rosa = summit
     parser: cervinia
+    enabled: true
+
+  - id: val-gardena
+    name: Val Gardena / Alpe di Siusi
+    region: South Tyrol
+    country: Italy
+    group: europe
+    timezone: Europe/Rome
+    location: { lat: 46.56, lon: 11.72 }        # Santa Cristina, between Ortisei and Selva
+    elevation: { base: 1236, summit: 2518 }    # metres (Ortisei, Seceda)
+    steepness: { radius_km: 9 }   # Selva to Ortisei and Alpe di Siusi (OpenStreetMap estimates)
+    website: https://www.valgardena.it/en/
+    webcams: https://www.valgardena.it/en/webcams/
+    map: { type: page, url: "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski/map-val-gardena-seiser-alm", note: "Dolomiti Superski's map of Val Gardena / Seiser Alm" }
+    # Dolomiti Superski's live info (behind a Cloudflare check: fetched with a browser)
+    url: https://www.dolomitisuperski.com/en/live-info/lifts/groden-seiser-alm
+    runs_url: https://www.dolomitisuperski.com/en/live-info/open-slopes/val-gardena-seiser-alm
+    snow_url: https://www.dolomitisuperski.com/en/areas/val-gardena-alpe-di-siusi   # snow height: mountain
+    fetch: browser
+    parser: dolomiti_superski
     enabled: true
 
   - id: livigno
@@ -440,6 +482,7 @@ resorts:
     location: { lat: 46.538, lon: 10.135 }
     elevation: { base: 1816, summit: 2797 }   # metres (Carosello 3000)
     website: https://www.livigno.eu/en
+    webcams: https://www.livigno.eu/en/webcam
     map: { type: pdf, url: "https://www.skipasslivigno.com/app/uploads/2020/07/livigno-mappa-impianti-sci-piste-neve-inverno-skipass.pdf", note: "Livigno lifts and slopes map from Skipass Livigno" }
     url: https://www.skipasslivigno.com/en/lifts-and-slopes/
     snow_url: https://www.skipasslivigno.com/wp/wp-admin/admin-ajax.php   # the site's header widget
@@ -457,6 +500,7 @@ resorts:
     location: { lat: 47.406, lon: 10.985 }
     elevation: { base: 2000, summit: 2720 }   # metres (Zugspitzplatt glacier ski area)
     website: https://zugspitze.de/en
+    webcams: https://zugspitze.de/en/Service-information/Webcams
     map: { type: pdf, url: "https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Zugspitze_Legende.pdf", note: "Zugspitze piste map" }
     url: https://zugspitze.de/en/Service-information/Facilities
     snow_url: https://zugspitze.de/en/Service-information/Weather
@@ -475,6 +519,7 @@ resorts:
     elevation: { base: 760, summit: 3029 }   # metres (Zell am See to the Kitzsteinhorn)
     steepness: { radius_km: 11 }   # search radius for its runs on OpenStreetMap (estimated steepness)
     website: https://www.zellamsee-kaprun.com/en
+    webcams: https://www.zellamsee-kaprun.com/en/service/live/webcams
     map: { type: page, url: "https://www.zellamsee-kaprun.com/en/sport/winter/skimap", note: "Skimap" }
     url: https://www.zellamsee-kaprun.com/en/service/live/pistes
     snow_url: https://www.zellamsee-kaprun.com/en/service/live/snow-report   # Kitzsteinhorn (3000 m)
@@ -494,6 +539,7 @@ resorts:
     elevation: { base: 2072, summit: 3403 }   # metres (6,800 ft to Lone Peak, 11,166 ft)
     steepness: { radius_km: 7 }   # search radius for its runs on OpenStreetMap (estimated steepness)
     website: https://www.bigskyresort.com/
+    webcams: https://www.bigskyresort.com/current-conditions/webcams
     map: { type: page, url: "https://www.bigskyresort.com/trail-maps", note: "Trail maps" }
     url: https://www.bigskyresort.com/current-conditions
     data_url: https://www.bigskyresort.com/api/reportpal?resortName=bs&useReportPal=true
@@ -509,6 +555,7 @@ resorts:
     location: { lat: 39.186, lon: -106.818 }
     elevation: { base: 2422, summit: 3418 }   # metres (7,945 ft to 11,212 ft)
     website: https://www.aspensnowmass.com/four-mountains/aspen-mountain
+    webcams: https://www.aspensnowmass.com/four-mountains/aspen-mountain/mountain-cams
     map: { type: page, url: "https://www.aspensnowmass.com/four-mountains/aspen-mountain/trail-maps", note: "Trail map" }
     url: https://www.aspensnowmass.com/four-mountains/aspen-mountain/snow-and-grooming-report
     data_url: https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=AspenMountain
@@ -527,6 +574,7 @@ resorts:
     elevation: { base: 1924, summit: 3185 }   # metres (6,311 ft to 10,450 ft)
     steepness: { radius_km: 5 }   # search radius for its runs on OpenStreetMap (estimated steepness)
     website: https://www.jacksonhole.com/
+    webcams: https://www.jacksonhole.com/live-mountain-cams
     map: { type: page, url: "https://www.jacksonhole.com/maps/mountain-winter", note: "Trail maps" }
     url: https://www.jacksonhole.com/mountain-report#lifts-deck
     data_url: https://jacksonhole-prod.zaneray.com/api/all.json
@@ -544,6 +592,7 @@ resorts:
     elevation: { base: 653, summit: 2284 }   # metres (2,140 ft to 7,494 ft)
     steepness: { radius_km: 7 }   # search radius for its runs on OpenStreetMap (estimated steepness)
     website: https://www.whistlerblackcomb.com/
+    webcams: https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx
     map: { type: page, url: "https://www.whistlerblackcomb.com/the-mountain/about-the-mountain/trail-maps.aspx", note: "Trail map" }
     url: https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
     snow_url: https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx

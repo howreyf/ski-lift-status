@@ -53,6 +53,7 @@ EXPECTED = {
     "changbaishan-wanda": (6, 1, 0, 0, 23, None, 12, None),
     # Europe
     "breuil-cervinia":  (14, 0, 0, 0, 34, 130, None, None),
+    "val-gardena":      (79, 69, 0, 153, 181, 80, None, None),   # Dolomiti Superski, saved 2026-12-05
     "livigno":          (32, 14, 0, None, None, 36, None, None),
     "zugspitze":        (8, 6, 0, 3, 12, 40, None, None),
     "zell-am-see-kaprun": (18, 7, 0, 9, 40, 60, None, None),
@@ -200,6 +201,20 @@ class TestSpecificLifts(unittest.TestCase):
 
     def test_hakuba_skips_night_sessions(self):
         self.assertFalse(any("Night" in n for n in self.lifts["hakuba-goryu"]))
+
+    def test_val_gardena_dolomiti_superski(self):
+        lifts = self.lifts["val-gardena"]
+        self.assertEqual((lifts["Gran Paradiso"]["lift_type"], lifts["Furnes - Seceda"]["lift_type"],
+                          lifts["Gherdeina Ronda"]["lift_type"], lifts["Sochers/Ciampinoi"]["lift_type"]),
+                         ("Eight", "Ropeway", "Train", "Six"))
+        self.assertEqual((lifts["Sochers"]["status"], lifts["Saslong"]["hours"]), ("closed", "08:30-16:30"))
+        self.assertEqual(lifts["Plan da Tieja"]["hours"], "N/A")            # "00:00 - 00:00" on the page
+        self.assertNotIn("Skibus Saltria-Monte Pana", lifts)                 # a bus, not a lift
+        from scraper.parsers.dolomiti_superski import parse_runs
+        runs = parse_runs((FIXTURES / "val-gardena_runs.html").read_text(encoding="utf-8"), {})
+        levels = {r["name"]: r["level"] for r in runs}
+        self.assertEqual((levels["Biancaneve"], levels["Campo Freina"]), ("Blue", "Red"))
+        self.assertIn("Black", levels.values())
 
     def test_hakuba_47_lifts_from_goryu_page(self):
         lifts = self.lifts["hakuba-47"]

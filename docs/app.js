@@ -1549,6 +1549,9 @@ document.addEventListener("input", e => {
   if (e.target.closest("[data-rf-search]")) applyRunFilters(view);
 });
 
+// A video camera, for the "Live cams" button (resorts.yaml: webcams).
+const CAM_ICON = `<svg class="cam-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="10" r="1.3" fill="#e5484d"/></svg>`;
+
 function mapHtml(info) {
   const m = info.map;
   if (!m?.url) return "";
@@ -1611,6 +1614,8 @@ async function renderResortPage(id, date) {
       <div class="head-buttons">
         ${info.area ? `<button type="button" class="button" data-full-only data-compare-area title="Open Compare's graph with every resort of ${esc(info.name)}">Compare all ${membersOf(id).length}</button>` : ""}
         ${info.area ? `<button type="button" class="button button-secondary" data-full-only data-compare-whole title="Add ${esc(info.name)} (all its resorts together, this season) to Compare">+ Compare</button>` : ""}
+        ${info.webcams ? `<a class="button button-secondary cam-button" href="${esc(info.webcams)}" target="_blank" rel="noopener"
+          title="The resort's live camera page (opens in a new tab)">${CAM_ICON}Live cams ↗</a>` : ""}
         <a class="button button-secondary" data-full-only href="#/history/${esc(id)}">Switch to historical</a>
         <button class="pin pin-large${pins.has(id) ? " is-pinned" : ""}" type="button" data-pin="${esc(id)}"
           aria-pressed="${pins.has(id)}">${pinIcon(pins.has(id))}<span>${pins.has(id) ? "Pinned" : "Pin"}</span></button>
