@@ -129,3 +129,39 @@ class TestRunDetails(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSteepnessMatch(unittest.TestCase):
+    """scraper/steepness_estimate.match: which OpenStreetMap lines are a run's."""
+
+    WAYS = [
+        {"tags": {"name": "Gletscherpiste", "ref": "4a", "piste:difficulty": "intermediate"}},
+        {"tags": {"name": "Gletscherpiste", "piste:difficulty": "intermediate"}},
+        {"tags": {"name": "10a Rettenwandpiste 2", "ref": "X4", "piste:difficulty": "intermediate"}},  # ref tagged wrongly
+        {"tags": {"name": "Spitzbühl 4", "ref": "4", "piste:difficulty": "easy"}},
+        {"tags": {"name": "Glestscherpiste", "piste:difficulty": "intermediate"}},
+    ]
+
+    def setUp(self):
+        from scraper.steepness_estimate import keys, osm_names
+        self.index = {}
+        for i, w in enumerate(self.WAYS):
+            for n in osm_names(w["tags"]):
+                for k in keys(n):
+                    self.index.setdefault(k, []).append(i)
+
+    def match(self, name, level=None):
+        from scraper.steepness_estimate import EU_DIFFICULTY, match
+        return match({"name": name, "level": level}, self.index, self.WAYS, EU_DIFFICULTY)
+
+    def test_piste_numbers_must_agree(self):
+        self.assertEqual(self.match("4a Gletscherpiste 1", "Red"), [0])            # its numbered line
+        self.assertEqual(self.match("4b Gletscherpiste 2", "Red"), [1])         # not 4a's line
+        self.assertEqual(self.match("10a Rettenwandpiste 2", "Red"), [2])      # the name's number counts
+        self.assertEqual(self.match("10 Rettenwandpiste 1", "Blue"), [])
+
+    def test_close_names_need_the_same_difficulty(self):
+        self.assertEqual(self.match("2 Gletscherseepiste", "Black"), [])        # not the intermediate Gletscherpiste
+        self.assertEqual(self.match("Spitzbühl 1", "Red"), [])                 # Spitzbühl 4 is an easy run
+        self.assertEqual(self.match("Spitzbühl 1", "Blue"), [3])
+        self.assertEqual(self.match("Spitzbühl 1"), [3])                       # no colour: name only

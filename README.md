@@ -72,6 +72,10 @@ kept in the browser) and length. `python -m scraper.run_details` imports them an
 - an **estimate** from OpenStreetMap run lines and terrain heights (`scraper/steepness_estimate.py`;
   search radius `steepness: { radius_km }` in `resorts.yaml` for big resorts), only for runs
   with no figures from the two above, marked "est." with a note that it's unofficial.
+  Runs are matched to map lines by name (a close spelling counts). A line with a different
+  piste number ("4a" for run "4b") is never the run's; at European resorts a close (not exact)
+  name must also have the same difficulty (blue = easy, red = intermediate, black = advanced),
+  so the black "Gletscherseepiste" doesn't take the intermediate "Gletscherpiste"'s figures.
 
 Difficulty: the resort's status page first; the spreadsheet only where the resort gives none
 (marked `*`); "Terrain park" for runs named as one (snow park, half pipe); then, for runs
@@ -349,6 +353,7 @@ non-commercial use, credit shown in the website footer). Code: `scraper/weather.
 | Livigno | N/A | yes (the larger of the two figures in Skipass Livigno's header; a form POST) | N/A | N/A (all of Livigno's lifts on one page, no run list) |
 | Zugspitze | when open | yes (mountain, from the weather page) | N/A | yes (no difficulty) |
 | Zell am See-Kaprun | yes | yes (Kitzsteinhorn, from the snow report) | N/A | yes (Kitzsteinhorn and Schmittenhöhe; lifts list has the main cable cars and gondolas only) |
+| Kitzsteinhorn Kaprun | yes, for the lifts running today (the resort's ski map page; `hours_url`) | yes (glacier, 3,029 m, from the weather page) | N/A | yes (blue / red / black; freeride ski routes as Expert). Every lift and slope of Kitzsteinhorn, Maiskogel and Lechnerberg from the Intermaps feed behind the interactive map (`data_url`), because the resort's own page only lists what is running |
 | Big Sky | when given | yes | N/A | yes |
 | Aspen Mountain | yes | yes | N/A | yes |
 | Jackson Hole | N/A | yes (mid-mountain) | N/A | yes |

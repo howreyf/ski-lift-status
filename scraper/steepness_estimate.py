@@ -265,20 +265,59 @@ def connected(idxs: list[int], ways: list[dict], centre: tuple[float, float]) ->
     return sorted(group)
 
 
-def match(run: dict, index: dict[str, list[int]]) -> list[int]:
-    """OSM way numbers for a run: exact key match first, else a close one (similarity >= 0.88)."""
+_REF = re.compile(r"^([a-z]?\d+[a-z]?)\s")
+# European slope colours and the OSM piste:difficulty values they go with
+EU_DIFFICULTY = {"Blue": {"novice", "easy"}, "Red": {"intermediate"}, "Black": {"advanced", "expert"}}
+
+
+def ref_of(name: str) -> str | None:
+    """The piste number a name starts with ('4b gletscherpiste 2' -> '4b'), or None."""
+    m = _REF.match(norm(name) + " ")
+    return m.group(1) if m else None
+
+
+def way_refs(tags: dict) -> set[str]:
+    """A way's piste numbers: its ref tag and the number its name starts with (they can differ
+    when the map is tagged wrongly, so either counts)."""
+    ref = tags.get("piste:ref") or tags.get("ref")
+    return {r for r in (ref and (ref_of(ref) or norm(ref)), ref_of(tags.get("name") or "")) if r}
+
+
+def _close(w: str, k: str) -> bool:
+    """Is OSM key k close enough to the run's key w (similarity >= 0.88)?"""
+    return len(w) >= 4 and len(k) >= 4 and SequenceMatcher(None, w, k).ratio() >= 0.88
+
+
+def match(run: dict, index: dict[str, list[int]], ways: list[dict] | None = None,
+          grades: dict[str, set[str]] | None = None) -> list[int]:
+    """OSM way numbers for a run: exact key match first, else a close one (see _close).
+    A way with a different piste number from the run's ('2' / '4a') is never its line; for a
+    close match the difficulty must agree too, where `grades` says how (Gletscherseepiste, a
+    black run, is not the intermediate Gletscherpiste)."""
     wanted = keys(run["name"]) | keys(run.get("name_en") or "")
-    hit = [i for k in wanted for i in index.get(k, [])]
+    ref = ref_of(run["name"]) or ref_of(run.get("name_en") or "")
+    fits_grade = (grades or {}).get(run.get("level"))
+
+    def same_piste(i: int) -> bool:
+        refs = way_refs((ways[i].get("tags") or {})) if ways else set()
+        return not (ref and refs and ref not in refs)
+
+    def same_grade(i: int) -> bool:
+        difficulty = ((ways[i].get("tags") or {}).get("piste:difficulty")) if ways else None
+        return not (fits_grade and difficulty and difficulty not in fits_grade)
+
+    hit = [i for k in wanted for i in index.get(k, []) if same_piste(i)]
     if hit:
         return sorted(set(hit))
-    best, score = None, 0.0
+    best, score = [], 0.0
     for k in index:
         for w in wanted:
-            if len(w) >= 4 and len(k) >= 4:
+            if _close(w, k):
                 s = SequenceMatcher(None, w, k).ratio()
-                if s > score:
-                    best, score = k, s
-    return index[best] if best and score >= 0.88 else []
+                ok = [i for i in index[k] if same_piste(i) and same_grade(i)]
+                if s > score and ok:
+                    best, score = ok, s
+    return sorted(set(best))
 
 
 # ---------------------------------------------------------------- per resort
@@ -296,7 +335,8 @@ def resort_steepness(resort: dict, runs: list[dict]) -> dict[str, dict]:
             for k in keys(n):
                 index.setdefault(k, []).append(i)
 
-    matched = {r["name"]: connected(match(r, index), ways, (lat, lon)) for r in runs}
+    grades = EU_DIFFICULTY if resort.get("group") == "europe" else None
+    matched = {r["name"]: connected(match(r, index, ways, grades), ways, (lat, lon)) for r in runs}
     profiles: dict[int, tuple] = {}
     for idxs in matched.values():
         for i in idxs:
