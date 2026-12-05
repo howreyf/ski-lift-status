@@ -57,6 +57,7 @@ EXPECTED = {
     "livigno":          (32, 14, 0, None, None, 36, None, None),
     "zugspitze":        (8, 6, 0, 3, 12, 40, None, None),
     "zell-am-see-kaprun": (18, 7, 0, 9, 40, 60, None, None),
+    "kitzsteinhorn": (23, 16, 0, 12, 33, 60, None, None),
     # North America
     "big-sky":          (40, 0, 0, 11, 318, 48, 8, None),
     "aspen-mountain":   (6, 0, 0, 4, 138, 33, 0, None),
@@ -69,7 +70,7 @@ UNKNOWN_WORDING = {"no information"}
 
 def fixture_for(resort: dict, part: str = "") -> Path | None:
     """tests/fixtures/<resort id or parser><part>.json|.html (a resort's own copy first, for
-    parsers several resorts share). part: "" (main page), "_runs" or "_snow"."""
+    parsers several resorts share). part: "" (main page), "_runs", "_status", "_hours" or "_snow"."""
     for key in (resort["id"], resort["parser"]):
         for ext in (".json", ".html"):
             if (path := FIXTURES / f"{key}{part}{ext}").exists():
@@ -87,6 +88,8 @@ def parse_fixture(resort: dict) -> dict:
         parsed["runs"] = parser.parse_runs(path.read_text(encoding="utf-8"), options)
     if resort.get("status_url") and (path := fixture_for(resort, "_status")):
         parser.apply_status(parsed, path.read_text(encoding="utf-8"), options)
+    if resort.get("hours_url") and (path := fixture_for(resort, "_hours")):
+        parser.apply_hours(parsed, path.read_text(encoding="utf-8"), options)
     if resort.get("snow_url") and (path := fixture_for(resort, "_snow")):
         parsed.update({k: v for k, v in parser.parse_snow(path.read_text(encoding="utf-8"), options).items() if v is not None})
     return parsed
@@ -215,6 +218,20 @@ class TestSpecificLifts(unittest.TestCase):
         levels = {r["name"]: r["level"] for r in runs}
         self.assertEqual((levels["Biancaneve"], levels["Campo Freina"]), ("Blue", "Red"))
         self.assertIn("Black", levels.values())
+
+    def test_kitzsteinhorn_feed_hours_and_snow(self):
+        lifts = self.lifts["kitzsteinhorn"]
+        self.assertEqual((lifts["Gletscherjet 1"]["lift_type"], lifts["Gipfelbahn"]["lift_type"],
+                          lifts["Schmiedingerbahn"]["lift_type"], lifts["Gletschershuttle"]["lift_type"]),
+                         ("Gondola", "Ropeway", "Eight", "Train"))
+        self.assertEqual((lifts["Gletscherjet 1"]["hours"], lifts["Magnetköpfllift"]["hours"]), ("08:15-16:45", "09:00-15:30"))
+        self.assertEqual((lifts["Almbahn"]["status"], lifts["Almbahn"]["hours"]), ("closed", "N/A"))   # not on the hours page
+        r = next(r for r in load_config() if r["id"] == "kitzsteinhorn")
+        parsed = parse_fixture(r)
+        self.assertEqual(parsed["source_updated"], "2026-12-05T10:37:47+01:00")
+        levels = {x["name"]: x["level"] for x in parsed["runs"]}
+        self.assertEqual((levels["1 Alpincenterpiste"], levels["11 Langwiedpiste"], levels["14 Black Mamba"], levels["X1 ICE AGE"]),
+                         ("Blue", "Red", "Black", "Expert"))
 
     def test_hakuba_47_lifts_from_goryu_page(self):
         lifts = self.lifts["hakuba-47"]

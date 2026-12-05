@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-05T08:34:45+00:00",
- "last_checked": "2026-12-05T08:34:45+00:00",
+ "last_updated": "2026-12-05T15:00:42+00:00",
+ "last_checked": "2026-12-05T15:00:42+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -652,6 +652,29 @@
    "elevation_m": {
     "summit": 3029,
     "base": 760
+   }
+  },
+  "kitzsteinhorn": {
+   "name": "Kitzsteinhorn Kaprun",
+   "region": "Salzburg",
+   "country": "Austria",
+   "group": "europe",
+   "timezone": "Europe/Vienna",
+   "source_url": "https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times",
+   "website": "https://www.kitzsteinhorn.at/en",
+   "webcams": "https://www.kitzsteinhorn.at/en/service/information/weather-webcams",
+   "map": {
+    "type": "page",
+    "url": "https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times",
+    "note": "Ski map & opening times"
+   },
+   "location": {
+    "lat": 47.23,
+    "lon": 12.72
+   },
+   "elevation_m": {
+    "summit": 3029,
+    "base": 768
    }
   },
   "big-sky": {
@@ -1429,6 +1452,27 @@
      "summit_mean_c": null,
      "base_mean_c": null,
      "snow_depth_mean_cm": 80.0,
+     "new_snow_min_cm": null,
+     "new_snow_max_cm": null,
+     "new_snow_mean_cm": null,
+     "days_recorded": 1
+    },
+    "kitzsteinhorn": {
+     "lifts_total": 23,
+     "runs_total": 33,
+     "snow_depth_max_cm": 60,
+     "snow_depth_max_date": "2026-12-05",
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": 60.0,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,

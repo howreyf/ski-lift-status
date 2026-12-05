@@ -12,6 +12,8 @@
 #   runs_url  (optional) a separate page with run status (the parser's parse_runs reads it)
 #   status_url (optional) a page saying which lifts/runs are open, when the full lists are on
 #             another page (the parser's apply_status reads it)
+#   hours_url (optional) a page with the lifts' hours, when the main data has none (the
+#             parser's apply_hours reads it; if it fails, the lifts are recorded without hours)
 #   snow_url  (optional) a separate page with the snow report (the parser's parse_snow reads it);
 #             snow_post: send this form body as a POST instead of a GET
 #   data_url  (optional) where the data is actually downloaded from, when the page loads it
@@ -524,6 +526,25 @@ resorts:
     url: https://www.zellamsee-kaprun.com/en/service/live/pistes
     snow_url: https://www.zellamsee-kaprun.com/en/service/live/snow-report   # Kitzsteinhorn (3000 m)
     parser: zell_am_see
+    enabled: true
+
+  - id: kitzsteinhorn
+    name: Kitzsteinhorn Kaprun
+    region: Salzburg
+    country: Austria
+    group: europe
+    timezone: Europe/Vienna
+    location: { lat: 47.23, lon: 12.72 }   # between the glacier and Maiskogel / Lechnerberg
+    elevation: { base: 768, summit: 3029 }   # metres (Kaprun valley stations to the Gipfelbahn)
+    steepness: { radius_km: 7 }   # search radius for its runs on OpenStreetMap (estimated steepness)
+    website: https://www.kitzsteinhorn.at/en
+    webcams: https://www.kitzsteinhorn.at/en/service/information/weather-webcams
+    map: { type: page, url: "https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times", note: "Ski map & opening times" }
+    url: https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times
+    data_url: https://winter.intermaps.com/kitzsteinhorn/data?lang=en   # the interactive map's feed: every lift and slope
+    hours_url: https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times   # hours of the lifts running today
+    snow_url: https://www.kitzsteinhorn.at/en/service/information/weather-webcams
+    parser: kitzsteinhorn
     enabled: true
 
   # ======================================================================== North America

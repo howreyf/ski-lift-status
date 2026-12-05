@@ -1,0 +1,1599 @@
+{
+ "lifts": [
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Panoramabahn",
+    "types": [
+     23
+    ],
+    "additional-info": {
+     "capacity": 1850,
+     "altitude-valley": 929,
+     "altitude-mountain": 1978
+    },
+    "oid": "97432",
+    "status": "open",
+    "id": "97432",
+    "subtitle": "Mono-cable gondola",
+    "searchdesc": "8-ppl. monocable gondola lift",
+    "clients-sub-id": 23
+   },
+   "number": null,
+   "type": 23,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97432",
+   "subtitle": "Mono-cable gondola",
+   "searchdesc": "8-ppl. monocable gondola lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Langwiedbahn",
+    "types": [
+     25
+    ],
+    "additional-info": {
+     "capacity": 2200,
+     "altitude-valley": 1976,
+     "altitude-mountain": 2453
+    },
+    "oid": "97433",
+    "status": "open",
+    "id": "97433",
+    "subtitle": "4-person chairlift",
+    "searchdesc": "4-ppl. chairlift with weather protection covers",
+    "clients-sub-id": 25
+   },
+   "number": null,
+   "type": 25,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97433",
+   "subtitle": "4-person chairlift",
+   "searchdesc": "4-ppl. chairlift with weather protection covers"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Gletscherjet 2",
+    "types": [
+     23
+    ],
+    "additional-info": {
+     "capacity": 3440,
+     "altitude-valley": 1979,
+     "altitude-mountain": 2453
+    },
+    "oid": "97434",
+    "status": "open",
+    "id": "97434",
+    "subtitle": "Mono-cable gondola",
+    "searchdesc": "15-ppl. monocable gondola lift",
+    "clients-sub-id": 23
+   },
+   "number": null,
+   "type": 23,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97434",
+   "subtitle": "Mono-cable gondola",
+   "searchdesc": "15-ppl. monocable gondola lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Gletschershuttle",
+    "types": [
+     15
+    ],
+    "oid": "97435",
+    "status": "open",
+    "id": "97435",
+    "subtitle": "Funicular",
+    "searchdesc": "Altitude valley: 2.928 m Altitude mountain: 3.029 m Capacity: 500 pers./h Above-ground funicular",
+    "clients-sub-id": 15
+   },
+   "number": null,
+   "type": 15,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97435",
+   "subtitle": "Funicular",
+   "searchdesc": "Altitude valley: 2.928 m Altitude mountain: 3.029 m Capacity: 500 pers./h Above-ground funicular"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Sonnenkarbahn 1",
+    "types": [
+     30
+    ],
+    "additional-info": {
+     "capacity": 3000,
+     "altitude-valley": 2414,
+     "altitude-mountain": 2673
+    },
+    "oid": "97436",
+    "status": "open",
+    "id": "97436",
+    "subtitle": "6-person chairlift",
+    "searchdesc": "6-ppl. chairlift with weather protection covers",
+    "clients-sub-id": 30
+   },
+   "number": null,
+   "type": 30,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97436",
+   "subtitle": "6-person chairlift",
+   "searchdesc": "6-ppl. chairlift with weather protection covers"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Sonnenkarbahn 2",
+    "types": [
+     13
+    ],
+    "additional-info": {
+     "capacity": 1440,
+     "altitude-valley": 2414,
+     "altitude-mountain": 2611
+    },
+    "oid": "97437",
+    "status": "closed",
+    "id": "97437",
+    "subtitle": "2-person chairlift",
+    "searchdesc": "2-ppl. chairlift",
+    "clients-sub-id": 13
+   },
+   "number": null,
+   "type": 13,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_97437",
+   "subtitle": "2-person chairlift",
+   "searchdesc": "2-ppl. chairlift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Kristallbahn",
+    "types": [
+     30
+    ],
+    "additional-info": {
+     "capacity": 2600,
+     "altitude-valley": 2265,
+     "altitude-mountain": 2678
+    },
+    "oid": "97439",
+    "status": "open",
+    "id": "97439",
+    "subtitle": "6-person chairlift",
+    "searchdesc": "6-ppl. chairlift with weather protection covers & heated chairs",
+    "clients-sub-id": 30
+   },
+   "number": null,
+   "type": 30,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97439",
+   "subtitle": "6-person chairlift",
+   "searchdesc": "6-ppl. chairlift with weather protection covers & heated chairs"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Magnetköpfllift",
+    "types": [
+     31
+    ],
+    "additional-info": {
+     "capacity": 1193,
+     "altitude-valley": 2850,
+     "altitude-mountain": 2913
+    },
+    "oid": "97440",
+    "status": "open",
+    "id": "97440",
+    "subtitle": "Ski lift",
+    "searchdesc": "Drag lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97440",
+   "subtitle": "Ski lift",
+   "searchdesc": "Drag lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Schneehasenlift",
+    "types": [
+     31
+    ],
+    "additional-info": {
+     "capacity": 830,
+     "altitude-valley": 2600,
+     "altitude-mountain": 2650
+    },
+    "oid": "97441",
+    "status": "open",
+    "id": "97441",
+    "subtitle": "Ski lift",
+    "searchdesc": "Drag lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97441",
+   "subtitle": "Ski lift",
+   "searchdesc": "Drag lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Kitzlift 1",
+    "types": [
+     31
+    ],
+    "additional-info": {
+     "capacity": 2360,
+     "altitude-valley": 2622,
+     "altitude-mountain": 2921
+    },
+    "oid": "97442",
+    "status": "open",
+    "id": "97442",
+    "subtitle": "Ski lift",
+    "searchdesc": "Double drag lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97442",
+   "subtitle": "Ski lift",
+   "searchdesc": "Double drag lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Kitzlift 2",
+    "types": [
+     31
+    ],
+    "additional-info": {
+     "capacity": 2360,
+     "altitude-valley": 2622,
+     "altitude-mountain": 2921
+    },
+    "oid": "97443",
+    "status": "open",
+    "id": "97443",
+    "subtitle": "Ski lift",
+    "searchdesc": "Double drag lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97443",
+   "subtitle": "Ski lift",
+   "searchdesc": "Double drag lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Maurerlift",
+    "types": [
+     31
+    ],
+    "additional-info": {
+     "capacity": 1200,
+     "altitude-valley": 2627,
+     "altitude-mountain": 2875
+    },
+    "oid": "97444",
+    "status": "closed",
+    "id": "97444",
+    "subtitle": "Ski lift",
+    "searchdesc": "Drag lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_97444",
+   "subtitle": "Ski lift",
+   "searchdesc": "Drag lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Maisilifte",
+    "types": [
+     31
+    ],
+    "additional-info": {
+     "capacity": 663,
+     "altitude-valley": 1108,
+     "altitude-mountain": 1175
+    },
+    "oid": "97445",
+    "status": "closed",
+    "id": "97445",
+    "subtitle": "Ski lift",
+    "searchdesc": "Button lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_97445",
+   "subtitle": "Ski lift",
+   "searchdesc": "Button lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Almbahn",
+    "types": [
+     30
+    ],
+    "additional-info": {
+     "capacity": 2000,
+     "altitude-valley": 1125,
+     "altitude-mountain": 1733
+    },
+    "oid": "97446",
+    "status": "closed",
+    "id": "97446",
+    "subtitle": "6-person chairlift",
+    "searchdesc": "6-ppl. chairlift with weather protection covers",
+    "clients-sub-id": 30
+   },
+   "number": null,
+   "type": 30,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_97446",
+   "subtitle": "6-person chairlift",
+   "searchdesc": "6-ppl. chairlift with weather protection covers"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Lechnerberglifte",
+    "types": [
+     31
+    ],
+    "additional-info": {
+     "capacity": 1440,
+     "altitude-valley": 770,
+     "altitude-mountain": 835
+    },
+    "oid": "97447",
+    "status": "closed",
+    "id": "97447",
+    "subtitle": "Ski lift",
+    "searchdesc": "Double button lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_97447",
+   "subtitle": "Ski lift",
+   "searchdesc": "Double button lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Gletscherjet 3",
+    "types": [
+     20
+    ],
+    "additional-info": {
+     "capacity": 3600,
+     "altitude-valley": 2448,
+     "altitude-mountain": 2628
+    },
+    "oid": "97486",
+    "status": "open",
+    "id": "97486",
+    "subtitle": "Chairlift/cable car",
+    "searchdesc": "Combined 10-ppl. gondola lift and 8-ppl. chairlift (chairlift with heated seats)",
+    "clients-sub-id": 20
+   },
+   "number": null,
+   "type": 20,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97486",
+   "subtitle": "Chairlift/cable car",
+   "searchdesc": "Combined 10-ppl. gondola lift and 8-ppl. chairlift (chairlift with heated seats)"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Gletscherjet 4",
+    "types": [
+     23
+    ],
+    "additional-info": {
+     "capacity": 3326,
+     "altitude-valley": 2628,
+     "altitude-mountain": 2926
+    },
+    "oid": "97487",
+    "status": "open",
+    "id": "97487",
+    "subtitle": "Mono-cable gondola",
+    "searchdesc": "10-ppl. gondola lift",
+    "clients-sub-id": 23
+   },
+   "number": null,
+   "type": 23,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97487",
+   "subtitle": "Mono-cable gondola",
+   "searchdesc": "10-ppl. gondola lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Gletscherjet 1",
+    "types": [
+     17
+    ],
+    "additional-info": {
+     "capacity": 2660,
+     "altitude-valley": 911,
+     "altitude-mountain": 1978
+    },
+    "oid": "97488",
+    "status": "open",
+    "id": "97488",
+    "subtitle": "Funitel",
+    "searchdesc": "24-ppl. double monocable gondola lift",
+    "clients-sub-id": 17
+   },
+   "number": null,
+   "type": 17,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97488",
+   "subtitle": "Funitel",
+   "searchdesc": "24-ppl. double monocable gondola lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Schmiedingerbahn",
+    "types": [
+     1
+    ],
+    "additional-info": {
+     "capacity": 2900,
+     "altitude-valley": 2530,
+     "altitude-mountain": 2775
+    },
+    "oid": "97491",
+    "status": "closed",
+    "id": "97491",
+    "subtitle": "8-person chairlift",
+    "searchdesc": "8-ppl. chairlift w/ weather protection covers & heated chairs",
+    "clients-sub-id": 1
+   },
+   "number": null,
+   "type": 1,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_97491",
+   "subtitle": "8-person chairlift",
+   "searchdesc": "8-ppl. chairlift w/ weather protection covers & heated chairs"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "MK Maiskogelbahn",
+    "types": [
+     23
+    ],
+    "additional-info": {
+     "capacity": 2800,
+     "altitude-valley": 768,
+     "altitude-mountain": 1570
+    },
+    "oid": "97496",
+    "status": "open",
+    "id": "97496",
+    "subtitle": "Mono-cable gondola",
+    "searchdesc": "10-ppl. monocable gondola lift",
+    "clients-sub-id": 23
+   },
+   "number": null,
+   "type": 23,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97496",
+   "subtitle": "Mono-cable gondola",
+   "searchdesc": "10-ppl. monocable gondola lift"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "3K K-onnection",
+    "types": [
+     32
+    ],
+    "additional-info": {
+     "capacity": 2700,
+     "altitude-valley": 1570,
+     "altitude-mountain": 1975
+    },
+    "oid": "97499",
+    "status": "open",
+    "id": "97499",
+    "subtitle": "3S cableway",
+    "searchdesc": "32-ppl. tricable gondola lift",
+    "clients-sub-id": 32
+   },
+   "number": null,
+   "type": 32,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97499",
+   "subtitle": "3S cableway",
+   "searchdesc": "32-ppl. tricable gondola lift"
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Lechnerberglift 2",
+    "types": [
+     31
+    ],
+    "oid": "97503",
+    "status": "closed",
+    "id": "97503",
+    "subtitle": "Ski lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_97503",
+   "subtitle": "Ski lift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "Gipfelbahn",
+    "types": [
+     2
+    ],
+    "additional-info": {
+     "capacity": 480,
+     "altitude-valley": 2452,
+     "altitude-mountain": 3029
+    },
+    "oid": "97621",
+    "status": "open",
+    "id": "97621",
+    "subtitle": "Gondola lift",
+    "searchdesc": "Kabinenbahn (48 Personen)",
+    "clients-sub-id": 2
+   },
+   "number": null,
+   "type": 2,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_97621",
+   "subtitle": "Gondola lift",
+   "searchdesc": "Kabinenbahn (48 Personen)"
+  }
+ ],
+ "slopes": [
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "1 Alpincenterpiste",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97448",
+    "status": "open",
+    "id": "97448",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97448",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "1a Magnetköpflpiste",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97449",
+    "status": "open",
+    "id": "97449",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97449",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "difficult",
+    "title": "2 Gletscherseepiste",
+    "types": [
+     382,
+     422
+    ],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "97450",
+    "status": "closed",
+    "id": "97450",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": null,
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97450",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "difficult",
+    "title": "3a Schmiedingerpiste 1",
+    "types": [
+     382,
+     422
+    ],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "97451",
+    "status": "closed",
+    "id": "97451",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": null,
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97451",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "3b Schmiedingerpiste 2",
+    "types": [
+     419,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "97452",
+    "status": "closed",
+    "id": "97452",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97452",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "4a Gletscherpiste 1",
+    "types": [
+     419,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "97453",
+    "status": "open",
+    "id": "97453",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97453",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "4b Gletscherpiste 2",
+    "types": [
+     419,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "97454",
+    "status": "open",
+    "id": "97454",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97454",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "4c Gletscherpiste 3",
+    "types": [
+     419,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "97455",
+    "status": "open",
+    "id": "97455",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97455",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "difficult",
+    "title": "5a Maurerpiste 1",
+    "types": [
+     382,
+     422
+    ],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "97456",
+    "status": "closed",
+    "id": "97456",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": null,
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97456",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "difficult",
+    "title": "5b Maurerpiste 2",
+    "types": [
+     382,
+     422
+    ],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "97457",
+    "status": "closed",
+    "id": "97457",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": null,
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97457",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "7 Schmiedingerschwung",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97458",
+    "status": "open",
+    "id": "97458",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97458",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "8a Sonnenkarpiste 1",
+    "types": [
+     419,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "97459",
+    "status": "closed",
+    "id": "97459",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97459",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "8b Sonnenkarpiste 2",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97460",
+    "status": "open",
+    "id": "97460",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97460",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "9 Nordkarpiste",
+    "types": [
+     419,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "97461",
+    "status": "closed",
+    "id": "97461",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97461",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "10 Rettenwandpiste 1",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97462",
+    "status": "closed",
+    "id": "97462",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97462",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "11 Langwiedpiste",
+    "types": [
+     419,
+     382
+    ],
+    "additional-info": {
+     "ascent": 9,
+     "descent": 9,
+     "difficulty": "medium"
+    },
+    "oid": "97463",
+    "status": "open",
+    "id": "97463",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97463",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "12 Kristallpiste",
+    "types": [
+     419,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "97464",
+    "status": "open",
+    "id": "97464",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97464",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "13 Krefelderpiste",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97465",
+    "status": "open",
+    "id": "97465",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97465",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "title": "X1 ICE AGE",
+    "types": [
+     391
+    ],
+    "oid": "97466",
+    "status": "closed",
+    "id": "97466",
+    "subtitle": "Ski routes",
+    "searchdesc": "Start: Gletschershuttle valley station Finish: Sonnenkarbahn valley stations Length: 2,000 meters Vertical drop: 600 meters Difficulty level: medium Facts: Runs underneath the Gipfelbahn over the",
+    "clients-sub-id": 2617
+   },
+   "number": null,
+   "type": 2617,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97466",
+   "subtitle": "Ski routes",
+   "searchdesc": "Start: Gletschershuttle valley station Finish: Sonnenkarbahn valley stations Length: 2,000 meters Vertical drop: 600 meters Difficulty level: medium Facts: Runs underneath the Gipfelbahn over the"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "title": "X2 WEST SIDE STORY",
+    "types": [
+     391
+    ],
+    "oid": "97467",
+    "status": "closed",
+    "id": "97467",
+    "subtitle": "Ski routes",
+    "searchdesc": "Start: Kristallbahn top station Finish: Langwiedbahn valley station Length: 2,800 meters Vertical drop: 700 meters Difficulty level: expert Facts: Longest and most western situated freeride route",
+    "clients-sub-id": 2617
+   },
+   "number": null,
+   "type": 2617,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97467",
+   "subtitle": "Ski routes",
+   "searchdesc": "Start: Kristallbahn top station Finish: Langwiedbahn valley station Length: 2,800 meters Vertical drop: 700 meters Difficulty level: expert Facts: Longest and most western situated freeride route"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "title": "X3 LEFT WING",
+    "types": [
+     391
+    ],
+    "oid": "97468",
+    "status": "closed",
+    "id": "97468",
+    "subtitle": "Ski routes",
+    "searchdesc": "Start: Gletscherjet 2 / Langwiedbahn top station Ziel: Langwiedbahn valley station Length: 1,800 meters Vertical drop: 500 meters Difficutly level: medium Pay attention when crossing the regular",
+    "clients-sub-id": 2617
+   },
+   "number": null,
+   "type": 2617,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97468",
+   "subtitle": "Ski routes",
+   "searchdesc": "Start: Gletscherjet 2 / Langwiedbahn top station Ziel: Langwiedbahn valley station Length: 1,800 meters Vertical drop: 500 meters Difficutly level: medium Pay attention when crossing the regular"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "title": "X4 JUMP RUN",
+    "types": [
+     391
+    ],
+    "oid": "97469",
+    "status": "closed",
+    "id": "97469",
+    "subtitle": "Ski routes",
+    "searchdesc": "Start: Piste 12, lower section Finish: Langwiedbahn valley station Length: 1,300 meters Vertical drop: 400 meters Difficulty level: expert Facts: numerous cliffs, natural kickers, high fun factor",
+    "clients-sub-id": 2617
+   },
+   "number": null,
+   "type": 2617,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97469",
+   "subtitle": "Ski routes",
+   "searchdesc": "Start: Piste 12, lower section Finish: Langwiedbahn valley station Length: 1,300 meters Vertical drop: 400 meters Difficulty level: expert Facts: numerous cliffs, natural kickers, high fun factor"
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "title": "X5 PIPE LINE",
+    "types": [
+     391
+    ],
+    "oid": "97470",
+    "status": "closed",
+    "id": "97470",
+    "subtitle": "Ski routes",
+    "searchdesc": "Start: FREERIDE INFO BASE, Alpincenter Finish: Langwiedbahn valley station Length: 1,000 meters Vertical drop: 250 meters Difficulty level: medium Facts: natural pipes, bumpy terrain",
+    "clients-sub-id": 2617
+   },
+   "number": null,
+   "type": 2617,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97470",
+   "subtitle": "Ski routes",
+   "searchdesc": "Start: FREERIDE INFO BASE, Alpincenter Finish: Langwiedbahn valley station Length: 1,000 meters Vertical drop: 250 meters Difficulty level: medium Facts: natural pipes, bumpy terrain"
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "6 Easy Run",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97479",
+    "status": "open",
+    "id": "97479",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97479",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "difficult",
+    "title": "14 Black Mamba",
+    "types": [
+     382,
+     422
+    ],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "97480",
+    "status": "closed",
+    "id": "97480",
+    "subtitle": "Slopes, Difficult",
+    "searchdesc": "This black piste is THE challenge at the Kitzsteinhorn The \"Black Mamba\" winds its way to the Langwiedboden like a poisonous snake. Poisonous because the narrow Piste No. 14 with a gradient of 63",
+    "clients-sub-id": 2616
+   },
+   "number": null,
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97480",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": "This black piste is THE challenge at the Kitzsteinhorn The \"Black Mamba\" winds its way to the Langwiedboden like a poisonous snake. Poisonous because the narrow Piste No. 14 with a gradient of 63"
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "difficult",
+    "title": "30 Schermer Steilhang",
+    "types": [
+     382,
+     422
+    ],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "97481",
+    "status": "closed",
+    "id": "97481",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": null,
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97481",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "31 Familienabfahrt",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97482",
+    "status": "closed",
+    "id": "97482",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97482",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "32 Sauloch - Trainingspiste",
+    "types": [
+     419,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "97483",
+    "status": "closed",
+    "id": "97483",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97483",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "33 Schaufelberg Abfahrt",
+    "types": [
+     417,
+     560,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97484",
+    "status": "closed",
+    "id": "97484",
+    "subtitle": "Slopes, Easy, Valley run",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97484",
+   "subtitle": "Slopes, Easy, Valley run",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "34 Übungspiste Maisi",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97485",
+    "status": "closed",
+    "id": "97485",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97485",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "15 Schneehasenpiste",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97489",
+    "status": "open",
+    "id": "97489",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_97489",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "easy",
+    "title": "40 Lechnerbergpiste",
+    "types": [
+     417,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "97490",
+    "status": "closed",
+    "id": "97490",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": null,
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97490",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "10a Rettenwandpiste 2",
+    "types": [
+     419,
+     382
+    ],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "97492",
+    "status": "closed",
+    "id": "97492",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_97492",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  }
+ ],
+ "lastUpdate": "2026-12-05T10:37:47"
+}

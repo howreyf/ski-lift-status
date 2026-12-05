@@ -225,6 +225,12 @@ def scrape_resort(resort: dict, html_override: str | None = None, now: datetime 
         # failure here fails the resort.
         if resort.get("status_url") and html_override is None:
             parser.apply_status(parsed, fetch_once(resort["status_url"], method, None), resort.get("options") or {})
+        # Lift hours on another page (hours_url): the parser's apply_hours adds them. Optional.
+        if resort.get("hours_url") and html_override is None:
+            try:
+                parser.apply_hours(parsed, fetch_once(resort["hours_url"], method, resort["url"]), resort.get("options") or {})
+            except Exception as e:
+                print(f"  hours page failed ({type(e).__name__}: {e}); recording without hours")
         if resort.get("snow_url") and html_override is None:
             try:
                 # snow_post: send this form body (POST) instead of a GET; snow_fetch: html/browser
