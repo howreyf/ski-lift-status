@@ -88,13 +88,20 @@ def fetch(url: str, method: str = "html", referer: str | None = None, data: str 
 
 
 def _fetch_with_browser(url: str) -> str:
-    from playwright.sync_api import sync_playwright  # imported only when needed
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright  # only when needed
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
         try:
             page = browser.new_page(user_agent=USER_AGENT)
-            page.goto(url, wait_until="networkidle", timeout=TIMEOUT_SECONDS * 1000)
+            try:
+                page.goto(url, wait_until="networkidle", timeout=TIMEOUT_SECONDS * 1000)
+            except PlaywrightTimeout:
+                # Some pages never go quiet (trackers, live widgets: Dolomiti Superski's, on
+                # GitHub's machines). If the page itself has loaded, use what's there; the
+                # parser still fails if the data isn't in it.
+                page.wait_for_load_state("load", timeout=10_000)
+                page.wait_for_timeout(3_000)
             return page.content()
         finally:
             browser.close()
