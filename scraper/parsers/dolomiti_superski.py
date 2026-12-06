@@ -92,4 +92,7 @@ def parse_snow(html: str, options: dict) -> dict:
         m = re.match(r"(\d+)\s*cm\s*[–-]\s*(\w+)", clean_text(p.get_text(" ")))
         if m:
             depths[m.group(2).lower()] = to_number(m.group(1))
+    # Cortina shows "0 cm" on the mountain and in the valley with slopes open: not reported.
+    if not any(depths.values()):
+        return {"snow_depth_cm": None}
     return {"snow_depth_cm": depths.get("mountain", depths.get("valley"))}

@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-06T08:32:17+00:00",
- "last_checked": "2026-12-06T08:32:17+00:00",
+ "last_updated": "2026-12-06T08:39:57+00:00",
+ "last_checked": "2026-12-06T08:39:57+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -585,6 +585,52 @@
     "base": 1236
    }
   },
+  "alta-badia": {
+   "name": "Alta Badia",
+   "region": "South Tyrol",
+   "country": "Italy",
+   "group": "europe",
+   "timezone": "Europe/Rome",
+   "source_url": "https://www.dolomitisuperski.com/en/live-info/lifts/alta-badia",
+   "website": "https://www.altabadia.org/en/",
+   "webcams": "https://www.altabadia.org/en/alta-badia-webcam",
+   "map": {
+    "type": "page",
+    "url": "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski/map-for-alta-badia",
+    "note": "Dolomiti Superski's map of Alta Badia"
+   },
+   "location": {
+    "lat": 46.57,
+    "lon": 11.89
+   },
+   "elevation_m": {
+    "summit": 2778,
+    "base": 1324
+   }
+  },
+  "cortina-d-ampezzo": {
+   "name": "Cortina d'Ampezzo",
+   "region": "Veneto",
+   "country": "Italy",
+   "group": "europe",
+   "timezone": "Europe/Rome",
+   "source_url": "https://www.dolomitisuperski.com/en/live-info/lifts/cortina-d-ampezzo",
+   "website": "https://www.dolomiti.org/en/cortina/",
+   "webcams": "https://cortina.dolomiti.org/en/winter/info/webcam/",
+   "map": {
+    "type": "page",
+    "url": "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski/map-for-cortina-d-ampezzo",
+    "note": "Dolomiti Superski's map of Cortina d'Ampezzo"
+   },
+   "location": {
+    "lat": 46.54,
+    "lon": 12.14
+   },
+   "elevation_m": {
+    "summit": 2930,
+    "base": 1224
+   }
+  },
   "livigno": {
    "name": "Livigno",
    "region": "Lombardy",
@@ -675,6 +721,29 @@
    "elevation_m": {
     "summit": 3029,
     "base": 768
+   }
+  },
+  "obertauern": {
+   "name": "Obertauern",
+   "region": "Salzburg",
+   "country": "Austria",
+   "group": "europe",
+   "timezone": "Europe/Vienna",
+   "source_url": "https://www.obertauern.com/en/winter/lift-systems.html",
+   "website": "https://www.obertauern.com/en/",
+   "webcams": "https://www.obertauern.com/en/winter/service-info/webcams.html",
+   "map": {
+    "type": "page",
+    "url": "https://www.obertauern.com/en/winter/ski-resort/slope-map.html",
+    "note": "Slope map"
+   },
+   "location": {
+    "lat": 47.25,
+    "lon": 13.56
+   },
+   "elevation_m": {
+    "summit": 2313,
+    "base": 1630
    }
   },
   "big-sky": {
@@ -1478,6 +1547,69 @@
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
      "days_recorded": 2
+    },
+    "obertauern": {
+     "lifts_total": 26,
+     "runs_total": 86,
+     "snow_depth_max_cm": 55,
+     "snow_depth_max_date": "2026-12-06",
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": 55.0,
+     "new_snow_min_cm": 0,
+     "new_snow_max_cm": 0,
+     "new_snow_mean_cm": 0.0,
+     "days_recorded": 1
+    },
+    "alta-badia": {
+     "lifts_total": 53,
+     "runs_total": 106,
+     "snow_depth_max_cm": 45,
+     "snow_depth_max_date": "2026-12-06",
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": 45.0,
+     "new_snow_min_cm": null,
+     "new_snow_max_cm": null,
+     "new_snow_mean_cm": null,
+     "days_recorded": 1
+    },
+    "cortina-d-ampezzo": {
+     "lifts_total": 33,
+     "runs_total": 85,
+     "snow_depth_max_cm": null,
+     "snow_depth_max_date": null,
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": null,
+     "new_snow_min_cm": null,
+     "new_snow_max_cm": null,
+     "new_snow_mean_cm": null,
+     "days_recorded": 1
     }
    },
    "files": {

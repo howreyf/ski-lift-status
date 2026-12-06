@@ -54,10 +54,13 @@ EXPECTED = {
     # Europe
     "breuil-cervinia":  (14, 0, 0, 0, 34, 130, None, None),
     "val-gardena":      (79, 69, 0, 153, 181, 80, None, None),   # Dolomiti Superski, saved 2026-12-05
+    "alta-badia":       (53, 40, 0, 66, 106, 45, None, None),    # Dolomiti Superski, saved 2026-12-06
+    "cortina-d-ampezzo": (33, 15, 0, 17, 85, None, None, None),  # its page says 0 cm everywhere: not reported
     "livigno":          (32, 14, 0, None, None, 36, None, None),
     "zugspitze":        (8, 6, 0, 3, 12, 40, None, None),
     "zell-am-see-kaprun": (18, 7, 0, 9, 40, 60, None, None),
     "kitzsteinhorn": (23, 16, 0, 12, 33, 60, None, None),
+    "obertauern": (26, 22, 0, 38, 86, 55, 0, None),                 # Intermaps feed, saved 2026-12-06
     # North America
     "big-sky":          (40, 0, 0, 11, 318, 48, 8, None),
     "aspen-mountain":   (6, 0, 0, 4, 138, 33, 0, None),
@@ -218,6 +221,14 @@ class TestSpecificLifts(unittest.TestCase):
         levels = {r["name"]: r["level"] for r in runs}
         self.assertEqual((levels["Biancaneve"], levels["Campo Freina"]), ("Blue", "Red"))
         self.assertIn("Black", levels.values())
+
+    def test_obertauern_intermaps_feed(self):
+        lifts = self.lifts["obertauern"]
+        self.assertEqual((lifts["1 Zehnerkar"]["lift_type"], lifts["5 Seekarspitz"]["lift_type"],
+                          lifts["19 Übungslift"]["lift_type"], lifts["3 Plattenkar"]["lift_type"]),
+                         ("Gondola", "Eight", "Magic carpet", "Gondola"))
+        r = next(r for r in load_config() if r["id"] == "obertauern")
+        self.assertEqual(parse_fixture(r)["source_updated"][:16], "2026-12-06T09:06")
 
     def test_kitzsteinhorn_feed_hours_and_snow(self):
         lifts = self.lifts["kitzsteinhorn"]

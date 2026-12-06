@@ -475,6 +475,46 @@ resorts:
     parser: dolomiti_superski
     enabled: true
 
+  - id: alta-badia
+    name: Alta Badia
+    region: South Tyrol
+    country: Italy
+    group: europe
+    timezone: Europe/Rome
+    location: { lat: 46.57, lon: 11.89 }        # Corvara / La Villa
+    elevation: { base: 1324, summit: 2778 }    # metres (published range of the ski area)
+    steepness: { radius_km: 8 }   # Corvara, La Villa, San Cassiano, Colfosco (OpenStreetMap estimates)
+    website: https://www.altabadia.org/en/
+    webcams: https://www.altabadia.org/en/alta-badia-webcam
+    map: { type: page, url: "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski/map-for-alta-badia", note: "Dolomiti Superski's map of Alta Badia" }
+    # Dolomiti Superski's live info (behind a Cloudflare check: fetched with a browser)
+    url: https://www.dolomitisuperski.com/en/live-info/lifts/alta-badia
+    runs_url: https://www.dolomitisuperski.com/en/live-info/open-slopes/alta-badia
+    snow_url: https://www.dolomitisuperski.com/en/areas/alta-badia   # snow height: mountain
+    fetch: browser
+    parser: dolomiti_superski
+    enabled: true
+
+  - id: cortina-d-ampezzo
+    name: Cortina d'Ampezzo
+    region: Veneto
+    country: Italy
+    group: europe
+    timezone: Europe/Rome
+    location: { lat: 46.54, lon: 12.14 }
+    elevation: { base: 1224, summit: 2930 }    # metres (Cortina to the Tofane; sources differ on the top)
+    steepness: { radius_km: 10 }   # Tofane, Faloria-Cristallo, Cinque Torri-Lagazuoi (OpenStreetMap estimates)
+    website: https://www.dolomiti.org/en/cortina/
+    webcams: https://cortina.dolomiti.org/en/winter/info/webcam/
+    map: { type: page, url: "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski/map-for-cortina-d-ampezzo", note: "Dolomiti Superski's map of Cortina d'Ampezzo" }
+    # Dolomiti Superski's live info (behind a Cloudflare check: fetched with a browser)
+    url: https://www.dolomitisuperski.com/en/live-info/lifts/cortina-d-ampezzo
+    runs_url: https://www.dolomitisuperski.com/en/live-info/open-slopes/cortina-d-ampezzo
+    snow_url: https://www.dolomitisuperski.com/en/areas/cortina-d-ampezzo   # snow height: mountain
+    fetch: browser
+    parser: dolomiti_superski
+    enabled: true
+
   - id: livigno
     name: Livigno
     region: Lombardy
@@ -545,6 +585,23 @@ resorts:
     hours_url: https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times   # hours of the lifts running today
     snow_url: https://www.kitzsteinhorn.at/en/service/information/weather-webcams
     parser: kitzsteinhorn
+    enabled: true
+
+  - id: obertauern
+    name: Obertauern
+    region: Salzburg
+    country: Austria
+    group: europe
+    timezone: Europe/Vienna
+    location: { lat: 47.25, lon: 13.56 }
+    elevation: { base: 1630, summit: 2313 }   # metres (the resort's published range)
+    website: https://www.obertauern.com/en/
+    webcams: https://www.obertauern.com/en/winter/service-info/webcams.html
+    map: { type: page, url: "https://www.obertauern.com/en/winter/ski-resort/slope-map.html", note: "Slope map" }
+    url: https://www.obertauern.com/en/winter/lift-systems.html
+    data_url: https://winter.intermaps.com/obertauern/data?lang=en   # the slope map's feed: every lift and slope
+    snow_url: https://www.obertauern.com/marker-api.json   # the numbers obertauern.com shows (snow depth, new snow)
+    parser: obertauern
     enabled: true
 
   # ======================================================================== North America

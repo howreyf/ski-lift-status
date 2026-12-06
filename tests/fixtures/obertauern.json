@@ -1,0 +1,2935 @@
+{
+ "lifts": [
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "1 Zehnerkar",
+    "types": [],
+    "additional-info": {
+     "capacity": 2400,
+     "altitude-valley": 1668,
+     "altitude-mountain": 2196
+    },
+    "oid": "98779",
+    "status": "open",
+    "id": "98779",
+    "subtitle": "Mono-cable gondola",
+    "clients-sub-id": 23
+   },
+   "number": null,
+   "type": 23,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98779",
+   "subtitle": "Mono-cable gondola",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "2 Schaidberg",
+    "types": [],
+    "additional-info": {
+     "capacity": 3000,
+     "altitude-valley": 1631,
+     "altitude-mountain": 1970
+    },
+    "oid": "98780",
+    "status": "open",
+    "id": "98780",
+    "subtitle": "6-person chairlift",
+    "clients-sub-id": 30
+   },
+   "number": null,
+   "type": 30,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98780",
+   "subtitle": "6-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "4 Hundskogel",
+    "types": [],
+    "additional-info": {
+     "capacity": 2420,
+     "altitude-valley": 1793,
+     "altitude-mountain": 2142
+    },
+    "oid": "98781",
+    "status": "open",
+    "id": "98781",
+    "subtitle": "6-person chairlift",
+    "clients-sub-id": 30
+   },
+   "number": null,
+   "type": 30,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98781",
+   "subtitle": "6-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "6 Monte Flu",
+    "types": [],
+    "additional-info": {
+     "capacity": 1577,
+     "altitude-valley": 1730,
+     "altitude-mountain": 1839
+    },
+    "oid": "98782",
+    "status": "open",
+    "id": "98782",
+    "subtitle": "4-person chairlift",
+    "clients-sub-id": 25
+   },
+   "number": null,
+   "type": 25,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98782",
+   "subtitle": "4-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "7 Kehrkopf",
+    "types": [],
+    "additional-info": {
+     "capacity": 2000,
+     "altitude-valley": 1630,
+     "altitude-mountain": 1839
+    },
+    "oid": "98783",
+    "status": "open",
+    "id": "98783",
+    "subtitle": "4-person chairlift",
+    "clients-sub-id": 25
+   },
+   "number": null,
+   "type": 25,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98783",
+   "subtitle": "4-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "8 Grünwaldkopf",
+    "types": [],
+    "additional-info": {
+     "capacity": 3470,
+     "altitude-valley": 1665,
+     "altitude-mountain": 1970
+    },
+    "oid": "98784",
+    "status": "open",
+    "id": "98784",
+    "subtitle": "Chairlift/cable car",
+    "clients-sub-id": 20
+   },
+   "number": null,
+   "type": 20,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98784",
+   "subtitle": "Chairlift/cable car",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "9 Seekareck",
+    "types": [],
+    "additional-info": {
+     "capacity": 2000,
+     "altitude-valley": 1946,
+     "altitude-mountain": 2160
+    },
+    "oid": "98785",
+    "status": "open",
+    "id": "98785",
+    "subtitle": "4-person chairlift",
+    "clients-sub-id": 25
+   },
+   "number": null,
+   "type": 25,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98785",
+   "subtitle": "4-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "11 Schönalm",
+    "types": [],
+    "additional-info": {
+     "capacity": 2000,
+     "altitude-valley": 1791,
+     "altitude-mountain": 1992
+    },
+    "oid": "98786",
+    "status": "open",
+    "id": "98786",
+    "subtitle": "4-person chairlift",
+    "clients-sub-id": 25
+   },
+   "number": null,
+   "type": 25,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98786",
+   "subtitle": "4-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "12 Anger",
+    "types": [],
+    "additional-info": {
+     "capacity": 2000,
+     "altitude-valley": 1789,
+     "altitude-mountain": 1907
+    },
+    "oid": "98787",
+    "status": "open",
+    "id": "98787",
+    "subtitle": "4-person chairlift",
+    "clients-sub-id": 25
+   },
+   "number": null,
+   "type": 25,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98787",
+   "subtitle": "4-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "13 Achenrain",
+    "types": [],
+    "additional-info": {
+     "capacity": 2400,
+     "altitude-valley": 1638,
+     "altitude-mountain": 1848
+    },
+    "oid": "98788",
+    "status": "open",
+    "id": "98788",
+    "subtitle": "4-person chairlift",
+    "clients-sub-id": 25
+   },
+   "number": null,
+   "type": 25,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98788",
+   "subtitle": "4-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "14 Gamsleiten 1",
+    "types": [],
+    "additional-info": {
+     "capacity": 2500,
+     "altitude-valley": 1740,
+     "altitude-mountain": 1984
+    },
+    "oid": "98789",
+    "status": "open",
+    "id": "98789",
+    "subtitle": "6-person chairlift",
+    "clients-sub-id": 30
+   },
+   "number": null,
+   "type": 30,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98789",
+   "subtitle": "6-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "15 Sonnenlift 1",
+    "types": [],
+    "additional-info": {
+     "capacity": 1441,
+     "altitude-valley": 1669,
+     "altitude-mountain": 1907
+    },
+    "oid": "98790",
+    "status": "open",
+    "id": "98790",
+    "subtitle": "2-person chairlift",
+    "clients-sub-id": 13
+   },
+   "number": null,
+   "type": 13,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98790",
+   "subtitle": "2-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "16 Zentral",
+    "types": [],
+    "additional-info": {
+     "capacity": 2400,
+     "altitude-valley": 1736,
+     "altitude-mountain": 1997
+    },
+    "oid": "98791",
+    "status": "open",
+    "id": "98791",
+    "subtitle": "4-person chairlift",
+    "clients-sub-id": 25
+   },
+   "number": null,
+   "type": 25,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98791",
+   "subtitle": "4-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "17 Pernerlift",
+    "types": [],
+    "additional-info": {
+     "capacity": 710,
+     "altitude-valley": 1740,
+     "altitude-mountain": 1771
+    },
+    "oid": "98792",
+    "status": "open",
+    "id": "98792",
+    "subtitle": "Ski lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98792",
+   "subtitle": "Ski lift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "18 Edelweiß",
+    "types": [],
+    "additional-info": {
+     "capacity": 2200,
+     "altitude-valley": 1670,
+     "altitude-mountain": 1874
+    },
+    "oid": "98793",
+    "status": "open",
+    "id": "98793",
+    "subtitle": "4-person chairlift",
+    "clients-sub-id": 25
+   },
+   "number": null,
+   "type": 25,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98793",
+   "subtitle": "4-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "20 Gamskarlift",
+    "types": [],
+    "additional-info": {
+     "capacity": 1000,
+     "altitude-valley": 1935,
+     "altitude-mountain": 2030
+    },
+    "oid": "98794",
+    "status": "closed",
+    "id": "98794",
+    "subtitle": "Ski lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_98794",
+   "subtitle": "Ski lift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "21 Kringsalm",
+    "types": [],
+    "additional-info": {
+     "capacity": 2200,
+     "altitude-valley": 1808,
+     "altitude-mountain": 2025
+    },
+    "oid": "98795",
+    "status": "open",
+    "id": "98795",
+    "subtitle": "6-person chairlift",
+    "clients-sub-id": 30
+   },
+   "number": null,
+   "type": 30,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98795",
+   "subtitle": "6-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "22 Hochalm",
+    "types": [],
+    "additional-info": {
+     "capacity": 2600,
+     "altitude-valley": 1946,
+     "altitude-mountain": 2036
+    },
+    "oid": "98796",
+    "status": "open",
+    "id": "98796",
+    "subtitle": "6-person chairlift",
+    "clients-sub-id": 30
+   },
+   "number": null,
+   "type": 30,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98796",
+   "subtitle": "6-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "23 Sonnenlift 3",
+    "types": [],
+    "additional-info": {
+     "capacity": 880,
+     "altitude-valley": 1738,
+     "altitude-mountain": 1810
+    },
+    "oid": "98797",
+    "status": "closed",
+    "id": "98797",
+    "subtitle": "Ski lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_98797",
+   "subtitle": "Ski lift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "24 Schrotteralmlift",
+    "types": [],
+    "additional-info": {
+     "capacity": 650,
+     "altitude-valley": 1630,
+     "altitude-mountain": 1680
+    },
+    "oid": "98798",
+    "status": "closed",
+    "id": "98798",
+    "subtitle": "Ski lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_98798",
+   "subtitle": "Ski lift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "25 Kirchbühellift",
+    "types": [],
+    "additional-info": {
+     "capacity": 1100,
+     "altitude-valley": 1672,
+     "altitude-mountain": 1747
+    },
+    "oid": "98799",
+    "status": "open",
+    "id": "98799",
+    "subtitle": "Ski lift",
+    "clients-sub-id": 31
+   },
+   "number": null,
+   "type": 31,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98799",
+   "subtitle": "Ski lift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "26 Gamsleiten 2",
+    "types": [],
+    "additional-info": {
+     "capacity": 1400,
+     "altitude-valley": 1951,
+     "altitude-mountain": 2313
+    },
+    "oid": "98800",
+    "status": "closed",
+    "id": "98800",
+    "subtitle": "2-person chairlift",
+    "clients-sub-id": 13
+   },
+   "number": null,
+   "type": 13,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "L_98800",
+   "subtitle": "2-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "10 Panorama",
+    "types": [],
+    "additional-info": {
+     "capacity": 2600,
+     "altitude-valley": 1943,
+     "altitude-mountain": 2204
+    },
+    "oid": "98896",
+    "status": "open",
+    "id": "98896",
+    "subtitle": "6-person chairlift",
+    "clients-sub-id": 30
+   },
+   "number": null,
+   "type": 30,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98896",
+   "subtitle": "6-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "5 Seekarspitz",
+    "types": [],
+    "additional-info": {
+     "capacity": 2600,
+     "altitude-valley": 1807,
+     "altitude-mountain": 2204
+    },
+    "oid": "98900",
+    "status": "open",
+    "id": "98900",
+    "subtitle": "8-person chairlift",
+    "clients-sub-id": 1
+   },
+   "number": null,
+   "type": 1,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98900",
+   "subtitle": "8-person chairlift",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "3 Plattenkar",
+    "types": [],
+    "additional-info": {
+     "capacity": 3630,
+     "altitude-valley": 1664,
+     "altitude-mountain": 2047
+    },
+    "oid": "98905",
+    "status": "open",
+    "id": "98905",
+    "subtitle": "Chairlift/cable car",
+    "clients-sub-id": 20
+   },
+   "number": null,
+   "type": 20,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98905",
+   "subtitle": "Chairlift/cable car",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "desc": "yes",
+    "warning-messages": [],
+    "lynx-type": "lift",
+    "title": "19 Übungslift",
+    "types": [],
+    "additional-info": {
+     "capacity": 500,
+     "altitude-valley": 1652,
+     "altitude-mountain": 1680
+    },
+    "oid": "98907",
+    "status": "open",
+    "id": "98907",
+    "subtitle": "Magic carpet",
+    "clients-sub-id": 21
+   },
+   "number": null,
+   "type": 21,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "L_98907",
+   "subtitle": "Magic carpet",
+   "searchdesc": null
+  }
+ ],
+ "slopes": [
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "1a",
+    "difficulty": "easy",
+    "title": "1a Zehnerkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98801",
+    "status": "open",
+    "id": "98801",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "1a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98801",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "1b",
+    "difficulty": "medium",
+    "title": "1b Zehnerkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98802",
+    "status": "closed",
+    "id": "98802",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "1b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98802",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "1c",
+    "difficulty": "medium",
+    "title": "1c Zehnerkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98803",
+    "status": "closed",
+    "id": "98803",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "1c",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98803",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "1d",
+    "difficulty": "medium",
+    "title": "1d Zehnerkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98804",
+    "status": "closed",
+    "id": "98804",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "1d",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98804",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "1e",
+    "difficulty": "medium",
+    "title": "1e Zehnerkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98805",
+    "status": "closed",
+    "id": "98805",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "1e",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98805",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "2a",
+    "difficulty": "difficult",
+    "title": "2a Schaidberg",
+    "types": [],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "98806",
+    "status": "open",
+    "id": "98806",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": "2a",
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98806",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "2b",
+    "difficulty": "easy",
+    "title": "2b Schaidberg",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98807",
+    "status": "open",
+    "id": "98807",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "2b",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98807",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "2c",
+    "difficulty": "easy",
+    "title": "2c Schaidberg",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98808",
+    "status": "open",
+    "id": "98808",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "2c",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98808",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "2d",
+    "difficulty": "difficult",
+    "title": "2d Schaidberg",
+    "types": [],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "98809",
+    "status": "closed",
+    "id": "98809",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": "2d",
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98809",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "2e",
+    "difficulty": "difficult",
+    "title": "2e Schaidberg",
+    "types": [],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "98810",
+    "status": "open",
+    "id": "98810",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": "2e",
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98810",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "3a",
+    "difficulty": "medium",
+    "title": "3a Plattenkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98811",
+    "status": "open",
+    "id": "98811",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "3a",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98811",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "3b",
+    "difficulty": "easy",
+    "title": "3b Plattenkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98812",
+    "status": "open",
+    "id": "98812",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "3b",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98812",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "3c",
+    "difficulty": "medium",
+    "title": "3c Plattenkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98813",
+    "status": "closed",
+    "id": "98813",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "3c",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98813",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "3d",
+    "difficulty": "difficult",
+    "title": "3d Plattenkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "98814",
+    "status": "closed",
+    "id": "98814",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": "3d",
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98814",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "3e",
+    "difficulty": "difficult",
+    "title": "3e Plattenkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "98815",
+    "status": "closed",
+    "id": "98815",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": "3e",
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98815",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "3f",
+    "difficulty": "difficult",
+    "title": "3f Plattenkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "98816",
+    "status": "closed",
+    "id": "98816",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": "3f",
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98816",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "3g",
+    "difficulty": "easy",
+    "title": "3g Plattenkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98817",
+    "status": "closed",
+    "id": "98817",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "3g",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98817",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "4a",
+    "difficulty": "medium",
+    "title": "4a Hundskogel",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98818",
+    "status": "open",
+    "id": "98818",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "4a",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98818",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "4b",
+    "difficulty": "medium",
+    "title": "4b Hundskogel",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98819",
+    "status": "closed",
+    "id": "98819",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "4b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98819",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "4c",
+    "difficulty": "difficult",
+    "title": "4c Hundskogel",
+    "types": [],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "98820",
+    "status": "closed",
+    "id": "98820",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": "4c",
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98820",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "4d",
+    "title": "4d Hundskogel",
+    "types": [],
+    "oid": "98821",
+    "status": "closed",
+    "id": "98821",
+    "subtitle": "Ski routes",
+    "clients-sub-id": 2617
+   },
+   "number": "4d",
+   "type": 2617,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98821",
+   "subtitle": "Ski routes",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "4e",
+    "difficulty": "medium",
+    "title": "4e Hundskogel",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98822",
+    "status": "closed",
+    "id": "98822",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "4e",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98822",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "5a",
+    "difficulty": "medium",
+    "title": "5a Seekarspitz",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98823",
+    "status": "open",
+    "id": "98823",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "5a",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98823",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "5b",
+    "difficulty": "medium",
+    "title": "5b Seekarspitz",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98824",
+    "status": "open",
+    "id": "98824",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "5b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98824",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "5c",
+    "difficulty": "medium",
+    "title": "5c Seekarspitz",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98825",
+    "status": "open",
+    "id": "98825",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "5c",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98825",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "6a",
+    "difficulty": "easy",
+    "title": "6a Monte Flu",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98826",
+    "status": "open",
+    "id": "98826",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "6a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98826",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "6b",
+    "difficulty": "easy",
+    "title": "6b Monte Flu",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98827",
+    "status": "closed",
+    "id": "98827",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "6b",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98827",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "7a",
+    "difficulty": "easy",
+    "title": "7a Kehrkopf",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98828",
+    "status": "open",
+    "id": "98828",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "7a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98828",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "7b",
+    "difficulty": "easy",
+    "title": "7b Kehrkopf",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98829",
+    "status": "closed",
+    "id": "98829",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "7b",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98829",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "7c",
+    "difficulty": "easy",
+    "title": "7c Kehrkopf",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98830",
+    "status": "closed",
+    "id": "98830",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "7c",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98830",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "7d",
+    "difficulty": "easy",
+    "title": "7d Kehrkopf",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98831",
+    "status": "closed",
+    "id": "98831",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "7d",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98831",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "8a",
+    "difficulty": "easy",
+    "title": "8a Grünwaldkopf",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98832",
+    "status": "open",
+    "id": "98832",
+    "subtitle": "Slopes, Easy, Valley run",
+    "clients-sub-id": 2614
+   },
+   "number": "8a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98832",
+   "subtitle": "Slopes, Easy, Valley run",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "8b",
+    "difficulty": "medium",
+    "title": "8b Grünwaldkopf",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98833",
+    "status": "closed",
+    "id": "98833",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "8b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98833",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "8c",
+    "difficulty": "medium",
+    "title": "8c Grünwaldkopf",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98834",
+    "status": "closed",
+    "id": "98834",
+    "subtitle": "Slopes, Intermediate, Valley run",
+    "clients-sub-id": 2615
+   },
+   "number": "8c",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98834",
+   "subtitle": "Slopes, Intermediate, Valley run",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "8d",
+    "difficulty": "medium",
+    "title": "8d Grünwaldkopf",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98835",
+    "status": "closed",
+    "id": "98835",
+    "subtitle": "Slopes, Intermediate, Valley run",
+    "clients-sub-id": 2615
+   },
+   "number": "8d",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98835",
+   "subtitle": "Slopes, Intermediate, Valley run",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "8e",
+    "difficulty": "medium",
+    "title": "8e Grünwaldkopf",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98836",
+    "status": "closed",
+    "id": "98836",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "8e",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98836",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "9a",
+    "difficulty": "medium",
+    "title": "9a Seekareck",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98837",
+    "status": "closed",
+    "id": "98837",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "9a",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98837",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "9b",
+    "difficulty": "medium",
+    "title": "9b Seekareck",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98838",
+    "status": "open",
+    "id": "98838",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "9b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98838",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "9c",
+    "difficulty": "easy",
+    "title": "9c Seekareck",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98839",
+    "status": "closed",
+    "id": "98839",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "9c",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98839",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "9d",
+    "difficulty": "easy",
+    "title": "9d Seekareck",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98840",
+    "status": "closed",
+    "id": "98840",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "9d",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98840",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "10a",
+    "difficulty": "medium",
+    "title": "10a Panorama",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98841",
+    "status": "open",
+    "id": "98841",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "10a",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98841",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "10b",
+    "difficulty": "difficult",
+    "title": "10b Panorama",
+    "types": [],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "98842",
+    "status": "open",
+    "id": "98842",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": "10b",
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98842",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "10c",
+    "difficulty": "easy",
+    "title": "10c Panorama",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98843",
+    "status": "closed",
+    "id": "98843",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "10c",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98843",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "10d",
+    "difficulty": "easy",
+    "title": "10d Panorama",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98844",
+    "status": "closed",
+    "id": "98844",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "10d",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98844",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "11a",
+    "difficulty": "medium",
+    "title": "11a Schönalmbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98845",
+    "status": "open",
+    "id": "98845",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "11a",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98845",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "11b",
+    "difficulty": "medium",
+    "title": "11b Schönalmbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98846",
+    "status": "closed",
+    "id": "98846",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "11b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98846",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "11c",
+    "difficulty": "medium",
+    "title": "11c Schönalmbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98847",
+    "status": "closed",
+    "id": "98847",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "11c",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98847",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "12a",
+    "difficulty": "easy",
+    "title": "12a Angerbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98848",
+    "status": "open",
+    "id": "98848",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "12a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98848",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "13a",
+    "difficulty": "easy",
+    "title": "13a Achenrain",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98849",
+    "status": "open",
+    "id": "98849",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "13a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98849",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "13b",
+    "difficulty": "easy",
+    "title": "13b Achenrain",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98850",
+    "status": "closed",
+    "id": "98850",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "13b",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98850",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "13c",
+    "difficulty": "easy",
+    "title": "13c Achenrain",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98851",
+    "status": "open",
+    "id": "98851",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "13c",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98851",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "14a",
+    "difficulty": "easy",
+    "title": "14a Gamsleiten 1",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98852",
+    "status": "open",
+    "id": "98852",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "14a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98852",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "14b",
+    "difficulty": "medium",
+    "title": "14b Gamsleiten 1",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98853",
+    "status": "open",
+    "id": "98853",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "14b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98853",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "14c",
+    "difficulty": "medium",
+    "title": "14c Gamsleiten 1",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98854",
+    "status": "open",
+    "id": "98854",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "14c",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98854",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "14d",
+    "difficulty": "medium",
+    "title": "14d Gamsleiten 1",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98855",
+    "status": "open",
+    "id": "98855",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "14d",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98855",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "15a",
+    "difficulty": "easy",
+    "title": "15a Sonnenlift 1",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98856",
+    "status": "open",
+    "id": "98856",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "15a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98856",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "15b",
+    "difficulty": "medium",
+    "title": "15b Sonnenlift 1",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98857",
+    "status": "closed",
+    "id": "98857",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "15b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98857",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "15c",
+    "difficulty": "easy",
+    "title": "15c Sonnenlift 1",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98858",
+    "status": "open",
+    "id": "98858",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "15c",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98858",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "15d",
+    "difficulty": "easy",
+    "title": "15d Sonnenlift 1",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98859",
+    "status": "closed",
+    "id": "98859",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "15d",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98859",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "15e",
+    "difficulty": "easy",
+    "title": "15e Sonnenlift 1",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98860",
+    "status": "closed",
+    "id": "98860",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "15e",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98860",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "15f",
+    "difficulty": "medium",
+    "title": "15f Sonnenlift 1",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98861",
+    "status": "closed",
+    "id": "98861",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "15f",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98861",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "16a",
+    "difficulty": "medium",
+    "title": "16a Zentralbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98862",
+    "status": "open",
+    "id": "98862",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "16a",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98862",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "16b",
+    "difficulty": "medium",
+    "title": "16b Zentralbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98863",
+    "status": "closed",
+    "id": "98863",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "16b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98863",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "16c",
+    "difficulty": "easy",
+    "title": "16c Zentralbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98864",
+    "status": "closed",
+    "id": "98864",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "16c",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98864",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "16d",
+    "difficulty": "easy",
+    "title": "16d Zentralbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98865",
+    "status": "closed",
+    "id": "98865",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "16d",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98865",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "16e",
+    "difficulty": "easy",
+    "title": "16e Zentralbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98866",
+    "status": "closed",
+    "id": "98866",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "16e",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98866",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "16f",
+    "difficulty": "easy",
+    "title": "16f Zentralbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98867",
+    "status": "closed",
+    "id": "98867",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "16f",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98867",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "17a",
+    "difficulty": "easy",
+    "title": "17a Pernerlift",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98868",
+    "status": "closed",
+    "id": "98868",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "17a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98868",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "18a",
+    "difficulty": "easy",
+    "title": "18a Edelweissbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98869",
+    "status": "open",
+    "id": "98869",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "18a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98869",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "18b",
+    "difficulty": "medium",
+    "title": "18b Edelweissbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98870",
+    "status": "closed",
+    "id": "98870",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "18b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98870",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "18c",
+    "difficulty": "easy",
+    "title": "18c Edelweissbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98871",
+    "status": "open",
+    "id": "98871",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "18c",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98871",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "18d",
+    "difficulty": "easy",
+    "title": "18d Edelweissbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98872",
+    "status": "open",
+    "id": "98872",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "18d",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98872",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "19a",
+    "difficulty": "easy",
+    "title": "19a Übungslift",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98873",
+    "status": "open",
+    "id": "98873",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "19a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98873",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "20a",
+    "difficulty": "easy",
+    "title": "20a Gamskar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98875",
+    "status": "closed",
+    "id": "98875",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "20a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98875",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "21a",
+    "difficulty": "easy",
+    "title": "21a Kringsalm",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98876",
+    "status": "open",
+    "id": "98876",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "21a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98876",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "21b",
+    "difficulty": "medium",
+    "title": "21b Kringsalm",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98877",
+    "status": "open",
+    "id": "98877",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "21b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98877",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "21c",
+    "difficulty": "easy",
+    "title": "21c Kringsalm",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98878",
+    "status": "open",
+    "id": "98878",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "21c",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98878",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "22a",
+    "difficulty": "medium",
+    "title": "22a Hochalmbahn",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98879",
+    "status": "open",
+    "id": "98879",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "22a",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98879",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "23a",
+    "difficulty": "easy",
+    "title": "23a Sonnenlift 3",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98880",
+    "status": "closed",
+    "id": "98880",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "23a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98880",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "23b",
+    "difficulty": "easy",
+    "title": "23b Sonnenlift 3",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98881",
+    "status": "closed",
+    "id": "98881",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "23b",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98881",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "24a",
+    "difficulty": "easy",
+    "title": "24a Schrotteralmlift",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98882",
+    "status": "open",
+    "id": "98882",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "24a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98882",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "25a",
+    "difficulty": "easy",
+    "title": "25a Kirchbühellift",
+    "types": [],
+    "additional-info": {
+     "difficulty": "easy"
+    },
+    "oid": "98883",
+    "status": "open",
+    "id": "98883",
+    "subtitle": "Slopes, Easy",
+    "clients-sub-id": 2614
+   },
+   "number": "25a",
+   "type": "2614-easy",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "open",
+   "id": "R_98883",
+   "subtitle": "Slopes, Easy",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "26a",
+    "difficulty": "difficult",
+    "title": "26a Gamsleiten 2",
+    "types": [],
+    "additional-info": {
+     "difficulty": "difficult"
+    },
+    "oid": "98884",
+    "status": "closed",
+    "id": "98884",
+    "subtitle": "Slopes, Difficult",
+    "clients-sub-id": 2616
+   },
+   "number": "26a",
+   "type": "2616-difficult",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98884",
+   "subtitle": "Slopes, Difficult",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "number": "26b",
+    "difficulty": "medium",
+    "title": "26b Gamsleiten 2",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98885",
+    "status": "closed",
+    "id": "98885",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": "26b",
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98885",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "title": "Nachtskibetrieb Donnerstag",
+    "types": [],
+    "oid": "98891",
+    "status": "closed",
+    "id": "98891",
+    "subtitle": "Night skiing, Slopes, Night ski slope",
+    "clients-sub-id": 382
+   },
+   "number": null,
+   "type": 382,
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98891",
+   "subtitle": "Night skiing, Slopes, Night ski slope",
+   "searchdesc": null
+  },
+  {
+   "popup": {
+    "warning-messages": [],
+    "lynx-type": "slope",
+    "difficulty": "medium",
+    "title": "3e Plattenkar",
+    "types": [],
+    "additional-info": {
+     "difficulty": "medium"
+    },
+    "oid": "98909",
+    "status": "closed",
+    "id": "98909",
+    "subtitle": "Slopes, Intermediate",
+    "clients-sub-id": 2615
+   },
+   "number": null,
+   "type": "2615-medium",
+   "icon": "no_icon",
+   "iconOrientation": "right",
+   "status": "closed",
+   "id": "R_98909",
+   "subtitle": "Slopes, Intermediate",
+   "searchdesc": null
+  }
+ ],
+ "lastUpdate": "2026-12-06T09:06:48"
+}

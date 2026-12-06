@@ -9,53 +9,17 @@
 - snow_url: the "Weather & Webcams" page. Snow depth at three heights; we keep the highest
   (the glacier, 3,029 m).
 
-Slope difficulty: easy = Blue, medium = Red, difficult = Black. The numbered freeride
-"ski routes" (X1 ICE AGE ...) are marked orange in Austria, shown here as Expert.
+Lifts and slopes are read by scraper/parsers/intermaps.py.
 """
 
 from __future__ import annotations
 
-import json
 import re
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
-from scraper.common import clean_hours, clean_text, guess_lift_type, lift, run, unique_names
-
-TZ = ZoneInfo("Europe/Vienna")
-STATUS = {"open": "open", "closed": "closed"}
-GRADE = {"easy": "Blue", "medium": "Red", "difficult": "Black"}
-SKI_ROUTE = 2617   # the feed's type for freeride ski routes
-# The feed's lift types (its subtitles are vague: the Gipfelbahn, a cable car, is "Gondola lift")
-TYPES = {1: "Eight", 2: "Ropeway", 13: "Pair", 15: "Train", 17: "Gondola", 20: "Gondola",
-         23: "Gondola", 25: "Quad", 30: "Six", 31: "Surface lift", 32: "Gondola"}
-
-
-def parse(text: str, options: dict) -> dict:
-    data = json.loads(text)
-    if not data.get("lifts"):
-        raise ValueError("no lifts in the Intermaps feed")
-    lifts = []
-    for x in data["lifts"]:
-        raw = x.get("status") or ""
-        lifts.append(lift(x["popup"]["title"], raw, status=STATUS.get(raw, "unknown"),
-                          lift_type=TYPES.get(x.get("type")) or guess_lift_type(x.get("subtitle"), x["popup"]["title"])))
-    runs = []
-    for x in data.get("slopes") or []:
-        raw = x.get("status") or ""
-        difficulty = x["popup"].get("difficulty") or (x["popup"].get("additional-info") or {}).get("difficulty")
-        route = x["popup"].get("clients-sub-id") == SKI_ROUTE
-        runs.append(run(x["popup"]["title"], raw, status=STATUS.get(raw, "unknown"),
-                        grade=GRADE.get(difficulty), level="Expert" if route else None))
-    stamp = data.get("lastUpdate")
-    try:
-        updated = datetime.fromisoformat(stamp).replace(tzinfo=TZ).isoformat() if stamp else None
-    except ValueError:
-        updated = None
-    return {"source_updated": updated, "snow_depth_cm": None, "new_snow_cm": None,
-            "lifts": unique_names(lifts), "runs": unique_names(runs)}
+from scraper.common import clean_hours, clean_text
+from scraper.parsers.intermaps import parse  # noqa: F401  (the data_url feed)
 
 
 def hours_by_name(html: str) -> dict[str, str]:

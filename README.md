@@ -76,6 +76,8 @@ kept in the browser) and length. `python -m scraper.run_details` imports them an
   piste number ("4a" for run "4b") is never the run's; at European resorts a close (not exact)
   name must also have the same difficulty (blue = easy, red = intermediate, black = advanced),
   so the black "Gletscherseepiste" doesn't take the intermediate "Gletscherpiste"'s figures.
+  Runs told apart only by their number (Obertauern's "3a"-"3g Plattenkar", named after the
+  lift) only take a line tagged with that number; a line just named "Plattenkar" could be any.
 
 Difficulty: the resort's status page first; the spreadsheet only where the resort gives none
 (marked `*`); "Terrain park" for runs named as one (snow park, half pipe); then, for runs
