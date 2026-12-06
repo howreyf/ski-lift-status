@@ -352,10 +352,13 @@ non-commercial use, credit shown in the website footer). Code: `scraper/weather.
 | Niseko Annupuri / Village / Hanazono | yes | yes (summit) | N/A | yes (no difficulty) |
 | Breuil-Cervinia | yes | yes (Plateau Rosa, from /en/meteo) | N/A | yes |
 | Val Gardena / Alpe di Siusi | yes (Dolomiti Superski's lift page) | yes (mountain, from the area page) | N/A | yes (blue / red / black); behind a Cloudflare check, so all three pages are fetched with a browser |
+| Alta Badia | yes (Dolomiti Superski, as Val Gardena) | yes (mountain) | N/A | yes (blue / red / black) |
+| Cortina d'Ampezzo | yes (Dolomiti Superski, as Val Gardena) | when reported (its page shows 0 cm on the mountain and in the valley, recorded as not reported) | N/A | yes (blue / red / black) |
 | Livigno | N/A | yes (the larger of the two figures in Skipass Livigno's header; a form POST) | N/A | N/A (all of Livigno's lifts on one page, no run list) |
 | Zugspitze | when open | yes (mountain, from the weather page) | N/A | yes (no difficulty) |
 | Zell am See-Kaprun | yes | yes (Kitzsteinhorn, from the snow report) | N/A | yes (Kitzsteinhorn and Schmittenhöhe; lifts list has the main cable cars and gondolas only) |
 | Kitzsteinhorn Kaprun | yes, for the lifts running today (the resort's ski map page; `hours_url`) | yes (glacier, 3,029 m, from the weather page) | N/A | yes (blue / red / black; freeride ski routes as Expert). Every lift and slope of Kitzsteinhorn, Maiskogel and Lechnerberg from the Intermaps feed behind the interactive map (`data_url`), because the resort's own page only lists what is running |
+| Obertauern | N/A (one time for the whole resort, 9:00-16:00) | yes (mountain, and new snow, from the marker-api.json the resort's pages use) | N/A | yes (blue / red / black). Every lift and slope from the Intermaps feed behind its slope map (`data_url`; shared with Kitzsteinhorn in `scraper/parsers/intermaps.py`) |
 | Big Sky | when given | yes | N/A | yes |
 | Aspen Mountain | yes | yes | N/A | yes |
 | Jackson Hole | N/A | yes (mid-mountain) | N/A | yes |

@@ -165,3 +165,17 @@ class TestSteepnessMatch(unittest.TestCase):
         self.assertEqual(self.match("Spitzbühl 1", "Red"), [])                 # Spitzbühl 4 is an easy run
         self.assertEqual(self.match("Spitzbühl 1", "Blue"), [3])
         self.assertEqual(self.match("Spitzbühl 1"), [3])                       # no colour: name only
+
+    def test_runs_told_apart_by_number_need_a_numbered_line(self):
+        from scraper.steepness_estimate import EU_DIFFICULTY, keys, match, osm_names
+        ways = [{"tags": {"name": "Plattenkar", "piste:difficulty": "easy"}},
+                {"tags": {"name": "Plattenkar", "piste:ref": "3b", "piste:difficulty": "easy"}}]
+        index = {}
+        for i, w in enumerate(ways):
+            for n in osm_names(w["tags"]):
+                for k in keys(n):
+                    index.setdefault(k, []).append(i)
+        shared = {"plattenkar"}   # 3a and 3b Plattenkar, both named after the lift
+        self.assertEqual(match({"name": "3a Plattenkar", "level": "Red"}, index, ways, EU_DIFFICULTY, shared), [])
+        self.assertEqual(match({"name": "3b Plattenkar", "level": "Blue"}, index, ways, EU_DIFFICULTY, shared), [1])
+        self.assertEqual(match({"name": "3a Plattenkar", "level": "Red"}, index, ways, EU_DIFFICULTY), [0])  # a unique name: the unnumbered line

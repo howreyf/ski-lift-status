@@ -288,18 +288,30 @@ def _close(w: str, k: str) -> bool:
     return len(w) >= 4 and len(k) >= 4 and SequenceMatcher(None, w, k).ratio() >= 0.88
 
 
+def base_name(name: str) -> str:
+    """The name without its piste number: '3a Plattenkar' -> 'plattenkar'."""
+    n = norm(name)
+    return re.sub(r"^[a-z]?\d+[a-z]?\s+", "", n) or n
+
+
 def match(run: dict, index: dict[str, list[int]], ways: list[dict] | None = None,
-          grades: dict[str, set[str]] | None = None) -> list[int]:
+          grades: dict[str, set[str]] | None = None, shared: set[str] | None = None) -> list[int]:
     """OSM way numbers for a run: exact key match first, else a close one (see _close).
     A way with a different piste number from the run's ('2' / '4a') is never its line; for a
     close match the difficulty must agree too, where `grades` says how (Gletscherseepiste, a
-    black run, is not the intermediate Gletscherpiste)."""
+    black run, is not the intermediate Gletscherpiste). Runs told apart only by their number
+    (`shared` base names: Obertauern's 3a-3g Plattenkar, named after the lift) need a way with
+    that number: a way just named "Plattenkar" could be any of them."""
     wanted = keys(run["name"]) | keys(run.get("name_en") or "")
     ref = ref_of(run["name"]) or ref_of(run.get("name_en") or "")
     fits_grade = (grades or {}).get(run.get("level"))
 
+    must_have_ref = bool(ref and shared and base_name(run["name"]) in shared)
+
     def same_piste(i: int) -> bool:
         refs = way_refs((ways[i].get("tags") or {})) if ways else set()
+        if must_have_ref:
+            return ref in refs
         return not (ref and refs and ref not in refs)
 
     def same_grade(i: int) -> bool:
@@ -336,7 +348,9 @@ def resort_steepness(resort: dict, runs: list[dict]) -> dict[str, dict]:
                 index.setdefault(k, []).append(i)
 
     grades = EU_DIFFICULTY if resort.get("group") == "europe" else None
-    matched = {r["name"]: connected(match(r, index, ways, grades), ways, (lat, lon)) for r in runs}
+    bases = [base_name(r["name"]) for r in runs if ref_of(r["name"])]
+    shared = {b for b in bases if bases.count(b) > 1}
+    matched = {r["name"]: connected(match(r, index, ways, grades, shared), ways, (lat, lon)) for r in runs}
     profiles: dict[int, tuple] = {}
     for idxs in matched.values():
         for i in idxs:
