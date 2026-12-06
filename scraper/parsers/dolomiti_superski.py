@@ -23,7 +23,7 @@ from scraper.common import clean_hours, clean_text, lift, run, to_number, unique
 GRADE = {"easy": "Blue", "medium": "Red", "hard": "Black", "difficult": "Black"}   # Italian piste colours
 SEATS = {"1": "Single", "2": "Pair", "3": "Triple", "4": "Quad", "6": "Six", "8": "Eight"}
 TYPES = {"gondola": "Gondola", "cable car": "Ropeway", "telemix": "Gondola", "ski lift": "Surface lift",
-         "moving carpet": "Magic carpet", "cable railway": "Train", "underground ropeway": "Train"}
+         "moving carpet": "Magic carpet", "3s cable car": "Ropeway", "cable railway": "Train", "underground ropeway": "Train"}
 
 
 def _lift_type(text: str) -> str:

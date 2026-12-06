@@ -53,14 +53,18 @@ EXPECTED = {
     "changbaishan-wanda": (6, 1, 0, 0, 23, None, 12, None),
     # Europe
     "breuil-cervinia":  (14, 0, 0, 0, 34, 130, None, None),
-    "val-gardena":      (79, 69, 0, 153, 181, 80, None, None),   # Dolomiti Superski, saved 2026-12-05
-    "alta-badia":       (53, 40, 0, 66, 106, 45, None, None),    # Dolomiti Superski, saved 2026-12-06
+    "val-gardena":      (74, 65, 0, 160, 189, None, None, None), # valgardena.it, saved 2026-12-06 (no snow depth there)
+    "alta-badia":       (54, 42, 0, 67, 101, 45, None, None),    # altabadia.org (every list page), saved 2026-12-06
     "cortina-d-ampezzo": (33, 15, 0, 17, 85, None, None, None),  # its page says 0 cm everywhere: not reported
     "livigno":          (32, 14, 0, None, None, 36, None, None),
     "zugspitze":        (8, 6, 0, 3, 12, 40, None, None),
     "zell-am-see-kaprun": (18, 7, 0, 9, 40, 60, None, None),
     "kitzsteinhorn": (23, 16, 0, 12, 33, 60, None, None),
     "obertauern": (26, 22, 0, 38, 86, 55, 0, None),                 # Intermaps feed, saved 2026-12-06
+    "saalbach-hinterglemm": (43, 35, 0, 48, 96, 60, None, None),    # saalbach.com, one page for the Skicircus
+    "leogang":     (13, 6, 0, 12, 31, None, None, None),
+    "fieberbrunn": (14, 11, 0, 12, 30, None, None, None),
+    "avoriaz":     (35, 12, 0, 25, 58, 145, None, None),            # Skiplan report, saved 2026-12-06
     # North America
     "big-sky":          (40, 0, 0, 11, 318, 48, 8, None),
     "aspen-mountain":   (6, 0, 0, 4, 138, 33, 0, None),
@@ -208,7 +212,7 @@ class TestSpecificLifts(unittest.TestCase):
     def test_hakuba_skips_night_sessions(self):
         self.assertFalse(any("Night" in n for n in self.lifts["hakuba-goryu"]))
 
-    def test_val_gardena_dolomiti_superski(self):
+    def test_val_gardena_own_site(self):
         lifts = self.lifts["val-gardena"]
         self.assertEqual((lifts["Gran Paradiso"]["lift_type"], lifts["Furnes - Seceda"]["lift_type"],
                           lifts["Gherdeina Ronda"]["lift_type"], lifts["Sochers/Ciampinoi"]["lift_type"]),
@@ -216,11 +220,59 @@ class TestSpecificLifts(unittest.TestCase):
         self.assertEqual((lifts["Sochers"]["status"], lifts["Saslong"]["hours"]), ("closed", "08:30-16:30"))
         self.assertEqual(lifts["Plan da Tieja"]["hours"], "N/A")            # "00:00 - 00:00" on the page
         self.assertNotIn("Skibus Saltria-Monte Pana", lifts)                 # a bus, not a lift
-        from scraper.parsers.dolomiti_superski import parse_runs
+        self.assertNotIn("Canazei - Pecol", lifts)                           # Val di Fassa, on the same page
+        from scraper.parsers.val_gardena import parse_runs
         runs = parse_runs((FIXTURES / "val-gardena_runs.html").read_text(encoding="utf-8"), {})
         levels = {r["name"]: r["level"] for r in runs}
         self.assertEqual((levels["Biancaneve"], levels["Campo Freina"]), ("Blue", "Red"))
         self.assertIn("Black", levels.values())
+        self.assertFalse(any("Sellaronda" in n for n in levels))             # the ski tour, not a slope
+
+    def test_alta_badia_every_list_page(self):
+        lifts = self.lifts["alta-badia"]
+        self.assertEqual((lifts["Col Alto"]["status"], lifts["Col Alto"]["hours"], lifts["Col Alto"]["lift_type"]),
+                         ("open", "08:30-16:15", "Gondola"))
+        self.assertEqual(lifts["Falzarego - Lagazuoi"]["status"], "closed")
+        from scraper.parsers import alta_badia
+        pages = {1: '<tr class="f_entity-element"><td>a</td></tr>', 2: '<tr class="f_entity-element"><td>b</td></tr>'}
+        asked = []
+        def fetch(url, data=None):
+            asked.append(data)
+            return pages.get(int(data.rsplit("=", 1)[1]), "") if "uid%5D=1&" in data else ""
+        page = '<body><div data-action="/en/x?tx%5Baction%5D=ajaxlist&amp;cHash=1"></div></body>'
+        out = alta_badia.expand(page, fetch, {"lifts": 1, "slopes": 2})
+        self.assertEqual(out.count("f_entity-element"), 2)                   # pages 1 and 2, stops at the empty 3rd
+        self.assertEqual(len(asked), 4)                                      # lifts 1-3, slopes 1
+
+    def test_skicircus_split_into_three_resorts(self):
+        resorts = {r["id"]: r for r in load_config()}
+        parts = {rid: parse_fixture(resorts[rid]) for rid in ("saalbach-hinterglemm", "leogang", "fieberbrunn")}
+        self.assertEqual(sum(len(p["lifts"]) for p in parts.values()), 70)  # "operating lifts 52/70"
+        names = {rid: {l["name"] for l in p["lifts"]} for rid, p in parts.items()}
+        self.assertIn("L1 Asitzbahn I", names["leogang"])
+        self.assertIn("F1 Streuböden I", names["fieberbrunn"])
+        self.assertIn("I1 Schönleitenbahn I", names["saalbach-hinterglemm"])
+        lifts = self.lifts["saalbach-hinterglemm"]
+        self.assertEqual((lifts["A5 Limberg 8er"]["lift_type"], lifts["B1 12er KOGEL I"]["lift_type"],
+                          lifts["A7 Oberschwarzachlifte"]["lift_type"]), ("Eight", "Gondola", "Surface lift"))
+        runs = {r["name"]: r for r in parts["fieberbrunn"]["runs"]}
+        self.assertEqual(runs["103d (ski route)"]["level"], "Expert")        # its number isn't in a span
+        self.assertEqual(runs["121a"]["level"], "Black")
+        runs = {r["name"]: r for r in parts["saalbach-hinterglemm"]["runs"]}
+        self.assertIn("40a", runs)                                           # a piste and a ski route
+        self.assertIn("40a (ski route)", runs)
+
+    def test_avoriaz_skiplan_report(self):
+        lifts = self.lifts["avoriaz"]
+        self.assertEqual((lifts["TPH Prodains 3S"]["lift_type"], lifts["TD6 Lac-Intrets"]["lift_type"],
+                          lifts["TS3 Plateau"]["lift_type"], lifts["TK Baron"]["lift_type"], lifts["TSD Stade"]["lift_type"]),
+                         ("Ropeway", "Six", "Triple", "Surface lift", "Chairlift"))
+        r = next(r for r in load_config() if r["id"] == "avoriaz")
+        parsed = parse_fixture(r)
+        runs = {x["name"]: x["level"] for x in parsed["runs"]}
+        self.assertEqual((runs["Bleue du Lac"], runs["Combe du Machon"]), ("Blue", "Black"))
+        self.assertNotIn("Snowpark Arare", runs)                             # parks and trails aren't runs
+        self.assertEqual(parsed["source_updated"][:16], "2026-12-06T15:00")
 
     def test_obertauern_intermaps_feed(self):
         lifts = self.lifts["obertauern"]

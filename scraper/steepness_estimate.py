@@ -267,7 +267,7 @@ def connected(idxs: list[int], ways: list[dict], centre: tuple[float, float]) ->
 
 _REF = re.compile(r"^([a-z]?\d+[a-z]?)\s")
 # European slope colours and the OSM piste:difficulty values they go with
-EU_DIFFICULTY = {"Blue": {"novice", "easy"}, "Red": {"intermediate"}, "Black": {"advanced", "expert"}}
+EU_DIFFICULTY = {"Green": {"novice", "easy"}, "Blue": {"novice", "easy"}, "Red": {"intermediate"}, "Black": {"advanced", "expert"}}
 
 
 def ref_of(name: str) -> str | None:
@@ -301,7 +301,8 @@ def match(run: dict, index: dict[str, list[int]], ways: list[dict] | None = None
     close match the difficulty must agree too, where `grades` says how (Gletscherseepiste, a
     black run, is not the intermediate Gletscherpiste). Runs told apart only by their number
     (`shared` base names: Obertauern's 3a-3g Plattenkar, named after the lift) need a way with
-    that number: a way just named "Plattenkar" could be any of them."""
+    that number: a way just named "Plattenkar" could be any of them. Runs named only by
+    their number take the ways with that number."""
     wanted = keys(run["name"]) | keys(run.get("name_en") or "")
     ref = ref_of(run["name"]) or ref_of(run.get("name_en") or "")
     fits_grade = (grades or {}).get(run.get("level"))
@@ -321,6 +322,10 @@ def match(run: dict, index: dict[str, list[int]], ways: list[dict] | None = None
     hit = [i for k in wanted for i in index.get(k, []) if same_piste(i)]
     if hit:
         return sorted(set(hit))
+    if ref and base_name(run["name"]) in (ref, "ski route"):
+        # Named only by its number (the Skicircus: "10", "103d (ski route)"): the ways with
+        # that piste number (index key "#10"), if the difficulty agrees.
+        return sorted({i for i in index.get("#" + ref, []) if same_grade(i)})
     best, score = [], 0.0
     for k in index:
         for w in wanted:
@@ -346,6 +351,8 @@ def resort_steepness(resort: dict, runs: list[dict]) -> dict[str, dict]:
         for n in osm_names(w.get("tags") or {}):
             for k in keys(n):
                 index.setdefault(k, []).append(i)
+        for r in way_refs(w.get("tags") or {}):
+            index.setdefault("#" + r, []).append(i)
 
     grades = EU_DIFFICULTY if resort.get("group") == "europe" else None
     bases = [base_name(r["name"]) for r in runs if ref_of(r["name"])]

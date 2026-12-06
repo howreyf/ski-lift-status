@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-06T08:39:57+00:00",
- "last_checked": "2026-12-06T08:39:57+00:00",
+ "last_updated": "2026-12-06T14:02:02+00:00",
+ "last_checked": "2026-12-06T14:02:02+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -568,7 +568,7 @@
    "country": "Italy",
    "group": "europe",
    "timezone": "Europe/Rome",
-   "source_url": "https://www.dolomitisuperski.com/en/live-info/lifts/groden-seiser-alm",
+   "source_url": "https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/",
    "website": "https://www.valgardena.it/en/",
    "webcams": "https://www.valgardena.it/en/webcams/",
    "map": {
@@ -591,7 +591,7 @@
    "country": "Italy",
    "group": "europe",
    "timezone": "Europe/Rome",
-   "source_url": "https://www.dolomitisuperski.com/en/live-info/lifts/alta-badia",
+   "source_url": "https://www.altabadia.org/en/open-lifts-snow-report-dolomites",
    "website": "https://www.altabadia.org/en/",
    "webcams": "https://www.altabadia.org/en/alta-badia-webcam",
    "map": {
@@ -744,6 +744,98 @@
    "elevation_m": {
     "summit": 2313,
     "base": 1630
+   }
+  },
+  "saalbach-hinterglemm": {
+   "name": "Saalbach Hinterglemm",
+   "region": "Salzburg",
+   "country": "Austria",
+   "group": "europe",
+   "timezone": "Europe/Vienna",
+   "source_url": "https://www.saalbach.com/en/live-info/lifts-and-pistes",
+   "website": "https://www.saalbach.com/en",
+   "webcams": "https://www.saalbach.com/en/live-info/livecams",
+   "map": {
+    "type": "page",
+    "url": "https://www.saalbach.com/en/winter/ski-resort/piste-map",
+    "note": "Skicircus piste map"
+   },
+   "location": {
+    "lat": 47.38,
+    "lon": 12.61
+   },
+   "elevation_m": {
+    "summit": 2096,
+    "base": 930
+   }
+  },
+  "leogang": {
+   "name": "Leogang",
+   "region": "Salzburg",
+   "country": "Austria",
+   "group": "europe",
+   "timezone": "Europe/Vienna",
+   "source_url": "https://www.saalbach.com/en/live-info/lifts-and-pistes",
+   "website": "https://www.saalfelden-leogang.com/en",
+   "webcams": "https://www.saalbach.com/en/live-info/livecams",
+   "map": {
+    "type": "page",
+    "url": "https://www.saalbach.com/en/winter/ski-resort/piste-map",
+    "note": "Skicircus piste map"
+   },
+   "location": {
+    "lat": 47.42,
+    "lon": 12.72
+   },
+   "elevation_m": {
+    "summit": 1914,
+    "base": 830
+   }
+  },
+  "fieberbrunn": {
+   "name": "Fieberbrunn",
+   "region": "Tyrol",
+   "country": "Austria",
+   "group": "europe",
+   "timezone": "Europe/Vienna",
+   "source_url": "https://www.saalbach.com/en/live-info/lifts-and-pistes",
+   "website": "https://www.kitzbueheler-alpen.com/en/pital/pillerseetal.html",
+   "webcams": "https://www.saalbach.com/en/live-info/livecams",
+   "map": {
+    "type": "page",
+    "url": "https://www.saalbach.com/en/winter/ski-resort/piste-map",
+    "note": "Skicircus piste map"
+   },
+   "location": {
+    "lat": 47.44,
+    "lon": 12.56
+   },
+   "elevation_m": {
+    "summit": 2020,
+    "base": 790
+   }
+  },
+  "avoriaz": {
+   "name": "Avoriaz",
+   "region": "Haute-Savoie",
+   "country": "France",
+   "group": "europe",
+   "timezone": "Europe/Paris",
+   "source_url": "https://www.avoriaz.com/en/discover/discover/ski-area-and-maps/",
+   "website": "https://www.avoriaz.com/en/",
+   "webcams": "https://www.avoriaz.com/webcam/",
+   "map": {
+    "type": "page",
+    "url": "https://www.avoriaz.com/en/discover/maps--guide/ski-area-maps/",
+    "note": "Avoriaz ski area maps"
+   },
+   "location": {
+    "lat": 46.19,
+    "lon": 6.77
+   },
+   "elevation_m": {
+    "summit": 2466,
+    "base": 1100
    }
   },
   "big-sky": {
@@ -1507,8 +1599,8 @@
      "days_recorded": 10
     },
     "val-gardena": {
-     "lifts_total": 79,
-     "runs_total": 181,
+     "lifts_total": 74,
+     "runs_total": 189,
      "snow_depth_max_cm": 80,
      "snow_depth_max_date": "2026-12-05",
      "summit_min_c": -4.6,
@@ -1525,7 +1617,7 @@
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 1
+     "days_recorded": 2
     },
     "kitzsteinhorn": {
      "lifts_total": 23,
@@ -1570,8 +1662,8 @@
      "days_recorded": 1
     },
     "alta-badia": {
-     "lifts_total": 53,
-     "runs_total": 106,
+     "lifts_total": 54,
+     "runs_total": 101,
      "snow_depth_max_cm": 45,
      "snow_depth_max_date": "2026-12-06",
      "summit_min_c": null,
@@ -1606,6 +1698,90 @@
      "summit_mean_c": null,
      "base_mean_c": null,
      "snow_depth_mean_cm": null,
+     "new_snow_min_cm": null,
+     "new_snow_max_cm": null,
+     "new_snow_mean_cm": null,
+     "days_recorded": 1
+    },
+    "saalbach-hinterglemm": {
+     "lifts_total": 43,
+     "runs_total": 96,
+     "snow_depth_max_cm": 60,
+     "snow_depth_max_date": "2026-12-06",
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": 60.0,
+     "new_snow_min_cm": null,
+     "new_snow_max_cm": null,
+     "new_snow_mean_cm": null,
+     "days_recorded": 1
+    },
+    "leogang": {
+     "lifts_total": 13,
+     "runs_total": 31,
+     "snow_depth_max_cm": null,
+     "snow_depth_max_date": null,
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": null,
+     "new_snow_min_cm": null,
+     "new_snow_max_cm": null,
+     "new_snow_mean_cm": null,
+     "days_recorded": 1
+    },
+    "fieberbrunn": {
+     "lifts_total": 14,
+     "runs_total": 30,
+     "snow_depth_max_cm": null,
+     "snow_depth_max_date": null,
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": null,
+     "new_snow_min_cm": null,
+     "new_snow_max_cm": null,
+     "new_snow_mean_cm": null,
+     "days_recorded": 1
+    },
+    "avoriaz": {
+     "lifts_total": 35,
+     "runs_total": 58,
+     "snow_depth_max_cm": 145,
+     "snow_depth_max_date": "2026-12-06",
+     "summit_min_c": null,
+     "summit_max_c": null,
+     "summit_lowest_mean_c": null,
+     "summit_highest_mean_c": null,
+     "base_min_c": null,
+     "base_max_c": null,
+     "base_lowest_mean_c": null,
+     "base_highest_mean_c": null,
+     "summit_mean_c": null,
+     "base_mean_c": null,
+     "snow_depth_mean_cm": 145.0,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
@@ -1761,6 +1937,25 @@
    ],
    "website": "https://www.hakubavalley.com/en/",
    "source_url": "http://hakubavalley.com/en/weather_en/"
+  },
+  "skicircus": {
+   "name": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn",
+   "region": "Salzburg",
+   "country": "Austria",
+   "timezone": "Europe/Vienna",
+   "resorts": [
+    "saalbach-hinterglemm",
+    "leogang",
+    "fieberbrunn"
+   ],
+   "website": "https://www.saalbach.com/en",
+   "webcams": "https://www.saalbach.com/en/live-info/livecams",
+   "source_url": "https://www.saalbach.com/en/live-info/lifts-and-pistes",
+   "map": {
+    "type": "page",
+    "url": "https://www.saalbach.com/en/winter/ski-resort/piste-map",
+    "note": "Skicircus piste map"
+   }
   }
  }
 }

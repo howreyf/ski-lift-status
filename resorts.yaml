@@ -105,6 +105,13 @@ areas:
     resorts: [hakuba-goryu, hakuba-47, hakuba-happo-one]
     website: https://www.hakubavalley.com/en/
     url: http://hakubavalley.com/en/weather_en/
+  - id: skicircus
+    name: Skicircus Saalbach Hinterglemm Leogang Fieberbrunn
+    resorts: [saalbach-hinterglemm, leogang, fieberbrunn]
+    website: https://www.saalbach.com/en
+    webcams: https://www.saalbach.com/en/live-info/livecams
+    url: https://www.saalbach.com/en/live-info/lifts-and-pistes
+    map: { type: page, url: "https://www.saalbach.com/en/winter/ski-resort/piste-map", note: "Skicircus piste map" }
 
 resorts:
   # --- Hokkaido ---
@@ -467,12 +474,14 @@ resorts:
     website: https://www.valgardena.it/en/
     webcams: https://www.valgardena.it/en/webcams/
     map: { type: page, url: "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski/map-val-gardena-seiser-alm", note: "Dolomiti Superski's map of Val Gardena / Seiser Alm" }
-    # Dolomiti Superski's live info (behind a Cloudflare check: fetched with a browser)
-    url: https://www.dolomitisuperski.com/en/live-info/lifts/groden-seiser-alm
-    runs_url: https://www.dolomitisuperski.com/en/live-info/open-slopes/val-gardena-seiser-alm
-    snow_url: https://www.dolomitisuperski.com/en/areas/val-gardena-alpe-di-siusi   # snow height: mountain
-    fetch: browser
-    parser: dolomiti_superski
+    # valgardena.it's live pages (Dolomiti Superski's data; dolomitisuperski.com itself won't
+    # open on GitHub's machines). The lift list also has the neighbouring areas: only these places.
+    url: https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/
+    runs_url: https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/
+    options: { places: ["Selva - Dantercepies", "Selva - Plan de Gralba", "Selva - Passo Sella",
+                        "S. Cristina - Ciampinoi - Selva", "S. Cristina - Monte Pana",
+                        "Ortisei - Resciesa - Col Raiser - S. Cristina", "Ortisei - Palmer - Furdenan", "Alpe di Siusi"] }
+    parser: val_gardena
     enabled: true
 
   - id: alta-badia
@@ -487,12 +496,11 @@ resorts:
     website: https://www.altabadia.org/en/
     webcams: https://www.altabadia.org/en/alta-badia-webcam
     map: { type: page, url: "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski/map-for-alta-badia", note: "Dolomiti Superski's map of Alta Badia" }
-    # Dolomiti Superski's live info (behind a Cloudflare check: fetched with a browser)
-    url: https://www.dolomitisuperski.com/en/live-info/lifts/alta-badia
-    runs_url: https://www.dolomitisuperski.com/en/live-info/open-slopes/alta-badia
-    snow_url: https://www.dolomitisuperski.com/en/areas/alta-badia   # snow height: mountain
-    fetch: browser
-    parser: dolomiti_superski
+    # altabadia.org's live page (Dolomiti Superski's data; dolomitisuperski.com itself won't
+    # open on GitHub's machines): lifts, slopes (their list ids on the page) and snow height
+    url: https://www.altabadia.org/en/open-lifts-snow-report-dolomites
+    options: { lifts: 2518, slopes: 2520 }
+    parser: alta_badia
     enabled: true
 
   - id: cortina-d-ampezzo
@@ -507,7 +515,8 @@ resorts:
     website: https://www.dolomiti.org/en/cortina/
     webcams: https://cortina.dolomiti.org/en/winter/info/webcam/
     map: { type: page, url: "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski/map-for-cortina-d-ampezzo", note: "Dolomiti Superski's map of Cortina d'Ampezzo" }
-    # Dolomiti Superski's live info (behind a Cloudflare check: fetched with a browser)
+    # Dolomiti Superski's live info (behind a Cloudflare check: fetched with a browser). Cortina's
+    # own sites only embed these pages, and GitHub's machines are refused (the check never passes).
     url: https://www.dolomitisuperski.com/en/live-info/lifts/cortina-d-ampezzo
     runs_url: https://www.dolomitisuperski.com/en/live-info/open-slopes/cortina-d-ampezzo
     snow_url: https://www.dolomitisuperski.com/en/areas/cortina-d-ampezzo   # snow height: mountain
@@ -602,6 +611,81 @@ resorts:
     data_url: https://winter.intermaps.com/obertauern/data?lang=en   # the slope map's feed: every lift and slope
     snow_url: https://www.obertauern.com/marker-api.json   # the numbers obertauern.com shows (snow depth, new snow)
     parser: obertauern
+    enabled: true
+
+  # Skicircus Saalbach Hinterglemm Leogang Fieberbrunn: one lift network on one status page
+  # (saalbach.com), split into its three resorts by the lifts' mountain letters and the slopes'
+  # numbers (see scraper/parsers/skicircus.py). The website groups them (see `areas`).
+  # Heights: the Skicircus spans 830 m (Leogang) to 2,096 m (Schattberg West summit); the
+  # parts' figures are approximate.
+  - id: saalbach-hinterglemm
+    name: Saalbach Hinterglemm
+    region: Salzburg
+    country: Austria
+    group: europe
+    timezone: Europe/Vienna
+    location: { lat: 47.38, lon: 12.61 }   # between Saalbach and Hinterglemm
+    elevation: { base: 930, summit: 2096 }   # metres (Vorderglemm to the Schattberg West summit)
+    steepness: { radius_km: 7 }   # search radius for its runs on OpenStreetMap (estimated steepness)
+    website: https://www.saalbach.com/en
+    webcams: https://www.saalbach.com/en/live-info/livecams
+    map: { type: page, url: "https://www.saalbach.com/en/winter/ski-resort/piste-map", note: "Skicircus piste map" }
+    url: https://www.saalbach.com/en/live-info/lifts-and-pistes
+    options: { lifts: [A, B, C, D, G, H, I], slopes: ["1-99", "145-199"], snow: true }   # snow: the page's (Saalbach's) top figure
+    parser: skicircus
+    enabled: true
+
+  - id: leogang
+    name: Leogang
+    region: Salzburg
+    country: Austria
+    group: europe
+    timezone: Europe/Vienna
+    location: { lat: 47.42, lon: 12.72 }   # Asitz
+    elevation: { base: 830, summit: 1914 }   # metres (Leogang to the Asitzkogel)
+    steepness: { radius_km: 4 }   # search radius for its runs on OpenStreetMap (estimated steepness)
+    website: https://www.saalfelden-leogang.com/en
+    webcams: https://www.saalbach.com/en/live-info/livecams   # the Skicircus cams
+    map: { type: page, url: "https://www.saalbach.com/en/winter/ski-resort/piste-map", note: "Skicircus piste map" }
+    url: https://www.saalbach.com/en/live-info/lifts-and-pistes
+    options: { lifts: [L], slopes: ["200-299"] }
+    parser: skicircus
+    enabled: true
+
+  - id: fieberbrunn
+    name: Fieberbrunn
+    region: Tyrol
+    country: Austria
+    group: europe
+    timezone: Europe/Vienna
+    location: { lat: 47.44, lon: 12.56 }   # Streuböden / Lärchfilzkogel
+    elevation: { base: 790, summit: 2020 }   # metres (Fieberbrunn to the Reckmoos / Hochhörndl)
+    steepness: { radius_km: 5 }   # search radius for its runs on OpenStreetMap (estimated steepness)
+    website: https://www.kitzbueheler-alpen.com/en/pital/pillerseetal.html
+    webcams: https://www.saalbach.com/en/live-info/livecams   # the Skicircus cams
+    map: { type: page, url: "https://www.saalbach.com/en/winter/ski-resort/piste-map", note: "Skicircus piste map" }
+    url: https://www.saalbach.com/en/live-info/lifts-and-pistes
+    options: { lifts: [E, F], slopes: ["100-144"] }
+    parser: skicircus
+    enabled: true
+
+  # --- France ---
+  - id: avoriaz
+    name: Avoriaz
+    region: Haute-Savoie
+    country: France
+    group: europe
+    timezone: Europe/Paris
+    location: { lat: 46.19, lon: 6.77 }
+    elevation: { base: 1100, summit: 2466 }   # metres (Les Prodains to the Hauts-Forts)
+    steepness: { radius_km: 5 }   # search radius for its runs on OpenStreetMap (estimated steepness)
+    website: https://www.avoriaz.com/en/
+    webcams: https://www.avoriaz.com/webcam/
+    map: { type: page, url: "https://www.avoriaz.com/en/discover/maps--guide/ski-area-maps/", note: "Avoriaz ski area maps" }
+    url: https://www.avoriaz.com/en/discover/discover/ski-area-and-maps/
+    data_url: https://backoffice.avoriaz.com/wp-json/api/avoriaz/get_digisnow   # the Skiplan report avoriaz.com shows
+    parser: avoriaz
+    options: { timezone: Europe/Paris }
     enabled: true
 
   # ======================================================================== North America

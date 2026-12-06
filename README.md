@@ -78,6 +78,8 @@ kept in the browser) and length. `python -m scraper.run_details` imports them an
   so the black "Gletscherseepiste" doesn't take the intermediate "Gletscherpiste"'s figures.
   Runs told apart only by their number (Obertauern's "3a"-"3g Plattenkar", named after the
   lift) only take a line tagged with that number; a line just named "Plattenkar" could be any.
+  Runs named only by their number (the Skicircus: "10", "103d (ski route)") take the lines
+  with that piste number, if the difficulty agrees (green and blue = easy).
 
 Difficulty: the resort's status page first; the spreadsheet only where the resort gives none
 (marked `*`); "Terrain park" for runs named as one (snow park, half pipe); then, for runs
@@ -110,7 +112,8 @@ status or daily record changes; `python -m scraper.run --now-files` rebuilds the
 **Connected resorts (areas):** `areas:` in `resorts.yaml` (Niseko United = Grand Hirafu,
 Annupuri, Village and Hanazono; Shiga Kogen = Central, Yakebitaiyama, Okushiga Kogen, Kumanoyu
 and Yokoteyama & Shibutoge, the parts of its one status page, each read by the same parser with
-`options: { areas: [...] }`; Hakuba Valley = Hakuba Goryu, Hakuba 47 and Happo-one) shows the resorts as ONE row on Resorts and Historical (an arrow beside the name opens a row for each of its resorts;
+`options: { areas: [...] }`; Hakuba Valley = Hakuba Goryu, Hakuba 47 and Happo-one;
+Skicircus = Saalbach Hinterglemm, Leogang and Fieberbrunn, split from saalbach.com's one page) shows the resorts as ONE row on Resorts and Historical (an arrow beside the name opens a row for each of its resorts;
 closed by default), with
 one present page (`#/resort/niseko-united`) and one history page (`#/history/niseko-united/...`).
 Lifts and runs are totals (each named with its resort), snow depth, new snow, temperatures and
@@ -351,14 +354,16 @@ non-commercial use, credit shown in the website footer). Code: `scraper/weather.
 | Zao Onsen | yes | yes | yes | yes |
 | Niseko Annupuri / Village / Hanazono | yes | yes (summit) | N/A | yes (no difficulty) |
 | Breuil-Cervinia | yes | yes (Plateau Rosa, from /en/meteo) | N/A | yes |
-| Val Gardena / Alpe di Siusi | yes (Dolomiti Superski's lift page) | yes (mountain, from the area page) | N/A | yes (blue / red / black); behind a Cloudflare check, so all three pages are fetched with a browser |
-| Alta Badia | yes (Dolomiti Superski, as Val Gardena) | yes (mountain) | N/A | yes (blue / red / black) |
-| Cortina d'Ampezzo | yes (Dolomiti Superski, as Val Gardena) | when reported (its page shows 0 cm on the mountain and in the valley, recorded as not reported) | N/A | yes (blue / red / black) |
+| Val Gardena / Alpe di Siusi | yes (valgardena.it's lift list: Dolomiti Superski's data; only its own places, `options.places`) | N/A (valgardena.it doesn't publish it) | N/A | yes (blue / red / black). dolomitisuperski.com isn't used: GitHub's machines get Cloudflare's "Just a moment..." check, which never passes |
+| Alta Badia | yes (altabadia.org's live page; it shows 12 rows at a time, so the parser's `expand` downloads every page of its lift and slope lists) | yes (mountain) | N/A | yes (blue / red / black) |
+| Cortina d'Ampezzo | yes (Dolomiti Superski's lift page, fetched with a browser) | when reported (its page shows 0 cm on the mountain and in the valley, recorded as not reported) | N/A | yes (blue / red / black). Cortina's own sites only embed Dolomiti Superski's pages, which refuse GitHub's machines (Cloudflare check): it only updates when scraped from elsewhere |
 | Livigno | N/A | yes (the larger of the two figures in Skipass Livigno's header; a form POST) | N/A | N/A (all of Livigno's lifts on one page, no run list) |
 | Zugspitze | when open | yes (mountain, from the weather page) | N/A | yes (no difficulty) |
 | Zell am See-Kaprun | yes | yes (Kitzsteinhorn, from the snow report) | N/A | yes (Kitzsteinhorn and Schmittenhöhe; lifts list has the main cable cars and gondolas only) |
 | Kitzsteinhorn Kaprun | yes, for the lifts running today (the resort's ski map page; `hours_url`) | yes (glacier, 3,029 m, from the weather page) | N/A | yes (blue / red / black; freeride ski routes as Expert). Every lift and slope of Kitzsteinhorn, Maiskogel and Lechnerberg from the Intermaps feed behind the interactive map (`data_url`), because the resort's own page only lists what is running |
 | Obertauern | N/A (one time for the whole resort, 9:00-16:00) | yes (mountain, and new snow, from the marker-api.json the resort's pages use) | N/A | yes (blue / red / black). Every lift and slope from the Intermaps feed behind its slope map (`data_url`; shared with Kitzsteinhorn in `scraper/parsers/intermaps.py`) |
+| Saalbach Hinterglemm / Leogang / Fieberbrunn | N/A (only in the app) | Saalbach Hinterglemm only (the top figure in saalbach.com's header) | N/A | yes (slope numbers only; blue / red / black, ski routes as Expert). One page for the Skicircus, split by the lifts' mountain letters and the slopes' numbers (`options`) |
+| Avoriaz | when given | yes (top of the ski area) | N/A | yes (green / blue / red / black; alpine slopes only). The Skiplan report avoriaz.com's pages use (`data_url`) |
 | Big Sky | when given | yes | N/A | yes |
 | Aspen Mountain | yes | yes | N/A | yes |
 | Jackson Hole | N/A | yes (mid-mountain) | N/A | yes |

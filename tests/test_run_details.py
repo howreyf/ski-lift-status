@@ -179,3 +179,19 @@ class TestSteepnessMatch(unittest.TestCase):
         self.assertEqual(match({"name": "3a Plattenkar", "level": "Red"}, index, ways, EU_DIFFICULTY, shared), [])
         self.assertEqual(match({"name": "3b Plattenkar", "level": "Blue"}, index, ways, EU_DIFFICULTY, shared), [1])
         self.assertEqual(match({"name": "3a Plattenkar", "level": "Red"}, index, ways, EU_DIFFICULTY), [0])  # a unique name: the unnumbered line
+
+    def test_runs_named_only_by_number_take_lines_with_that_number(self):
+        from scraper.steepness_estimate import EU_DIFFICULTY, keys, match, osm_names, way_refs
+        ways = [{"tags": {"name": "Flutlicht", "piste:ref": "10", "piste:difficulty": "easy"}},
+                {"tags": {"piste:ref": "103d", "piste:difficulty": "freeride"}},
+                {"tags": {"piste:ref": "10", "piste:difficulty": "advanced"}}]
+        index = {}
+        for i, w in enumerate(ways):
+            for n in osm_names(w["tags"]):
+                for k in keys(n):
+                    index.setdefault(k, []).append(i)
+            for r in way_refs(w["tags"]):
+                index.setdefault("#" + r, []).append(i)
+        self.assertEqual(match({"name": "10", "level": "Blue"}, index, ways, EU_DIFFICULTY), [0])   # not the black 10
+        self.assertEqual(match({"name": "103d (ski route)", "level": "Expert"}, index, ways, EU_DIFFICULTY), [1])
+        self.assertEqual(match({"name": "11", "level": "Blue"}, index, ways, EU_DIFFICULTY), [])

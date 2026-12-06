@@ -210,6 +210,11 @@ def scrape_resort(resort: dict, html_override: str | None = None, now: datetime 
                 html = fetch_once(resort["fallback_url"], method, None)
         else:
             html = fetch_once(resort["url"], method, None)
+        if hasattr(parser, "expand") and html_override is None:
+            # Lists the page shows a few rows of at a time ("Load more"): the parser's expand
+            # downloads the rest and adds them to the page (saved test pages are expanded).
+            html = parser.expand(html, lambda url, data=None: fetch_once(url, method, resort["url"], data),
+                                 resort.get("options") or {})
         parsed = parser.parse(html, resort.get("options") or {})
 
         # Some resorts publish run status (runs_url) or the snow report (snow_url) on a separate
