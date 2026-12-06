@@ -94,17 +94,35 @@ def _fetch_with_browser(url: str) -> str:
         browser = p.chromium.launch()
         try:
             page = browser.new_page(user_agent=USER_AGENT)
+            response = None
             try:
-                page.goto(url, wait_until="networkidle", timeout=TIMEOUT_SECONDS * 1000)
+                response = page.goto(url, wait_until="networkidle", timeout=TIMEOUT_SECONDS * 1000)
             except PlaywrightTimeout:
-                # Some pages never go quiet (trackers, live widgets: Dolomiti Superski's, on
-                # GitHub's machines). If the page itself has loaded, use what's there; the
-                # parser still fails if the data isn't in it.
+                # Some pages never go quiet (trackers, live widgets). If the page itself has
+                # loaded, use what's there; the parser still fails if the data isn't in it.
                 page.wait_for_load_state("load", timeout=10_000)
                 page.wait_for_timeout(3_000)
+            if _is_challenge(page):
+                # Cloudflare's "Just a moment..." check: it reloads the page by itself once
+                # it's satisfied (or never, when it wants a person to click).
+                try:
+                    page.wait_for_function("!document.title.startsWith('Just a moment')", timeout=25_000)
+                    page.wait_for_load_state("load", timeout=10_000)
+                except PlaywrightTimeout:
+                    pass
+            if _is_challenge(page) or (response and response.status >= 400):
+                print(f"  browser: HTTP {response.status if response else '?'}, "
+                      f"page title {page.title()!r}{' (Cloudflare check)' if _is_challenge(page) else ''}")
             return page.content()
         finally:
             browser.close()
+
+
+def _is_challenge(page) -> bool:
+    try:
+        return page.title().startswith("Just a moment")
+    except Exception:   # the page is navigating (the check just passed)
+        return False
 
 
 # ---------------------------------------------------------------- cleaning
