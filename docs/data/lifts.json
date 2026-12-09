@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-09T01:27:31+00:00",
- "last_checked": "2026-12-09T01:27:31+00:00",
+ "last_updated": "2026-12-09T02:50:22+00:00",
+ "last_checked": "2026-12-09T02:50:22+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -1459,42 +1459,42 @@
      "runs_total": 34,
      "snow_depth_max_cm": null,
      "snow_depth_max_date": null,
-     "summit_min_c": -20.1,
+     "summit_min_c": -25.9,
      "summit_max_c": 0.1,
-     "summit_lowest_mean_c": -16.7,
+     "summit_lowest_mean_c": -22.2,
      "summit_highest_mean_c": -5.2,
-     "base_min_c": -14.9,
+     "base_min_c": -20.7,
      "base_max_c": 5.3,
-     "base_lowest_mean_c": -11.5,
+     "base_lowest_mean_c": -17.0,
      "base_highest_mean_c": 0.0,
-     "summit_mean_c": -12.2,
-     "base_mean_c": -7.0,
+     "summit_mean_c": -13.2,
+     "base_mean_c": -8.0,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 10
+     "days_recorded": 11
     },
     "changbaishan-wanda": {
      "lifts_total": 6,
      "runs_total": 23,
      "snow_depth_max_cm": null,
      "snow_depth_max_date": null,
-     "summit_min_c": -17.3,
+     "summit_min_c": -23.0,
      "summit_max_c": 1.9,
-     "summit_lowest_mean_c": -10.8,
+     "summit_lowest_mean_c": -16.9,
      "summit_highest_mean_c": -2.2,
-     "base_min_c": -14.9,
+     "base_min_c": -20.6,
      "base_max_c": 4.3,
-     "base_lowest_mean_c": -8.4,
+     "base_lowest_mean_c": -14.5,
      "base_highest_mean_c": 0.2,
-     "summit_mean_c": -8.5,
-     "base_mean_c": -6.1,
+     "summit_mean_c": -9.3,
+     "base_mean_c": -6.9,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 12,
      "new_snow_max_cm": 12,
      "new_snow_mean_cm": 12.0,
-     "days_recorded": 10
+     "days_recorded": 11
     },
     "shiga-central": {
      "lifts_total": 25,
@@ -1849,7 +1849,8 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-07",
-     "2026-12-08"
+     "2026-12-08",
+     "2026-12-09"
     ]
    }
   }
