@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-10T09:44:07+00:00",
- "last_checked": "2026-12-10T09:44:07+00:00",
+ "last_updated": "2026-12-10T10:23:26+00:00",
+ "last_checked": "2026-12-10T10:23:26+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -1687,8 +1687,8 @@
      "days_recorded": 5
     },
     "cortina-d-ampezzo": {
-     "lifts_total": 34,
-     "runs_total": 85,
+     "lifts_total": 35,
+     "runs_total": 89,
      "snow_depth_max_cm": null,
      "snow_depth_max_date": null,
      "summit_min_c": -10.4,
@@ -1705,7 +1705,7 @@
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 2
+     "days_recorded": 3
     },
     "saalbach-hinterglemm": {
      "lifts_total": 43,

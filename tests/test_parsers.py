@@ -12,6 +12,8 @@ import re
 import unittest
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 from scraper.common import (GRADE_NAMES, NA, RUN_STATUSES, STATUSES, clean_hours, guess_lift_type, level_en,
                             run_status_from_text, status_from_text, to_number)
 from scraper.run import (in_season, load_config, load_season, monthly_check_in, save_season,
@@ -55,7 +57,7 @@ EXPECTED = {
     "breuil-cervinia":  (14, 0, 0, 0, 34, 130, None, None),
     "val-gardena":      (74, 65, 0, 160, 189, None, None, None), # valgardena.it, saved 2026-12-06 (no snow depth there)
     "alta-badia":       (54, 42, 0, 67, 101, 45, None, None),    # altabadia.org (every list page), saved 2026-12-06
-    "cortina-d-ampezzo": (33, 15, 0, 17, 85, None, None, None),  # its page says 0 cm everywhere: not reported
+    "cortina-d-ampezzo": (35, 12, 0, 18, 89, None, None, None),  # dolomitesonski.com's JSON, saved 2026-12-10
     "livigno":          (32, 14, 0, None, None, 36, None, None),
     "zugspitze":        (8, 6, 0, 3, 12, 40, None, None),
     "zell-am-see-kaprun": (18, 7, 0, 9, 40, 60, None, None),
@@ -228,11 +230,28 @@ class TestSpecificLifts(unittest.TestCase):
         self.assertIn("Black", levels.values())
         self.assertFalse(any("Sellaronda" in n for n in levels))             # the ski tour, not a slope
 
+    def test_cortina_dolomitesonski_json(self):
+        lifts = self.lifts["cortina-d-ampezzo"]
+        self.assertEqual((lifts["5 Torri (1)"]["lift_type"], lifts["5 Torri (1)"]["hours"], lifts["5 Torri (1)"]["status"]),
+                         ("Quad", "09:00-16:30", "open"))
+        self.assertEqual((lifts["Funivia Faloria"]["lift_type"], lifts["Cortina - Col Drusciè"]["lift_type"],
+                          lifts["Loita"]["lift_type"]), ("Ropeway", "Gondola", "Surface lift"))
+        self.assertEqual(lifts["Tofana Express"]["hours"], "N/A")             # no schedule in the data
+        r = next(r for r in load_config() if r["id"] == "cortina-d-ampezzo")
+        parsed = parse_fixture(r)
+        self.assertEqual(parsed["source_updated"], "2026-12-10T10:20:35+00:00")
+        self.assertEqual({x["level"] for x in parsed["runs"]}, {"Blue", "Red", "Black"})
+
     def test_alta_badia_every_list_page(self):
         lifts = self.lifts["alta-badia"]
         self.assertEqual((lifts["Col Alto"]["status"], lifts["Col Alto"]["hours"], lifts["Col Alto"]["lift_type"]),
                          ("open", "08:30-16:15", "Gondola"))
         self.assertEqual(lifts["Falzarego - Lagazuoi"]["status"], "closed")
+        from scraper.parsers import alta_badia as ab
+        td = BeautifulSoup('<td><div class="name-cell-inner"> Gran Risa <div><div class="info-box">'
+                           '<div class="info-inner"> Closed from 14/12/2026 for the World Cup </div></div></div></div></td>',
+                           "html.parser").td
+        self.assertEqual(ab._name(td), "Gran Risa")                          # the tooltip isn't part of the name
         from scraper.parsers import alta_badia
         pages = {1: '<tr class="f_entity-element"><td>a</td></tr>', 2: '<tr class="f_entity-element"><td>b</td></tr>'}
         asked = []

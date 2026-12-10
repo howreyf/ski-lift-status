@@ -515,13 +515,12 @@ resorts:
     website: https://www.dolomiti.org/en/cortina/
     webcams: https://cortina.dolomiti.org/en/winter/info/webcam/
     map: { type: page, url: "https://www.dolomitisuperski.com/en/live-info/ski-map/dolomiti-superski/map-for-cortina-d-ampezzo", note: "Dolomiti Superski's map of Cortina d'Ampezzo" }
-    # Dolomiti Superski's live info (behind a Cloudflare check: fetched with a browser). Cortina's
-    # own sites only embed these pages, and GitHub's machines are refused (the check never passes).
+    # dolomitisuperski.com refuses GitHub's machines most of the time (Cloudflare check) and
+    # Cortina's own sites only embed it, so the data comes from dolomitesonski.com, a third-party
+    # site showing the same Dolomiti Superski data (as JSON in the page). `url` stays the official page.
     url: https://www.dolomitisuperski.com/en/live-info/lifts/cortina-d-ampezzo
-    runs_url: https://www.dolomitisuperski.com/en/live-info/open-slopes/cortina-d-ampezzo
-    snow_url: https://www.dolomitisuperski.com/en/areas/cortina-d-ampezzo   # snow height: mountain
-    fetch: browser
-    parser: dolomiti_superski
+    data_url: https://www.dolomitesonski.com/cortina-d-ampezzo-dolomiti-superski-live-info/
+    parser: dolomites_on_ski
     enabled: true
 
   - id: livigno

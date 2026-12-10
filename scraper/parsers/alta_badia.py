@@ -40,6 +40,13 @@ def _state(tr) -> tuple[str, str]:
     return "unknown", " ".join(c for c in classes if c != "icon")
 
 
+def _name(td) -> str:
+    """The name cell without its tooltip ("Closed from 14/12/2026 for the Audi FIS Ski World Cup")."""
+    for box in td.select(".info-box"):
+        box.decompose()
+    return clean_text(td.get_text(" "))
+
+
 def expand(html: str, fetch, options: dict) -> str:
     """The page plus every page of its lift and slope lists, each in
     <div class="all-rows" data-uid="...">."""
@@ -76,7 +83,7 @@ def parse(html: str, options: dict) -> dict:
             continue
         status, raw = _state(tr)
         hours = clean_hours(tds[6].get_text(" "))
-        lifts.append(lift(tds[1].get_text(" "), raw, status=status, hours=hours,
+        lifts.append(lift(_name(tds[1]), raw, status=status, hours=hours,
                           lift_type=_lift_type(tds[2].get_text(" ")) or NA))
     runs = []
     for tr in _rows(soup, options["slopes"]):
@@ -84,7 +91,7 @@ def parse(html: str, options: dict) -> dict:
         if len(tds) < 3:
             continue
         status, raw = _state(tr)
-        runs.append(run(tds[1].get_text(" "), raw, status=status,
+        runs.append(run(_name(tds[1]), raw, status=status,
                         grade=GRADE.get(clean_text(tds[2].get_text(" ")).lower())))
     if not lifts:
         raise ValueError("No lifts in the Alta Badia lift list")
