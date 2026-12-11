@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-11T09:29:31+00:00",
- "last_checked": "2026-12-11T09:29:31+00:00",
+ "last_updated": "2026-12-11T16:40:41+00:00",
+ "last_checked": "2026-12-11T16:40:41+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -1375,23 +1375,23 @@
     "big-sky": {
      "lifts_total": 40,
      "runs_total": 318,
-     "snow_depth_max_cm": 66,
-     "snow_depth_max_date": "2026-12-06",
+     "snow_depth_max_cm": 74,
+     "snow_depth_max_date": "2026-12-11",
      "summit_min_c": -18.0,
-     "summit_max_c": -5.0,
+     "summit_max_c": -3.1,
      "summit_lowest_mean_c": -14.7,
-     "summit_highest_mean_c": -7.9,
+     "summit_highest_mean_c": -6.8,
      "base_min_c": -11.9,
-     "base_max_c": 5.1,
+     "base_max_c": 5.6,
      "base_lowest_mean_c": -6.7,
-     "base_highest_mean_c": 0.9,
-     "summit_mean_c": -11.2,
-     "base_mean_c": -3.1,
-     "snow_depth_mean_cm": 59.4,
+     "base_highest_mean_c": 1.3,
+     "summit_mean_c": -10.9,
+     "base_mean_c": -2.8,
+     "snow_depth_mean_cm": 60.4,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 18,
-     "new_snow_mean_cm": 5.6,
-     "days_recorded": 13
+     "new_snow_mean_cm": 6.1,
+     "days_recorded": 14
     },
     "aspen-mountain": {
      "lifts_total": 6,
@@ -1407,12 +1407,12 @@
      "base_lowest_mean_c": -8.1,
      "base_highest_mean_c": 4.8,
      "summit_mean_c": -8.3,
-     "base_mean_c": -1.5,
-     "snow_depth_mean_cm": 47.5,
+     "base_mean_c": -1.6,
+     "snow_depth_mean_cm": 47.9,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 13,
-     "new_snow_mean_cm": 3.0,
-     "days_recorded": 13
+     "new_snow_mean_cm": 2.8,
+     "days_recorded": 14
     },
     "jackson-hole": {
      "lifts_total": 13,
@@ -1424,23 +1424,23 @@
      "summit_lowest_mean_c": -13.6,
      "summit_highest_mean_c": -5.1,
      "base_min_c": -18.0,
-     "base_max_c": 2.8,
+     "base_max_c": 3.6,
      "base_lowest_mean_c": -13.4,
      "base_highest_mean_c": 1.0,
-     "summit_mean_c": -9.3,
-     "base_mean_c": -3.2,
-     "snow_depth_mean_cm": 56.0,
+     "summit_mean_c": -9.2,
+     "base_mean_c": -2.9,
+     "snow_depth_mean_cm": 56.9,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 30,
-     "new_snow_mean_cm": 7.9,
-     "days_recorded": 13
+     "new_snow_mean_cm": 7.4,
+     "days_recorded": 14
     },
     "whistler-blackcomb": {
      "lifts_total": 15,
-     "runs_total": 294,
-     "snow_depth_max_cm": 120,
-     "snow_depth_max_date": "2026-12-10",
-     "summit_min_c": -11.0,
+     "runs_total": 293,
+     "snow_depth_max_cm": 136,
+     "snow_depth_max_date": "2026-12-11",
+     "summit_min_c": -11.6,
      "summit_max_c": -2.6,
      "summit_lowest_mean_c": -7.4,
      "summit_highest_mean_c": -4.0,
@@ -1448,13 +1448,13 @@
      "base_max_c": 6.5,
      "base_lowest_mean_c": 1.1,
      "base_highest_mean_c": 3.9,
-     "summit_mean_c": -6.3,
-     "base_mean_c": 2.5,
-     "snow_depth_mean_cm": 103.2,
+     "summit_mean_c": -6.4,
+     "base_mean_c": 2.6,
+     "snow_depth_mean_cm": 105.5,
      "new_snow_min_cm": 0,
-     "new_snow_max_cm": 15,
-     "new_snow_mean_cm": 4.9,
-     "days_recorded": 13
+     "new_snow_max_cm": 18,
+     "new_snow_mean_cm": 5.9,
+     "days_recorded": 14
     },
     "beidahu": {
      "lifts_total": 10,
@@ -1846,7 +1846,8 @@
      "2026-12-07",
      "2026-12-08",
      "2026-12-09",
-     "2026-12-10"
+     "2026-12-10",
+     "2026-12-11"
     ],
     "china": [
      "2026-11-29",
