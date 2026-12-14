@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-14T01:46:33+00:00",
- "last_checked": "2026-12-14T01:46:33+00:00",
+ "last_updated": "2026-12-14T10:02:21+00:00",
+ "last_checked": "2026-12-14T10:02:21+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -1304,13 +1304,13 @@
      "base_max_c": 4.7,
      "base_lowest_mean_c": -6.4,
      "base_highest_mean_c": 1.3,
-     "summit_mean_c": -7.7,
-     "base_mean_c": -0.9,
-     "snow_depth_mean_cm": 103.1,
+     "summit_mean_c": -7.8,
+     "base_mean_c": -0.8,
+     "snow_depth_mean_cm": 102.4,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 16
+     "days_recorded": 17
     },
     "livigno": {
      "lifts_total": 32,
@@ -1325,19 +1325,19 @@
      "base_max_c": 1.3,
      "base_lowest_mean_c": -10.5,
      "base_highest_mean_c": -0.5,
-     "summit_mean_c": -7.4,
+     "summit_mean_c": -7.5,
      "base_mean_c": -5.0,
-     "snow_depth_mean_cm": 34.1,
+     "snow_depth_mean_cm": 34.2,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 16
+     "days_recorded": 17
     },
     "zugspitze": {
      "lifts_total": 8,
      "runs_total": 12,
-     "snow_depth_max_cm": 109,
-     "snow_depth_max_date": "2026-12-13",
+     "snow_depth_max_cm": 110,
+     "snow_depth_max_date": "2026-12-14",
      "summit_min_c": -15.0,
      "summit_max_c": -0.4,
      "summit_lowest_mean_c": -12.6,
@@ -1346,13 +1346,13 @@
      "base_max_c": 2.9,
      "base_lowest_mean_c": -8.0,
      "base_highest_mean_c": -0.1,
-     "summit_mean_c": -6.1,
+     "summit_mean_c": -6.2,
      "base_mean_c": -2.9,
-     "snow_depth_mean_cm": 50.9,
+     "snow_depth_mean_cm": 54.4,
      "new_snow_min_cm": 1,
      "new_snow_max_cm": 25,
      "new_snow_mean_cm": 10.2,
-     "days_recorded": 16
+     "days_recorded": 17
     },
     "zell-am-see-kaprun": {
      "lifts_total": 18,
@@ -1367,13 +1367,13 @@
      "base_max_c": 3.5,
      "base_lowest_mean_c": -7.2,
      "base_highest_mean_c": 1.7,
-     "summit_mean_c": -9.1,
-     "base_mean_c": -3.8,
-     "snow_depth_mean_cm": 74.1,
+     "summit_mean_c": -9.2,
+     "base_mean_c": -3.9,
+     "snow_depth_mean_cm": 76.8,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 16
+     "days_recorded": 17
     },
     "big-sky": {
      "lifts_total": 40,
@@ -1615,17 +1615,17 @@
      "summit_max_c": -0.8,
      "summit_lowest_mean_c": -10.7,
      "summit_highest_mean_c": -2.9,
-     "base_min_c": -5.9,
+     "base_min_c": -6.9,
      "base_max_c": 6.2,
      "base_lowest_mean_c": -2.8,
      "base_highest_mean_c": 2.6,
-     "summit_mean_c": -5.6,
-     "base_mean_c": 0.0,
+     "summit_mean_c": -5.8,
+     "base_mean_c": -0.2,
      "snow_depth_mean_cm": 80.0,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 9
+     "days_recorded": 10
     },
     "kitzsteinhorn": {
      "lifts_total": 23,
@@ -1636,23 +1636,23 @@
      "summit_max_c": -4.1,
      "summit_lowest_mean_c": -15.0,
      "summit_highest_mean_c": -6.3,
-     "base_min_c": -5.2,
-     "base_max_c": 5.4,
+     "base_min_c": -6.4,
+     "base_max_c": 6.0,
      "base_lowest_mean_c": -1.1,
      "base_highest_mean_c": 3.2,
-     "summit_mean_c": -9.5,
-     "base_mean_c": 0.6,
-     "snow_depth_mean_cm": 85.0,
+     "summit_mean_c": -9.6,
+     "base_mean_c": 0.4,
+     "snow_depth_mean_cm": 88.5,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 9
+     "days_recorded": 10
     },
     "obertauern": {
      "lifts_total": 26,
      "runs_total": 86,
-     "snow_depth_max_cm": 95,
-     "snow_depth_max_date": "2026-12-12",
+     "snow_depth_max_cm": 105,
+     "snow_depth_max_date": "2026-12-14",
      "summit_min_c": -11.9,
      "summit_max_c": -2.2,
      "summit_lowest_mean_c": -11.3,
@@ -1663,11 +1663,11 @@
      "base_highest_mean_c": -1.1,
      "summit_mean_c": -7.0,
      "base_mean_c": -2.8,
-     "snow_depth_mean_cm": 67.5,
+     "snow_depth_mean_cm": 71.7,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 30,
-     "new_snow_mean_cm": 13.1,
-     "days_recorded": 8
+     "new_snow_mean_cm": 12.8,
+     "days_recorded": 9
     },
     "alta-badia": {
      "lifts_total": 54,
@@ -1678,17 +1678,17 @@
      "summit_max_c": -2.6,
      "summit_lowest_mean_c": -12.2,
      "summit_highest_mean_c": -4.8,
-     "base_min_c": -4.9,
+     "base_min_c": -7.4,
      "base_max_c": 5.8,
      "base_lowest_mean_c": -2.5,
      "base_highest_mean_c": 2.9,
-     "summit_mean_c": -7.2,
-     "base_mean_c": 1.3,
+     "summit_mean_c": -7.3,
+     "base_mean_c": 0.8,
      "snow_depth_mean_cm": 45.0,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 8
+     "days_recorded": 9
     },
     "cortina-d-ampezzo": {
      "lifts_total": 35,
@@ -1699,17 +1699,17 @@
      "summit_max_c": -3.2,
      "summit_lowest_mean_c": -12.4,
      "summit_highest_mean_c": -6.7,
-     "base_min_c": -8.1,
+     "base_min_c": -8.2,
      "base_max_c": 4.4,
-     "base_lowest_mean_c": -3.1,
+     "base_lowest_mean_c": -5.2,
      "base_highest_mean_c": 0.6,
      "summit_mean_c": -8.4,
-     "base_mean_c": -1.2,
+     "base_mean_c": -1.7,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 6
+     "days_recorded": 7
     },
     "saalbach-hinterglemm": {
      "lifts_total": 43,
@@ -1720,17 +1720,17 @@
      "summit_max_c": -0.4,
      "summit_lowest_mean_c": -8.9,
      "summit_highest_mean_c": -3.6,
-     "base_min_c": -6.8,
+     "base_min_c": -8.7,
      "base_max_c": 4.3,
-     "base_lowest_mean_c": -1.4,
+     "base_lowest_mean_c": -1.6,
      "base_highest_mean_c": 2.3,
-     "summit_mean_c": -5.4,
-     "base_mean_c": 0.1,
+     "summit_mean_c": -5.3,
+     "base_mean_c": -0.1,
      "snow_depth_mean_cm": 60.0,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 8
+     "days_recorded": 9
     },
     "leogang": {
      "lifts_total": 13,
@@ -1741,17 +1741,17 @@
      "summit_max_c": -1.0,
      "summit_lowest_mean_c": -7.9,
      "summit_highest_mean_c": -3.6,
-     "base_min_c": -6.1,
+     "base_min_c": -8.4,
      "base_max_c": 4.0,
      "base_lowest_mean_c": -2.3,
      "base_highest_mean_c": 1.9,
-     "summit_mean_c": -5.6,
-     "base_mean_c": -0.5,
+     "summit_mean_c": -5.5,
+     "base_mean_c": -0.7,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 8
+     "days_recorded": 9
     },
     "fieberbrunn": {
      "lifts_total": 14,
@@ -1762,17 +1762,17 @@
      "summit_max_c": 1.3,
      "summit_lowest_mean_c": -8.6,
      "summit_highest_mean_c": -2.4,
-     "base_min_c": -6.0,
+     "base_min_c": -8.1,
      "base_max_c": 3.9,
      "base_lowest_mean_c": -2.1,
      "base_highest_mean_c": 1.4,
      "summit_mean_c": -4.8,
-     "base_mean_c": -0.4,
+     "base_mean_c": -0.6,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 8
+     "days_recorded": 9
     },
     "avoriaz": {
      "lifts_total": 35,
@@ -1787,13 +1787,13 @@
      "base_max_c": 7.0,
      "base_lowest_mean_c": -1.8,
      "base_highest_mean_c": 4.6,
-     "summit_mean_c": -5.0,
+     "summit_mean_c": -5.2,
      "base_mean_c": 2.2,
-     "snow_depth_mean_cm": 143.4,
+     "snow_depth_mean_cm": 142.2,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 8
+     "days_recorded": 9
     }
    },
    "files": {
@@ -1839,7 +1839,8 @@
      "2026-12-10",
      "2026-12-11",
      "2026-12-12",
-     "2026-12-13"
+     "2026-12-13",
+     "2026-12-14"
     ],
     "north-america": [
      "2026-11-28",
