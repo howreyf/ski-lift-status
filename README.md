@@ -1,5 +1,7 @@
 # Ski Status
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=asia-ski-lifts)
+
 Records which ski lifts are open each day at selected resorts in Japan, China, Europe and North America,
 and shows it on a static website.
 
