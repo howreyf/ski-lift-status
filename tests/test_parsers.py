@@ -35,11 +35,11 @@ EXPECTED = {
     "sapporo-kokusai":  (5, 2, 0, 7, 8, None, None, None),
     "sapporo-teine":    (10, 0, 0, 0, 15, 50, 1, -1),
     # Shiga Kogen, one page split into its five parts
-    "shiga-central":    (25, 0, 0, 0, 45, None, 0, 0),
-    "shiga-yakebitaiyama": (5, 0, 0, 0, 21, None, 0, None),
-    "shiga-okushiga":   (5, 0, 1, 0, 13, None, None, None),
-    "shiga-kumanoyu":   (5, 1, 0, 2, 16, None, 15, -5),
-    "shiga-yokoteyama": (9, 1, 0, 1, 15, None, 15, 2),
+    "shiga-central":    (25, 9, 0, 9, 45, None, 50, -10),   # the page's JSON feed, saved 2026-12-29
+    "shiga-yakebitaiyama": (5, 4, 0, 8, 21, None, 40, -6),
+    "shiga-okushiga":   (5, 4, 0, 5, 13, None, 20, -7),
+    "shiga-kumanoyu":   (5, 3, 0, 6, 16, None, 40, -5),
+    "shiga-yokoteyama": (9, 3, 0, 5, 15, None, 20, -2),
     "hakuba-goryu":     (11, 2, 0, None, None, 105, None, None),
     "hakuba-47":        (5, 3, 1, None, None, 105, None, None),   # lifts: Goryu's page, saved 2026-12-03
     "hakuba-happo-one": (19, 3, 0, None, None, 124, None, None),
@@ -229,6 +229,28 @@ class TestSpecificLifts(unittest.TestCase):
         self.assertEqual((levels["Biancaneve"], levels["Campo Freina"]), ("Blue", "Red"))
         self.assertIn("Black", levels.values())
         self.assertFalse(any("Sellaronda" in n for n in levels))             # the ski tour, not a slope
+
+    def test_shiga_kogen_feed(self):
+        import json
+        from scraper.parsers.shiga_kogen import parse
+        area = lambda name, **kw: {"name": {"en": name}, "lift": [], "course": [], "condition": {}, **kw}
+        feed = [area("SUN VALLEY SKI AREA", condition={"weather": 0, "temperature": "0", "snow": "0"},
+                     lift=[{"name": {"en": "Hosaka 1st Quad "}, "type": {"en": "Quad Lift"}, "status": 5,
+                            "biztime": {"open": "08:30", "close": "16:30"}}],
+                     course=[{"name": {"en": "World Cup Course\uff08Upper section\uff09"}, "lv": "3", "status": 4}]),
+                area("MARUIKE SKI AREA", condition={"weather": 5, "temperature": "-6", "snow": "20"},
+                     lift=[{"name": {"en": "Maruike 1st Triple"}, "type": {"en": "Triple Lift"}, "status": 1, "biztime": {}}])]
+        out = parse(json.dumps(feed), {"areas": ["Sun Valley", "Maruike"]})
+        quad, triple = out["lifts"]
+        self.assertEqual((quad["name"], quad["status"], quad["raw"], quad["hours"], quad["lift_type"]),
+                         ("Hosaka 1st Quad", "hold", "Weather Pending", "08:30-16:30", "Quad"))
+        self.assertEqual((triple["status"], triple["hours"]), ("open", "N/A"))
+        course = out["runs"][0]
+        self.assertEqual((course["name"], course["status"], course["level"]),
+                         ("World Cup Course(Upper section)", "closed", "Advanced"))   # "Not Open" isn't open
+        self.assertEqual((out["temperature_c"], out["new_snow_cm"]), (-6, 20))   # Sun Valley's 0 / 0 are placeholders
+        with self.assertRaises(ValueError):
+            parse(json.dumps(feed), {"areas": ["Kumanoyu"]})
 
     def test_cortina_dolomitesonski_json(self):
         lifts = self.lifts["cortina-d-ampezzo"]

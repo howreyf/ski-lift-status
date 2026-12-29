@@ -1,65 +1,76 @@
-"""Shiga Kogen — https://www.shigakogen.gr.jp/english/lift_information/ (English, plain HTML).
+"""Shiga Kogen — the JSON feed behind https://www.shigakogen.gr.jp/english/lift_information/
+(https://system.shigakogen.gr.jp/api/lift). Since late December 2026 the page is a Vue app
+(/lift_information/app.js) that fills its lists from this feed, so the page itself has no lifts.
 
-Shiga Kogen is 18 linked ski areas on one page. resorts.yaml splits them into five parts
-(Central, Yakebitaiyama, Okushiga Kogen, Kumanoyu, Yokoteyama & Shibutoge), each a resort
-reading only its areas (`options: {areas: [...]}`, the page's area headings, without
-"SKI AREA"); the website groups them as Shiga Kogen. Without `areas`, every area is read.
-Each area reports its own temperature and snowfall but no snow depth, so we record
-the coldest area temperature (≈ the highest point) and the biggest snowfall.
+Shiga Kogen is 18 linked ski areas. resorts.yaml splits them into five parts (Central,
+Yakebitaiyama, Okushiga Kogen, Kumanoyu, Yokoteyama & Shibutoge), each a resort reading only
+its areas (`options: {areas: [...]}`, the areas' English names without "SKI AREA"); the website
+groups them as Shiga Kogen. Without `areas`, every area is read.
 
-"Opening Soon" is read as closed: early in the season it means "not open yet",
-not "opening in a few minutes".
+The feed: a list of areas, each {"name": {"ja", "en"}, "lift": [...], "course": [...],
+"condition": {"weather", "temperature", "snow"}}. Lifts have a status code, type, and hours
+(biztime); courses a status code and a level code. The codes' meanings are app.js's tables
+(LIFT_STATUS_MAPS, COURSE_STATUS_MAPS, LV_MAPS); their English labels are kept as `raw`.
+"Opening Soon" is read as closed: early in the season it means "not open yet".
+Each area reports its own temperature and snowfall but no snow depth, so we record the coldest
+area temperature (about the highest point) and the biggest snowfall. An area with no weather
+entered (code 0) or "In Preparation" (6) shows 0 °C and 0 cm as placeholders: skipped.
 """
 
 from __future__ import annotations
 
-from bs4 import BeautifulSoup
+import json
 
 from scraper.common import clean_hours, clean_text, lift, run, to_number, unique_names
 
-STATUS_MAP = {
-    "Operating": "open",
-    "Not Operating": "closed",
-    "Opening Soon": "closed",
-    "Weather Pending": "hold",
-    "Closed": "closed",
-}
+LIFT_STATUS = {1: ("Operating", "open"), 2: ("Not Operating", "closed"), 3: ("Opening Soon", "closed"),
+               4: ("Closed", "closed"), 5: ("Weather Pending", "hold")}
+COURSE_STATUS = {1: ("Fully Open", "open"), 2: ("Partially Open", "partial"), 3: ("Weather Pending", "unknown"),
+                 4: ("Not Open", "closed"), 5: ("Opening Soon", "closed"), 6: ("Closed", "closed")}
+LEVELS = {1: "Beginner", 2: "Intermediate", 3: "Advanced"}
+NO_WEATHER = {0, 6}   # nothing entered / "In Preparation"
 
 
-def parse(html: str, options: dict) -> dict:
-    soup = BeautifulSoup(html, "html.parser")
+def _int(v) -> int | None:
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
 
+
+def _en(names: dict | None) -> str:
+    names = names or {}
+    return clean_text(names.get("en") or names.get("ja"))
+
+
+def parse(text: str, options: dict) -> dict:
+    data = json.loads(text)
+    if not isinstance(data, list) or not data:
+        raise ValueError("no ski areas in the Shiga Kogen feed")
     wanted = {a.upper() for a in options.get("areas") or []}
     lifts, runs, temps, snowfalls = [], [], [], []
-    for area in soup.select("section.p-sakudo-status__row"):
-        heading = area.find(["h2", "h3", "h4"])
-        title = clean_text(heading.get_text()).upper().replace(" SKI AREA", "") if heading else ""
+    for area in data:
+        title = _en(area.get("name")).upper().replace(" SKI AREA", "")
         if wanted and title not in wanted:
             continue
-        for tr in area.select(".--lift tbody tr"):
-            name = tr.select_one(".name-link") or tr.select_one("strong")
-            raw = clean_text(tr.select_one(".status").get_text()) if tr.select_one(".status") else ""
-            hours = tr.select_one(".biztime")
-            kind = tr.select_one(".type")
-            lifts.append(lift(name.get_text(), raw, status=STATUS_MAP.get(raw),
-                              hours=clean_hours(hours.get_text() if hours else None),
-                              type_text=kind.get_text() if kind else None))
-
-        for tr in area.select(".--course tbody tr"):
-            st, name, level = tr.select_one(".status"), tr.select_one(".name-link") or tr.select_one("strong"), tr.select_one(".level")
-            runs.append(run(name.get_text() if name else "", st.get_text() if st else "",
-                            level=level.get_text() if level else None))
-
-        for dl in area.select(".p-sakudo-status-condition dl"):
-            label = clean_text(dl.find("dt").get_text()) if dl.find("dt") else ""
-            value = to_number(dl.find("dd").get_text()) if dl.find("dd") else None
-            if value is None:
-                continue
-            if label == "Temperature":
-                temps.append(value)
-            elif label == "Snow Fall":
-                snowfalls.append(value)
-
+        for x in area.get("lift") or []:
+            raw, status = LIFT_STATUS.get(_int(x.get("status")), ("", "unknown"))
+            times = x.get("biztime") or {}
+            lifts.append(lift(_en(x.get("name")), raw, name_en=_en(x.get("name")), status=status,
+                              hours=clean_hours(f"{times.get('open', '')}-{times.get('close', '')}"),
+                              type_text=_en(x.get("type"))))
+        for x in area.get("course") or []:
+            raw, status = COURSE_STATUS.get(_int(x.get("status")), ("", "unknown"))
+            runs.append(run(_en(x.get("name")), raw, status=status,
+                            level=LEVELS.get(_int(x.get("lv")))))
+        cond = area.get("condition") or {}
+        if _int(cond.get("weather")) not in NO_WEATHER:
+            if (t := to_number(cond.get("temperature"))) is not None:
+                temps.append(t)
+            if (s := to_number(cond.get("snow"))) is not None:
+                snowfalls.append(s)
+    if wanted and not lifts:
+        raise ValueError(f"none of the areas {sorted(wanted)} in the Shiga Kogen feed")
     return {
         "source_updated": None,
         "snow_depth_cm": None,

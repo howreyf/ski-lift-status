@@ -252,7 +252,7 @@ resorts:
 
   # --- Nagano ---
   # Shiga Kogen: 18 linked ski areas on one status page, split into its five parts (each a
-  # resort reading only its areas; the page is downloaded once). The website groups them as
+  # resort reading only its areas; the page's feed is downloaded once). The website groups them as
   # Shiga Kogen (see `areas`). Locations and base heights are approximate; summits from
   # published figures.
   - id: shiga-central
@@ -266,6 +266,7 @@ resorts:
     webcams: https://www.shigakogen.gr.jp/english/live/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
+    data_url: https://system.shigakogen.gr.jp/api/lift   # the page's lists come from this feed
     parser: shiga_kogen
     enabled: true
 
@@ -279,6 +280,7 @@ resorts:
     webcams: https://www.shigakogen.gr.jp/english/live/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
+    data_url: https://system.shigakogen.gr.jp/api/lift   # the page's lists come from this feed
     parser: shiga_kogen
     enabled: true
 
@@ -292,6 +294,7 @@ resorts:
     webcams: https://www.shigakogen.gr.jp/english/live/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
+    data_url: https://system.shigakogen.gr.jp/api/lift   # the page's lists come from this feed
     parser: shiga_kogen
     enabled: true
 
@@ -305,6 +308,7 @@ resorts:
     webcams: https://www.shigakogen.gr.jp/english/live/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
+    data_url: https://system.shigakogen.gr.jp/api/lift   # the page's lists come from this feed
     parser: shiga_kogen
     enabled: true
 
@@ -318,6 +322,7 @@ resorts:
     webcams: https://www.shigakogen.gr.jp/english/live/index.html
     map: { type: pdf, url: "https://shigakogen-ski.or.jp/assets/pdf/shigakogen_map_eng.pdf", note: "Shiga Kogen area map from the Shiga Kogen Ski Association" }
     url: https://www.shigakogen.gr.jp/english/lift_information/
+    data_url: https://system.shigakogen.gr.jp/api/lift   # the page's lists come from this feed
     parser: shiga_kogen
     enabled: true
 

@@ -346,7 +346,7 @@ non-commercial use, credit shown in the website footer). Code: `scraper/weather.
 | Tomamu | N/A | yes | yes | yes |
 | Sapporo Kokusai | when open | N/A | N/A | yes |
 | Sapporo Teine | yes | yes | yes | yes |
-| Shiga Kogen | yes | N/A | yes (coldest area) | yes |
+| Shiga Kogen | yes | N/A | yes (coldest area with weather entered) | yes. From the JSON feed its status page's Vue app loads (`data_url`); the page itself has no lifts since late December 2026 |
 | Hakuba Goryu / Happo-one | N/A | yes | N/A | yes (separate pages; difficulty from the course map / trail guide) |
 | Hakuba 47 | yes (Goryu's lift page) | yes | N/A | yes (Goryu's slope page; difficulty from Goryu's course map) |
 | Nozawa Onsen | in season | in season | in season | yes |

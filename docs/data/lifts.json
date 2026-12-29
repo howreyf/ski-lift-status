@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-29T04:24:40+00:00",
- "last_checked": "2026-12-29T04:24:40+00:00",
+ "last_updated": "2026-12-29T04:29:18+00:00",
+ "last_checked": "2026-12-29T04:29:18+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -1534,8 +1534,8 @@
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 50,
-     "new_snow_mean_cm": 29.7,
-     "days_recorded": 30
+     "new_snow_mean_cm": 30.3,
+     "days_recorded": 31
     },
     "shiga-yakebitaiyama": {
      "lifts_total": 5,
@@ -1555,8 +1555,8 @@
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 40,
-     "new_snow_mean_cm": 28.7,
-     "days_recorded": 30
+     "new_snow_mean_cm": 29.0,
+     "days_recorded": 31
     },
     "shiga-okushiga": {
      "lifts_total": 5,
@@ -1577,7 +1577,7 @@
      "new_snow_min_cm": 15,
      "new_snow_max_cm": 25,
      "new_snow_mean_cm": 20.0,
-     "days_recorded": 30
+     "days_recorded": 31
     },
     "shiga-kumanoyu": {
      "lifts_total": 5,
@@ -1597,8 +1597,8 @@
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 40,
-     "new_snow_mean_cm": 16.8,
-     "days_recorded": 30
+     "new_snow_mean_cm": 17.6,
+     "days_recorded": 31
     },
     "shiga-yokoteyama": {
      "lifts_total": 9,
@@ -1619,7 +1619,7 @@
      "new_snow_min_cm": 15,
      "new_snow_max_cm": 25,
      "new_snow_mean_cm": 18.7,
-     "days_recorded": 30
+     "days_recorded": 31
     },
     "val-gardena": {
      "lifts_total": 74,
