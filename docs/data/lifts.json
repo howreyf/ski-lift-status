@@ -1,6 +1,6 @@
 {
- "last_updated": "2027-01-01T19:46:35+00:00",
- "last_checked": "2027-01-01T19:46:35+00:00",
+ "last_updated": "2027-01-02T01:58:04+00:00",
+ "last_checked": "2027-01-02T01:58:04+00:00",
  "resorts": {
   "niseko-hirafu": {
    "name": "Niseko Grand Hirafu",
@@ -970,7 +970,8 @@
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
    ],
    "summary": {
     "zao-onsen": {
@@ -978,7 +979,7 @@
      "runs_total": 24,
      "snow_depth_max_cm": 40,
      "snow_depth_max_date": "2026-11-27",
-     "days_recorded": 36,
+     "days_recorded": 37,
      "summit_min_c": -14.2,
      "summit_max_c": 6.7,
      "base_min_c": -8.3,
@@ -989,17 +990,17 @@
      "base_highest_mean_c": 9.1,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 20,
-     "new_snow_mean_cm": 1.2,
-     "summit_mean_c": -4.2,
-     "base_mean_c": 1.3,
-     "snow_depth_mean_cm": 20.1
+     "new_snow_mean_cm": 1.5,
+     "summit_mean_c": -4.3,
+     "base_mean_c": 1.2,
+     "snow_depth_mean_cm": 20.7
     },
     "niseko-hirafu": {
      "lifts_total": 9,
      "runs_total": 22,
      "snow_depth_max_cm": 275,
      "snow_depth_max_date": "2027-01-01",
-     "days_recorded": 35,
+     "days_recorded": 36,
      "summit_min_c": -25.2,
      "summit_max_c": 1.1,
      "base_min_c": -19.1,
@@ -1009,18 +1010,18 @@
      "base_lowest_mean_c": -14.2,
      "base_highest_mean_c": 3.8,
      "new_snow_min_cm": 0,
-     "new_snow_max_cm": 30,
-     "new_snow_mean_cm": 8.7,
+     "new_snow_max_cm": 40,
+     "new_snow_mean_cm": 9.6,
      "summit_mean_c": -11.0,
      "base_mean_c": -4.9,
-     "snow_depth_mean_cm": 164.1
+     "snow_depth_mean_cm": 167.1
     },
     "kiroro": {
      "lifts_total": 9,
      "runs_total": 24,
      "snow_depth_max_cm": 240,
      "snow_depth_max_date": "2026-12-28",
-     "days_recorded": 35,
+     "days_recorded": 36,
      "summit_min_c": -23.5,
      "summit_max_c": 4.0,
      "base_min_c": -16.8,
@@ -1031,17 +1032,17 @@
      "base_highest_mean_c": 4.9,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 60,
-     "new_snow_mean_cm": 14.9,
+     "new_snow_mean_cm": 15.6,
      "summit_mean_c": -10.1,
-     "base_mean_c": -5.2,
-     "snow_depth_mean_cm": 181.0
+     "base_mean_c": -5.3,
+     "snow_depth_mean_cm": 182.4
     },
     "rusutsu": {
      "lifts_total": 18,
      "runs_total": 50,
      "snow_depth_max_cm": null,
      "snow_depth_max_date": null,
-     "days_recorded": 36,
+     "days_recorded": 37,
      "summit_min_c": -20.8,
      "summit_max_c": 5.9,
      "base_min_c": -18.2,
@@ -1062,7 +1063,7 @@
      "runs_total": 28,
      "snow_depth_max_cm": 130,
      "snow_depth_max_date": "2026-12-20",
-     "days_recorded": 35,
+     "days_recorded": 36,
      "summit_min_c": -24.6,
      "summit_max_c": 4.5,
      "base_min_c": -20.3,
@@ -1073,17 +1074,17 @@
      "base_highest_mean_c": 6.8,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 50,
-     "new_snow_mean_cm": 7.2,
+     "new_snow_mean_cm": 7.4,
      "summit_mean_c": -10.4,
      "base_mean_c": -4.5,
-     "snow_depth_mean_cm": 90.3
+     "snow_depth_mean_cm": 91.1
     },
     "tomamu": {
      "lifts_total": 6,
      "runs_total": 29,
      "snow_depth_max_cm": 126,
      "snow_depth_max_date": "2026-12-26",
-     "days_recorded": 36,
+     "days_recorded": 37,
      "summit_min_c": -22.6,
      "summit_max_c": 3.9,
      "base_min_c": -18.8,
@@ -1094,17 +1095,17 @@
      "base_highest_mean_c": 5.8,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 43,
-     "new_snow_mean_cm": 6.3,
-     "summit_mean_c": -10.3,
-     "base_mean_c": -6.5,
-     "snow_depth_mean_cm": 77.5
+     "new_snow_mean_cm": 6.8,
+     "summit_mean_c": -10.2,
+     "base_mean_c": -6.4,
+     "snow_depth_mean_cm": 78.3
     },
     "sapporo-kokusai": {
      "lifts_total": 5,
      "runs_total": 8,
      "snow_depth_max_cm": null,
      "snow_depth_max_date": null,
-     "days_recorded": 35,
+     "days_recorded": 36,
      "summit_min_c": -23.5,
      "summit_max_c": 4.5,
      "base_min_c": -18.6,
@@ -1123,9 +1124,9 @@
     "sapporo-teine": {
      "lifts_total": 10,
      "runs_total": 15,
-     "snow_depth_max_cm": 205,
-     "snow_depth_max_date": "2026-12-30",
-     "days_recorded": 35,
+     "snow_depth_max_cm": 210,
+     "snow_depth_max_date": "2027-01-02",
+     "days_recorded": 36,
      "summit_min_c": -21.1,
      "summit_max_c": 5.9,
      "base_min_c": -16.7,
@@ -1139,14 +1140,14 @@
      "new_snow_mean_cm": 8.9,
      "summit_mean_c": -8.7,
      "base_mean_c": -4.3,
-     "snow_depth_mean_cm": 138.6
+     "snow_depth_mean_cm": 140.6
     },
     "hakuba-goryu": {
      "lifts_total": 11,
      "runs_total": 24,
-     "snow_depth_max_cm": 130,
-     "snow_depth_max_date": "2026-12-30",
-     "days_recorded": 32,
+     "snow_depth_max_cm": 170,
+     "snow_depth_max_date": "2027-01-02",
+     "days_recorded": 33,
      "summit_min_c": -14.2,
      "summit_max_c": 9.9,
      "base_min_c": -9.6,
@@ -1158,16 +1159,16 @@
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "summit_mean_c": -1.2,
-     "base_mean_c": 3.6,
-     "snow_depth_mean_cm": 75.5
+     "summit_mean_c": -1.4,
+     "base_mean_c": 3.4,
+     "snow_depth_mean_cm": 78.3
     },
     "hakuba-47": {
      "lifts_total": 5,
      "runs_total": 23,
      "snow_depth_max_cm": 170,
      "snow_depth_max_date": "2026-12-30",
-     "days_recorded": 34,
+     "days_recorded": 35,
      "summit_min_c": -13.8,
      "summit_max_c": 10.3,
      "base_min_c": -10.0,
@@ -1179,16 +1180,16 @@
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "summit_mean_c": -0.8,
-     "base_mean_c": 3.1,
-     "snow_depth_mean_cm": 82.0
+     "summit_mean_c": -1.0,
+     "base_mean_c": 3.0,
+     "snow_depth_mean_cm": 83.7
     },
     "hakuba-happo-one": {
      "lifts_total": 20,
      "runs_total": 33,
      "snow_depth_max_cm": 200,
      "snow_depth_max_date": "2026-12-31",
-     "days_recorded": 35,
+     "days_recorded": 36,
      "summit_min_c": -15.2,
      "summit_max_c": 8.9,
      "base_min_c": -10.0,
@@ -1200,16 +1201,16 @@
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "summit_mean_c": -2.2,
-     "base_mean_c": 3.4,
-     "snow_depth_mean_cm": 84.2
+     "summit_mean_c": -2.4,
+     "base_mean_c": 3.3,
+     "snow_depth_mean_cm": 86.9
     },
     "nozawa-onsen": {
      "lifts_total": 15,
      "runs_total": 45,
-     "snow_depth_max_cm": 90,
-     "snow_depth_max_date": "2026-12-30",
-     "days_recorded": 35,
+     "snow_depth_max_cm": 105,
+     "snow_depth_max_date": "2027-01-02",
+     "days_recorded": 36,
      "summit_min_c": -14.3,
      "summit_max_c": 9.0,
      "base_min_c": -7.1,
@@ -1220,17 +1221,17 @@
      "base_highest_mean_c": 11.6,
      "new_snow_min_cm": 0,
      "new_snow_max_cm": 37,
-     "new_snow_mean_cm": 7.1,
-     "summit_mean_c": -1.5,
-     "base_mean_c": 5.0,
-     "snow_depth_mean_cm": 47.2
+     "new_snow_mean_cm": 8.3,
+     "summit_mean_c": -1.7,
+     "base_mean_c": 4.8,
+     "snow_depth_mean_cm": 50.6
     },
     "gala-yuzawa": {
      "lifts_total": 11,
      "runs_total": 21,
      "snow_depth_max_cm": null,
      "snow_depth_max_date": null,
-     "days_recorded": 33,
+     "days_recorded": 34,
      "summit_min_c": -10.6,
      "summit_max_c": 12.9,
      "base_min_c": -6.1,
@@ -1242,15 +1243,15 @@
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "summit_mean_c": 1.2,
-     "base_mean_c": 5.9,
+     "summit_mean_c": 1.0,
+     "base_mean_c": 5.7,
      "snow_depth_mean_cm": null
     },
     "niseko-annupuri": {
      "lifts_total": 6,
      "runs_total": 13,
-     "snow_depth_max_cm": 170,
-     "snow_depth_max_date": "2026-12-28",
+     "snow_depth_max_cm": 190,
+     "snow_depth_max_date": "2027-01-02",
      "summit_min_c": -25.0,
      "summit_max_c": 1.3,
      "summit_lowest_mean_c": -20.1,
@@ -1261,17 +1262,17 @@
      "base_highest_mean_c": 3.0,
      "summit_mean_c": -10.9,
      "base_mean_c": -5.6,
-     "snow_depth_mean_cm": 86.3,
+     "snow_depth_mean_cm": 89.2,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 35
+     "days_recorded": 36
     },
     "niseko-village": {
      "lifts_total": 8,
      "runs_total": 28,
-     "snow_depth_max_cm": 206,
-     "snow_depth_max_date": "2026-12-29",
+     "snow_depth_max_cm": 210,
+     "snow_depth_max_date": "2027-01-02",
      "summit_min_c": -25.0,
      "summit_max_c": 1.3,
      "summit_lowest_mean_c": -20.1,
@@ -1282,17 +1283,17 @@
      "base_highest_mean_c": 3.8,
      "summit_mean_c": -10.9,
      "base_mean_c": -5.0,
-     "snow_depth_mean_cm": 106.0,
+     "snow_depth_mean_cm": 108.9,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 35
+     "days_recorded": 36
     },
     "niseko-hanazono": {
      "lifts_total": 4,
      "runs_total": 12,
-     "snow_depth_max_cm": 222,
-     "snow_depth_max_date": "2026-12-30",
+     "snow_depth_max_cm": 230,
+     "snow_depth_max_date": "2027-01-02",
      "summit_min_c": -22.1,
      "summit_max_c": 1.8,
      "summit_lowest_mean_c": -18.8,
@@ -1303,11 +1304,11 @@
      "base_highest_mean_c": 3.5,
      "summit_mean_c": -10.1,
      "base_mean_c": -4.5,
-     "snow_depth_mean_cm": 121.0,
+     "snow_depth_mean_cm": 124.1,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 35
+     "days_recorded": 36
     },
     "breuil-cervinia": {
      "lifts_total": 16,
@@ -1490,13 +1491,13 @@
      "base_max_c": 5.3,
      "base_lowest_mean_c": -23.7,
      "base_highest_mean_c": 0.0,
-     "summit_mean_c": -18.7,
-     "base_mean_c": -13.2,
+     "summit_mean_c": -18.9,
+     "base_mean_c": -13.5,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": null,
      "new_snow_max_cm": null,
      "new_snow_mean_cm": null,
-     "days_recorded": 33
+     "days_recorded": 34
     },
     "changbaishan-wanda": {
      "lifts_total": 6,
@@ -1511,13 +1512,13 @@
      "base_max_c": 4.3,
      "base_lowest_mean_c": -26.1,
      "base_highest_mean_c": 0.2,
-     "summit_mean_c": -15.3,
-     "base_mean_c": -12.9,
+     "summit_mean_c": -15.6,
+     "base_mean_c": -13.2,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 12,
      "new_snow_max_cm": 12,
      "new_snow_mean_cm": 12.0,
-     "days_recorded": 34
+     "days_recorded": 35
     },
     "shiga-central": {
      "lifts_total": 25,
@@ -1532,13 +1533,13 @@
      "base_max_c": 11.5,
      "base_lowest_mean_c": -9.2,
      "base_highest_mean_c": 9.0,
-     "summit_mean_c": -3.8,
-     "base_mean_c": 0.7,
+     "summit_mean_c": -3.9,
+     "base_mean_c": 0.6,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 0,
-     "new_snow_max_cm": 60,
-     "new_snow_mean_cm": 32.9,
-     "days_recorded": 34
+     "new_snow_max_cm": 100,
+     "new_snow_mean_cm": 34.9,
+     "days_recorded": 35
     },
     "shiga-yakebitaiyama": {
      "lifts_total": 5,
@@ -1553,13 +1554,13 @@
      "base_max_c": 10.9,
      "base_lowest_mean_c": -9.9,
      "base_highest_mean_c": 7.8,
-     "summit_mean_c": -3.8,
-     "base_mean_c": -0.3,
+     "summit_mean_c": -4.0,
+     "base_mean_c": -0.4,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 0,
-     "new_snow_max_cm": 60,
-     "new_snow_mean_cm": 31.7,
-     "days_recorded": 34
+     "new_snow_max_cm": 80,
+     "new_snow_mean_cm": 33.1,
+     "days_recorded": 35
     },
     "shiga-okushiga": {
      "lifts_total": 5,
@@ -1574,13 +1575,13 @@
      "base_max_c": 10.9,
      "base_lowest_mean_c": -10.2,
      "base_highest_mean_c": 7.4,
-     "summit_mean_c": -3.7,
-     "base_mean_c": -0.6,
+     "summit_mean_c": -3.9,
+     "base_mean_c": -0.7,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 15,
      "new_snow_max_cm": 50,
-     "new_snow_mean_cm": 27.5,
-     "days_recorded": 34
+     "new_snow_mean_cm": 30.0,
+     "days_recorded": 35
     },
     "shiga-kumanoyu": {
      "lifts_total": 5,
@@ -1595,13 +1596,13 @@
      "base_max_c": 10.9,
      "base_lowest_mean_c": -11.4,
      "base_highest_mean_c": 6.9,
-     "summit_mean_c": -3.5,
-     "base_mean_c": -1.4,
+     "summit_mean_c": -3.6,
+     "base_mean_c": -1.5,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 0,
-     "new_snow_max_cm": 50,
-     "new_snow_mean_cm": 20.4,
-     "days_recorded": 34
+     "new_snow_max_cm": 60,
+     "new_snow_mean_cm": 21.6,
+     "days_recorded": 35
     },
     "shiga-yokoteyama": {
      "lifts_total": 9,
@@ -1616,13 +1617,13 @@
      "base_max_c": 10.9,
      "base_lowest_mean_c": -11.5,
      "base_highest_mean_c": 6.9,
-     "summit_mean_c": -5.6,
-     "base_mean_c": -1.5,
+     "summit_mean_c": -5.7,
+     "base_mean_c": -1.6,
      "snow_depth_mean_cm": null,
      "new_snow_min_cm": 15,
      "new_snow_max_cm": 25,
-     "new_snow_mean_cm": 19.3,
-     "days_recorded": 34
+     "new_snow_mean_cm": 19.4,
+     "days_recorded": 35
     },
     "val-gardena": {
      "lifts_total": 74,
@@ -1857,7 +1858,8 @@
      "2026-12-29",
      "2026-12-30",
      "2026-12-31",
-     "2027-01-01"
+     "2027-01-01",
+     "2027-01-02"
     ],
     "europe": [
      "2026-11-28",
@@ -1967,7 +1969,8 @@
      "2026-12-29",
      "2026-12-30",
      "2026-12-31",
-     "2027-01-01"
+     "2027-01-01",
+     "2027-01-02"
     ]
    }
   }
